@@ -201,7 +201,21 @@ body:not(.customer-authenticated) #closeAccount{display:none!important}
 body:not(.customer-authenticated) .announcement{display:none!important}
 :root{--purple:#8b4de8;--purple-dark:#4c1d75;--purple-bright:#b77aff;--ink:#20162b;--muted:#82788d;--line:#e9e1f1;--page:#f7f4fa}
 body{background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.announcement{height:31px;display:flex;align-items:center;justify-content:center;gap:12px;background:#1a1024;color:#e9d8ff;font-size:9px;font-weight:850;letter-spacing:2px}
+.announcement{height:34px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,#2a1740,#68409a,#2a1740);color:#fff;font-size:10px;font-weight:850;letter-spacing:1.5px}
+.announcement-label{height:100%;display:flex;align-items:center;padding:0 17px;background:#4f2c7d;white-space:nowrap;position:relative;z-index:1}
+.announcement-track{display:flex;width:max-content;min-width:200%;animation:shopTicker 28s linear infinite}
+.announcement-track span{padding:0 28px;white-space:nowrap}
+.announcement:hover .announcement-track{animation-play-state:paused}
+@keyframes shopTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes shopPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@view-transition{navigation:auto}
+::view-transition-new(root){animation:shopPageIn .3s ease both}
+body{animation:shopPageIn .45s ease both}
+.category-chip{position:relative;overflow:hidden}
+.category-chip:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff55 48%,transparent 70%);transform:translateX(-130%);transition:transform .45s}
+.category-chip:hover:after{transform:translateX(130%)}
+.product{animation:shopPageIn .45s both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 .announcement span{color:#bd8cff}
 .topbar{background:rgba(255,255,255,.96);border-bottom:1px solid #eae2f2;box-shadow:0 6px 24px rgba(32,16,48,.045);backdrop-filter:blur(16px)}
 .topinner{height:78px}
@@ -299,7 +313,7 @@ body{background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,sys
 <body>
 <div id="siteToastRegion" aria-live="polite" aria-atomic="false"></div>
 
-<div class="announcement"><span>✦</span> MES P'TITES PUFF <span>·</span> LA BOUTIQUE OFFICIELLE</div>
+<div class="announcement" aria-label="Actualité de la boutique"><div class="announcement-label">MES P'TITES PUFF</div><div class="announcement-track"><span>✦ LA BOUTIQUE OFFICIELLE</span><span>✧ EXPLORE LA COLLECTION</span><span>✦ DÉCOUVRE LES CATÉGORIES</span><span>✧ LA BOUTIQUE OFFICIELLE</span><span>✦ EXPLORE LA COLLECTION</span><span>✧ DÉCOUVRE LES CATÉGORIES</span></div></div>
 <header class="topbar"><div class="container topinner">
 <a class="brand" href="./"><img class="brand-logo" src="./logo-officiel-mes-ptites-puff.jpg" alt="Logo Mes P'tites Puff"><span><strong>Mes P'tites Puff</strong><small>BOUTIQUE OFFICIELLE</small></span></a>
 <nav class="mainnav" aria-label="Navigation principale"><a href="./">Accueil</a><a href="#catalogue">La collection</a></nav>
