@@ -30,8 +30,30 @@ h1{font-size:clamp(43px,7vw,80px);line-height:1.02;letter-spacing:-3.5px;margin:
 footer{text-align:center;padding:25px 20px 90px;color:#8a7d99;font-size:12px}
 @media(max-width:720px){header{height:70px;padding:0 5vw}nav{gap:12px}nav a{font-size:11px}nav a:first-child{display:none}.brand{font-size:16px}.brand img{width:41px;height:41px}main{padding:20px 16px 110px}.hero{min-height:420px;border-radius:23px}.categories{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.player{gap:8px;padding:9px}.controls{gap:6px}.controls input{width:48px}.seek{width:62px!important}.time{display:none}.bottom-cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:400px){.track small{font-size:9px}.controls input{width:42px}.seek{width:45px!important}.toggle{padding:7px 8px}}
+
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:page-out .18s ease both}
+::view-transition-new(root){animation:page-in .32s ease both}
+@keyframes page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes page-out{to{opacity:0;transform:translateY(-5px)}}
+@keyframes reveal-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes soft-glow{0%,100%{box-shadow:0 0 0 0 #a77be933}50%{box-shadow:0 0 0 10px #a77be900}}
+.announcement{height:34px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,#2a1740,#68409a,#2a1740);color:#fff;font-size:10px;font-weight:850;letter-spacing:1.5px}
+.announcement-label{height:100%;display:flex;align-items:center;padding:0 17px;background:#4f2c7d;white-space:nowrap;position:relative;z-index:1}
+.announcement-track{display:flex;width:max-content;min-width:200%;animation:ticker 28s linear infinite}
+.announcement-track span{padding:0 28px;white-space:nowrap}
+.announcement:hover .announcement-track{animation-play-state:paused}
+.hero-content{animation:reveal-up .7s cubic-bezier(.2,.7,.2,1) both}
+.category{animation:reveal-up .65s both}
+.category:nth-child(2){animation-delay:.08s}.category:nth-child(3){animation-delay:.16s}.category:nth-child(4){animation-delay:.24s}
+.category:hover .orb{transform:rotate(-8deg) scale(1.08);transition:transform .25s}
+.orb{transition:transform .25s}
+.cta{animation:soft-glow 3.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style></head>
 <body>
+<div class="announcement" aria-label="Actualité de la boutique"><div class="announcement-label">À DÉCOUVRIR</div><div class="announcement-track"><span>✦ BIENVENUE CHEZ MES P'TITES PUFF</span><span>✧ EXPLORE NOS CATÉGORIES</span><span>✦ RETROUVE LA COLLECTION EN BOUTIQUE</span><span>✧ BIENVENUE CHEZ MES P'TITES PUFF</span><span>✦ EXPLORE NOS CATÉGORIES</span><span>✧ RETROUVE LA COLLECTION EN BOUTIQUE</span></div></div>
 <header><a class="brand" href="./"><img src="./logo-officiel-mes-ptites-puff.jpg" alt="Logo Mes P'tites Puff"><span>Mes P'tites Puff</span></a><nav><a href="#accueil">Accueil</a><a href="#categories">Catégories</a><a href="./Mes_P_tites_Puff_boutique.html">La boutique</a></nav></header>
 <main id="accueil">
 <section class="hero" id="hero"><div class="hero-content"><div class="tag">BIENVENUE DANS NOTRE UNIVERS</div><h1>Un univers à part.<br>Ton style, tes envies.</h1><p>Découvre notre boutique, explore les différentes catégories et retrouve facilement les nouveautés.</p><a class="cta" href="./Mes_P_tites_Puff_boutique.html">Découvrir la boutique <span aria-hidden="true">　→</span></a><div class="hero-note">✦　Une expérience simple, pensée pour toi</div></div></section>
