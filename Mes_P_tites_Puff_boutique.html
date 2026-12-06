@@ -301,8 +301,8 @@ body{background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,sys
 
 <div class="announcement"><span>✦</span> MES P'TITES PUFF <span>·</span> LA BOUTIQUE OFFICIELLE</div>
 <header class="topbar"><div class="container topinner">
-<a class="brand" href="#accueil"><img class="brand-logo" src="./logo-officiel-mes-ptites-puff.jpg" alt="Logo Mes P'tites Puff"><span><strong>Mes P'tites Puff</strong><small>BOUTIQUE OFFICIELLE</small></span></a>
-<nav class="mainnav" aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#catalogue">La collection</a></nav>
+<a class="brand" href="./"><img class="brand-logo" src="./logo-officiel-mes-ptites-puff.jpg" alt="Logo Mes P'tites Puff"><span><strong>Mes P'tites Puff</strong><small>BOUTIQUE OFFICIELLE</small></span></a>
+<nav class="mainnav" aria-label="Navigation principale"><a href="./">Accueil</a><a href="#catalogue">La collection</a></nav>
 <div class="head-actions"><button class="account-link" id="openAccount"><span class="account-symbol">♙</span><span>Mon compte</span></button><button class="cartbtn" id="openCart"><span class="bag-symbol">⌑</span> Panier <b id="cartCount">0</b></button></div>
 </div></header>
 
@@ -763,6 +763,7 @@ client.auth.onAuthStateChange(()=>{setTimeout(()=>loadCustomerAccount(),0)});
 
 renderCart();
 loadCustomerAccount();
+loadPublicSiteSettings();
 </script>
 </body>
 </html>
