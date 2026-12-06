@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#6d28d9">
+<link rel="icon" type="image/svg+xml" href="./logo-mes-ptites-puff.svg">
 <title>Mes P'tites Puff — Boutique</title>
 <style>
 :root{--purple:#6d28d9;--purple2:#9333ea;--ink:#24133d;--muted:#756b83;--line:#eee8f7;--soft:#f7f3ff;--white:#fff;--shadow:0 16px 45px #31105b12}
@@ -517,12 +518,16 @@ body{background:#faf8ff;color:#211035}
 @keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:560px){#siteToastRegion{top:12px;right:12px;width:calc(100vw - 24px)}}
 </style>
+<style>
+.brand{gap:10px!important}.brand-logo{display:block!important;width:46px;height:46px;object-fit:contain;flex:0 0 46px;filter:drop-shadow(0 4px 8px #7c3aed25)}
+@media(max-width:620px){.brand-logo{width:39px;height:39px;flex-basis:39px}}
+</style>
 </head>
 <body>
 <div id="siteToastRegion" aria-live="polite" aria-atomic="false"></div>
 
 <header class="topbar"><div class="container topinner">
-<a class="brand" href="#accueil"><span><strong>Mes P'tites Puff</strong></span></a>
+<a class="brand" href="#accueil"><img class="brand-logo" src="./logo-mes-ptites-puff.svg" alt="Logo Mes P'tites Puff"><span><strong>Mes P'tites Puff</strong></span></a>
 
 <div class="head-actions"><button class="account-link" id="openAccount"><span class="account-symbol">♙</span><span>Mon compte</span></button><button class="cartbtn" id="openCart"><span class="bag-symbol">⌑</span> Panier <b id="cartCount">0</b></button></div>
 </div></header>
