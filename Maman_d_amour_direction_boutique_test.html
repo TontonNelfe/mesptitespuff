@@ -52,7 +52,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
 </section>
 <div id="appShell" class="hidden">
 <header class="top"><div><h1><span class="brand-mark">M</span>Maman d’amour</h1><div class="sub">Gestion commerciale · Comptabilité · Produits & stocks</div><div style="margin-top:10px"><span class="sync-pill" id="syncStatus">● Connexion en cours…</span></div></div><div class="top-actions"><button class="secondary" onclick="exportCSV()">Exporter les opérations CSV</button><button class="danger" id="logoutBtn">Déconnexion</button></div></header>
-<div class="layout"><nav class="nav"><button class="active" data-tab="dashboard">▦ Tableau de bord</button><button data-tab="products">▤ Produits & stocks</button><button data-tab="sales">＋ Enregistrer une vente</button><button data-tab="expenses">− Dépenses</button><button data-tab="history">◷ Historique</button><button data-tab="shop">🛍 Boutique Mes P'tites Puff</button><button data-tab="members" id="membersNav" class="hidden">♙ Employés</button></nav>
+<div class="layout"><nav class="nav"><button class="active" data-tab="dashboard">▦ Tableau de bord</button><button data-tab="products">▤ Produits & stocks</button><button data-tab="sales">＋ Enregistrer une vente</button><button data-tab="expenses">− Dépenses</button><button data-tab="history">◷ Historique</button><button data-tab="shop">🛍 Boutique Mes P'tites Puff</button><button data-tab="siteSettings" id="siteSettingsNav" class="hidden">⚙ Apparence & musique</button><button data-tab="members" id="membersNav" class="hidden">♙ Employés</button></nav>
 <main class="tabs">
 <section id="dashboard" class="active"><div class="stats"><div class="stat"><small>CA encaissé · ce mois</small><strong id="monthCA">0,00 €</strong></div><div class="stat"><small>CA encaissé · total</small><strong id="totalCA">0,00 €</strong></div><div class="stat"><small>Dépenses enregistrées</small><strong id="totalExp">0,00 €</strong></div><div class="stat"><small>Résultat estimé</small><strong id="profit">0,00 €</strong></div></div>
 <div class="panel"><h2>Évolution du chiffre d'affaires — 7 derniers jours</h2><div class="chart" id="chart"></div><div class="note">Seules les ventes marquées comme encaissées sont incluses dans le chiffre d'affaires encaissé.</div></div>
@@ -112,7 +112,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
 
 
 
-<section id="members"><div class="panel"><h2>Gestion des employés</h2><p class="muted">Valide les comptes en attente ou suspends un accès. Seule la direction peut effectuer ces actions.</p><div class="tablewrap"><table><thead><tr><th>E-mail</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="memberRows"><tr><td colspan="4" class="empty">Chargement…</td></tr></tbody></table></div><button class="secondary" id="refreshMembers" type="button" style="margin-top:12px">Actualiser la liste</button><div id="memberStatus" class="note" role="status"></div></div></section>
+<section id="siteSettings"><div class="panel"><h2>Apparence de l’accueil</h2><p class="muted">Ces réglages sont publiés sur le site public et synchronisés pour tous les visiteurs.</p><form id="siteSettingsForm"><div class="row"><div class="field" style="flex-basis:100%"><label>Image de fond de l’accueil — URL de l’image</label><input id="siteHeroBackground" type="url" placeholder="https://exemple.com/fond.jpg"></div><div class="field" style="flex-basis:100%"><label>URL du fichier audio (MP3, OGG ou WAV)</label><input id="siteMusicUrl" type="url" placeholder="https://exemple.com/musique.mp3"></div><div class="field"><label>Titre affiché dans le lecteur</label><input id="siteMusicTitle" maxlength="90" placeholder="Ambiance Mes P'tites Puff"></div></div><div class="row"><button type="submit" id="saveSiteSettings">Enregistrer les réglages</button><button type="button" class="secondary" id="clearSiteBackground">Retirer le fond personnalisé</button></div><div class="note" id="siteSettingsStatus" role="status">Les modifications seront visibles après actualisation du site.</div></form></div><div class="panel"><h2>Aperçu du fond</h2><div id="siteBackgroundPreview" style="height:180px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,#28133e,#8850b9);background-size:cover;background-position:center"></div></div></section><section id="members"><div class="panel"><h2>Gestion des employés</h2><p class="muted">Valide les comptes en attente ou suspends un accès. Seule la direction peut effectuer ces actions.</p><div class="tablewrap"><table><thead><tr><th>E-mail</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="memberRows"><tr><td colspan="4" class="empty">Chargement…</td></tr></tbody></table></div><button class="secondary" id="refreshMembers" type="button" style="margin-top:12px">Actualiser la liste</button><div id="memberStatus" class="note" role="status"></div></div></section>
 </main></div><div class="foot">Données synchronisées en ligne · Les changements sont partagés avec les autres appareils connectés.</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -142,6 +142,7 @@ async function startSharedApp(user){
   currentUser=user;currentRole=member.role;startingUserId=null;
   const membersNav=document.getElementById('membersNav');
   if(membersNav)membersNav.classList.toggle('hidden',currentRole!=='direction');
+  const siteSettingsNav=document.getElementById('siteSettingsNav');if(siteSettingsNav)siteSettingsNav.classList.toggle('hidden',currentRole!=='direction');
   const clearButton=document.querySelector('#history button[onclick="clearData()"]');
   if(clearButton)clearButton.classList.toggle('hidden',currentRole!=='direction');
   document.getElementById('authPanel').classList.add('hidden');document.getElementById('appShell').classList.remove('hidden');setSyncStatus('Chargement des données…');
@@ -150,7 +151,7 @@ async function startSharedApp(user){
   if(row){db=normalizeDB(row.data);localStorage.setItem(KEY,JSON.stringify(db));lastRemoteJSON=JSON.stringify(db);render();setSyncStatus('Synchronisé · '+user.email)}
   else {const local=JSON.parse(localStorage.getItem(KEY)||'null');if(local&&confirm('La base commune est vide. Importer les données déjà présentes sur cet ordinateur ?'))db=normalizeDB(local);else db={products:[],sales:[],expenses:[],moves:[]};const {error:insertError}=await supabaseClient.from('app_shared_state').upsert({id:1,data:db});if(insertError){setSyncStatus('Erreur de sauvegarde');alert('Impossible de créer les données communes : '+insertError.message);return}lastRemoteJSON=JSON.stringify(db);localStorage.setItem(KEY,lastRemoteJSON);render();setSyncStatus('Synchronisé · '+user.email)}
   remoteReady=true;
-  if(currentRole==='direction')loadMembers();
+  if(currentRole==='direction'){loadMembers();loadSiteSettingsAdmin();}
   loadShopData();
   if(remoteChannel)supabaseClient.removeChannel(remoteChannel);
   remoteChannel=supabaseClient.channel('shared-state-changes').on('postgres_changes',{event:'UPDATE',schema:'public',table:'app_shared_state',filter:'id=eq.1'},payload=>{if(!remoteReady||!payload.new?.data)return;const incoming=normalizeDB(payload.new.data),json=JSON.stringify(incoming);if(json!==lastRemoteJSON){db=incoming;lastRemoteJSON=json;localStorage.setItem(KEY,json);render();setSyncStatus('Mis à jour · '+new Date().toLocaleTimeString('fr-BE'))}}).subscribe();
@@ -208,6 +209,31 @@ el('pendingRows').innerHTML=db.sales.filter(s=>!s.paid).map(s=>`<tr><td>${fmt(s.
 db.expenses.forEach(x=>{if(!x.id)x.id=crypto.randomUUID()});let hist=[...db.sales.map(s=>({id:s.id,date:s.date,type:'Vente',detail:s.name+' × '+s.qty+(s.client?' · Client : '+s.client:'')+(s.note?' · '+s.note:''),amount:s.total,status:s.paid?'Encaissée':'En attente',action:`<button class="secondary" onclick="editSale('${s.id}')">Modifier</button>`})),...db.expenses.map(x=>({id:x.id,date:x.date,type:'Dépense',detail:x.name+' · '+x.category,amount:-x.amount,status:'Enregistrée',action:`<button class="secondary" onclick="editExpense('${x.id}')">Modifier</button>`})),...db.moves.map(x=>({date:x.date,type:x.type,detail:x.detail,amount:x.amount,status:'Enregistré',action:'<span class="muted">—</span>'}))].sort((a,b)=>b.date.localeCompare(a.date));el('historyRows').innerHTML=hist.map(x=>`<tr><td>${fmt(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.detail)}</td><td class="${x.amount<0?'negative':''}">${money(x.amount)}</td><td>${esc(x.status)}</td><td>${x.action}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Aucune opération.</td></tr>';
 let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=d.toLocaleDateString('fr-CA');let sum=paid.filter(s=>new Date(s.date).toLocaleDateString('fr-CA')===key).reduce((a,s)=>a+s.total,0);days.push({label:d.toLocaleDateString('fr-BE',{weekday:'short'}),sum})}let max=Math.max(1,...days.map(x=>x.sum));el('chart').innerHTML=days.map(x=>`<div class="colbar" title="${money(x.sum)}" style="height:${Math.max(4,x.sum/max*100)}%"><small>${x.label}</small></div>`).join('')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function exportCSV(){let rows=[['Date','Type','Détail','Montant','Statut'],...db.sales.map(s=>[s.date,'Vente',s.name+' x '+s.qty,s.total,s.paid?'Encaissée':'En attente']),...db.expenses.map(x=>[x.date,'Dépense',x.name+' - '+x.category,-x.amount,'Enregistrée']),...db.moves.map(x=>[x.date,x.type,x.detail,x.amount,'Enregistré'])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='operations.csv';a.click();URL.revokeObjectURL(a.href)}function clearData(){if(currentRole!=='direction'){alert('Cette action est réservée à la direction.');return}if(confirm('Effacer toutes les données partagées de l’entreprise ? Cette action est irréversible.')){db={products:[],sales:[],expenses:[],moves:[]};save()}}
+
+async function loadSiteSettingsAdmin(){
+ if(currentRole!=='direction')return;
+ const status=el('siteSettingsStatus');if(status)status.textContent='Chargement des réglages…';
+ const {data,error}=await supabaseClient.from('site_settings').select('*').eq('id',1).maybeSingle();
+ if(error){if(status)status.textContent='Impossible de lire les réglages : '+error.message+' · Vérifie la migration SQL site_settings.';return}
+ el('siteHeroBackground').value=data?.hero_background_url||'';
+ el('siteMusicUrl').value=data?.music_url||'';
+ el('siteMusicTitle').value=data?.music_title||"Ambiance Mes P'tites Puff";
+ updateSiteBackgroundPreview();if(status)status.textContent='Réglages chargés.';
+}
+function updateSiteBackgroundPreview(){
+ const url=el('siteHeroBackground').value.trim(),preview=el('siteBackgroundPreview');
+ preview.style.backgroundImage=url?'linear-gradient(#1b102044,#1b102044),url('+JSON.stringify(url)+')':'linear-gradient(120deg,#28133e,#8850b9)';
+}
+el('siteHeroBackground')?.addEventListener('input',updateSiteBackgroundPreview);
+el('clearSiteBackground')?.addEventListener('click',()=>{el('siteHeroBackground').value='';updateSiteBackgroundPreview()});
+el('siteSettingsForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();if(currentRole!=='direction'){alert('Action réservée à la direction.');return}
+ const btn=el('saveSiteSettings'),status=el('siteSettingsStatus');btn.disabled=true;status.textContent='Enregistrement…';
+ const payload={id:1,hero_background_url:el('siteHeroBackground').value.trim()||null,music_url:el('siteMusicUrl').value.trim()||null,music_title:el('siteMusicTitle').value.trim()||"Ambiance Mes P'tites Puff",updated_at:new Date().toISOString()};
+ try{const {error}=await supabaseClient.from('site_settings').upsert(payload);if(error)throw error;status.textContent='Réglages enregistrés et publiés.';}
+ catch(err){status.textContent='Erreur : '+(err.message||String(err));}finally{btn.disabled=false}
+});
+
 // --- Gestion de la boutique Mes P'tites Puff ---
 let shopProducts=[], shopVariants=[], shopOrders=[], editingShopProductId=null;
 function addShopVariantRow(color='',size='M',stock=0){
