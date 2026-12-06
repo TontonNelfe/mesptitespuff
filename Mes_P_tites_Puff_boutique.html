@@ -506,8 +506,20 @@ body{background:#faf8ff;color:#211035}
 @media(max-width:560px){.footer-inner{gap:12px}.footer-inner .instagram-link{font-size:11px;padding:8px 12px}}
 
 </style>
+
+<style>
+#siteToastRegion{position:fixed;top:22px;right:22px;z-index:3000;display:grid;gap:10px;width:min(390px,calc(100vw - 32px));pointer-events:none}
+.site-toast{display:flex;align-items:flex-start;gap:11px;padding:14px 16px;border-radius:13px;background:#fff;border:1px solid #e8e2ee;box-shadow:0 12px 35px #24153224;color:#30263b;font:600 13px/1.5 Inter,system-ui,sans-serif;animation:toastIn .22s ease both;pointer-events:auto}
+.site-toast:before{content:"";flex:0 0 9px;width:9px;height:9px;border-radius:50%;margin-top:5px;background:#16a34a}
+.site-toast.error{border-color:#fecaca;background:#fffafa}.site-toast.error:before{background:#dc2626}
+.site-toast.success{border-color:#bbf7d0;background:#f7fff9}
+.site-toast .toast-close{margin-left:auto;background:transparent;color:#81778c;font-size:18px;line-height:1;padding:0 0 0 8px}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){#siteToastRegion{top:12px;right:12px;width:calc(100vw - 24px)}}
+</style>
 </head>
 <body>
+<div id="siteToastRegion" aria-live="polite" aria-atomic="false"></div>
 
 <header class="topbar"><div class="container topinner">
 <a class="brand" href="#accueil"><span><strong>Mes P'tites Puff</strong></span></a>
@@ -633,6 +645,18 @@ const SUPABASE_ANON_KEY = 'sb_publishable_Kg62OQn-2_soZtSUifyhTA_-Ha4lJ0S';
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let products=[],cart=[],reviewPayload=null,currentUser=null;
 const $=id=>document.getElementById(id);
+
+function showToast(message,type='error'){
+ const region=$('siteToastRegion');if(!region)return;
+ const toast=document.createElement('div');toast.className='site-toast '+(type==='success'?'success':'error');toast.setAttribute('role','status');
+ const label=document.createElement('span');label.textContent=String(message);
+ const close=document.createElement('button');close.type='button';close.className='toast-close';close.setAttribute('aria-label','Fermer');close.textContent='×';close.onclick=()=>toast.remove();
+ toast.append(label,close);region.appendChild(toast);
+ while(region.children.length>4)region.firstElementChild.remove();
+ window.setTimeout(()=>toast.remove(),5200);
+}
+window.alert=(message)=>showToast(message,/bienvenue|enregistr|créé|succès|merci|commande.*envoyée/i.test(String(message))?'success':'error');
+
 const money=n=>(Number(n)||0).toLocaleString('fr-BE',{style:'currency',currency:'EUR'});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -855,6 +879,7 @@ $('confirmOrder').onclick=async()=>{
   const {data,error}=await client.rpc('mda_create_shop_order',{p_customer_name:reviewPayload.customer_name,p_phone:reviewPayload.phone,p_delivery_mode:reviewPayload.delivery_mode,p_address:reviewPayload.address,p_note:reviewPayload.note,p_items:reviewPayload.items});
   $('confirmOrder').disabled=false;
   if(error){$('orderStatus').textContent='La commande n’a pas pu être envoyée : '+error.message;return}
+  showToast('Ta commande a bien été envoyée.','success');
   cart=[];reviewPayload=null;renderCart();
   $('successMessage').textContent='Ta commande a bien été envoyée. Garde ton téléphone à portée de main pour être recontacté.';
   showStep('success');
