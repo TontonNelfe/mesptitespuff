@@ -20,7 +20,7 @@ h1{font-size:clamp(43px,7vw,80px);line-height:1.02;letter-spacing:-3.5px;margin:
 .hero-note{margin-top:22px;font-size:11px;color:#e9ddf7;letter-spacing:.5px}
 .section-head{display:flex;align-items:end;justify-content:space-between;margin:55px 0 22px;gap:20px}.section-head h2{margin:0;font-size:30px;letter-spacing:-1px}.section-head p{margin:5px 0;color:var(--muted);font-size:13px}
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.category{min-height:190px;padding:22px;border:1px solid var(--line);border-radius:20px;background:white;box-shadow:0 10px 30px #30134c08;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s,box-shadow .2s}
+.category{color:inherit;text-decoration:none;min-height:190px;padding:22px;border:1px solid var(--line);border-radius:20px;background:white;box-shadow:0 10px 30px #30134c08;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s,box-shadow .2s}
 .category:hover{transform:translateY(-4px);border-color:#d8c6ed;box-shadow:0 16px 35px #30134c12}
 .orb{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,#eee4fb,#d7c0f1);display:grid;place-items:center;color:#6841a1;font-size:25px}
 .category h3{margin:16px 0 0;font-size:17px}.category small{color:var(--muted)}
@@ -52,7 +52,7 @@ const PUBLIC_SUPABASE_URL='https://odexadvmnxjpwbqtbjsc.supabase.co';
 const PUBLIC_SUPABASE_KEY='sb_publishable_Kg62OQn-2_soZtSUifyhTA_-Ha4lJ0S';
 const publicClient=window.supabase.createClient(PUBLIC_SUPABASE_URL,PUBLIC_SUPABASE_KEY);
 const audio=document.getElementById('siteAudio'),play=document.getElementById('musicPlay'),status=document.getElementById('musicStatus');
-const fmtTime=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
+audio.volume=0.65;\nconst fmtTime=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
 async function loadPublicSettings(){
  const {data,error}=await publicClient.from('site_settings').select('hero_background_url,music_url,music_title').eq('id',1).maybeSingle();
  if(error){status.textContent='Lecteur prêt — musique à configurer';console.warn('site_settings:',error.message);return}
