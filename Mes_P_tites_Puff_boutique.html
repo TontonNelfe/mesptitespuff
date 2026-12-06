@@ -104,10 +104,13 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 .primary:disabled{opacity:.55;cursor:wait}.notice{margin:12px 0;padding:13px 15px;border:1px solid #e6d9ee;border-radius:2px;background:#f2ebf6;color:#624174;font-size:11px}
 .note{color:#786e84;font-size:11px}.status{min-height:20px;margin-top:10px;color:var(--muted);font-size:11px}.hidden{display:none!important}.muted{color:var(--muted)}
 body:not(.customer-authenticated) header,body:not(.customer-authenticated) main,body:not(.customer-authenticated) footer{display:none!important}
-body:not(.customer-authenticated) #accountOverlay{display:flex!important;align-items:center;z-index:1000;background:rgba(25,13,39,.94)}
+/* Écran d'accueil client avant connexion : composition volontaire, sans masquer le formulaire sur mobile */
+body:not(.customer-authenticated) #accountOverlay{display:flex!important;align-items:center;justify-content:flex-end;z-index:1000;padding:5vh 7vw;background:radial-gradient(ellipse at 23% 45%,rgba(139,76,177,.32),transparent 38%),linear-gradient(125deg,#160d20 0%,#281638 55%,#180e23 100%);overflow:hidden}
+body:not(.customer-authenticated) #accountOverlay:before{content:"MES P'TITES PUFF\\A\\A Un univers à part.\\A\\A Découvre la boutique, retrouve tes favoris et suis tes commandes depuis ton espace client.";position:absolute;left:12vw;top:50%;transform:translateY(-15%);width:min(390px,34vw);white-space:pre-line;color:#f4eaf8;font-family:Georgia,"Times New Roman",serif;font-size:clamp(23px,2.4vw,36px);line-height:1.35;letter-spacing:-.4px;z-index:0}
+body:not(.customer-authenticated) #accountOverlay:after{content:"";position:absolute;left:15vw;top:13%;width:min(310px,23vw);aspect-ratio:1;background:url("./logo-officiel-mes-ptites-puff.jpg") center/contain no-repeat;filter:drop-shadow(0 20px 35px rgba(0,0,0,.35));z-index:0}
 body:not(.customer-authenticated) #closeAccount{display:none!important}
-#accountOverlay{align-items:center;z-index:40}
-#accountOverlay .modal{width:min(620px,calc(100% - 28px));max-height:92vh;overflow:auto;border:1px solid #e9ddff;border-radius:3px;background:#fff;color:#30263b;box-shadow:0 25px 80px rgba(20,5,30,.3)}
+#accountOverlay{align-items:center;justify-content:center;z-index:40}
+#accountOverlay .modal{position:relative;z-index:1;width:min(560px,calc(100% - 28px));max-height:92vh;overflow:auto;margin-right:2vw;border:1px solid #e9ddff;border-radius:4px;background:#fff;color:#30263b;box-shadow:0 25px 80px rgba(10,4,16,.38)}
 #accountOverlay .modalhead{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line);background:#fff}
 #accountOverlay .modalhead h2{margin:0;color:var(--purple);font-family:Georgia,serif;font-size:27px;font-weight:400}
 #accountOverlay .modalbody{padding:22px;background:#fff;color:#30263b}
@@ -152,7 +155,9 @@ body:not(.customer-authenticated) #closeAccount{display:none!important}
  .footer{padding:27px 0}.footer-inner{justify-content:center;gap:12px;text-align:center}.footer-brand{width:100%}
  .overlay{padding:0}.drawer{width:100%;padding:20px 17px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}
  #productOverlay{padding:10px}.product-modal-content{grid-template-columns:1fr;gap:12px;padding:8px 17px 22px}.product-modal-photo{min-height:220px;max-height:270px}.product-modal-photo img{max-height:270px}.product-modal-info h2{font-size:25px}
- #accountOverlay .modal{width:calc(100% - 24px)}#accountOverlay .modalbody{padding:10px 22px 26px}#accountOverlay .modalhead{padding-top:25px}
+ body:not(.customer-authenticated) #accountOverlay{justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,rgba(139,76,177,.3),transparent 55%),linear-gradient(145deg,#160d20,#281638 58%,#180e23)}
+ body:not(.customer-authenticated) #accountOverlay:before,body:not(.customer-authenticated) #accountOverlay:after{display:none}
+ #accountOverlay .modal{width:calc(100% - 24px);margin:0}#accountOverlay .modalbody{padding:10px 22px 26px}#accountOverlay .modalhead{padding-top:25px}
  #siteToastRegion{top:10px;right:10px;width:calc(100vw - 20px)}
 }
 @media(max-width:360px){.grid{grid-template-columns:1fr}.photo{height:210px}.desc{min-height:0}}
