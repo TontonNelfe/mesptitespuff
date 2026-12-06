@@ -177,6 +177,18 @@ body:not(.customer-authenticated) #closeAccount{display:none!important}
 <style>
 /* ===== NOUVEL UNIVERS VISUEL : STREET LUXE VIOLET / NOIR ===== */
 body:not(.customer-authenticated) .announcement{display:none!important}
+/* Connexion seule : aucun slogan, logo ou décor supplémentaire */
+body:not(.customer-authenticated) #accountOverlay{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:20px!important;background:#21152c!important;overflow:auto!important
+}
+body:not(.customer-authenticated) #accountOverlay:before,
+body:not(.customer-authenticated) #accountOverlay:after{display:none!important;content:none!important}
+body:not(.customer-authenticated) #accountOverlay .modal{
+ width:min(480px,calc(100% - 24px))!important;max-height:92vh!important;
+ margin:0!important;position:relative!important
+}
+
 :root{--purple:#8b4de8;--purple-dark:#4c1d75;--purple-bright:#b77aff;--ink:#20162b;--muted:#82788d;--line:#e9e1f1;--page:#f7f4fa}
 body{background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 .announcement{height:31px;display:flex;align-items:center;justify-content:center;gap:12px;background:#1a1024;color:#e9d8ff;font-size:9px;font-weight:850;letter-spacing:2px}
