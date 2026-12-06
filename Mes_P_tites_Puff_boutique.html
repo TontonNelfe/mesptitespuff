@@ -177,6 +177,68 @@ body:not(.customer-authenticated) #closeAccount{display:none!important}
 <style>
 /* ===== NOUVEL UNIVERS VISUEL : STREET LUXE VIOLET / NOIR ===== */
 body:not(.customer-authenticated) .announcement{display:none!important}
+
+/* ===== V1.5 — FINITION DE LA REFONTE BOUTIQUE ===== */
+/* Neutralise l'ancien voile clair qui créait le rectangle blanc sur le hero */
+.hero:before{content:none!important;display:none!important;background:none!important;inset:auto!important}
+.hero:after{pointer-events:none;right:-110px;top:-210px;left:auto;bottom:auto;width:430px;height:430px;border:1px solid rgba(226,190,255,.16);border-radius:50%;box-shadow:0 0 0 28px rgba(220,180,255,.025),0 0 0 58px rgba(220,180,255,.018)}
+.redesign-main{max-width:1320px;padding-left:40px;padding-right:40px}
+.topinner{height:76px;grid-template-columns:1fr auto 1fr;gap:22px}
+.brand-logo{width:44px;height:44px;flex-basis:44px;border-radius:12px;object-fit:cover}
+.brand strong{font-size:17px}
+.mainnav{gap:28px}
+.mainnav a{font-size:10px}
+.hero{min-height:360px!important;height:360px;margin:24px auto 54px;padding:34px 48px;grid-template-columns:1.1fr .9fr;gap:24px;border-radius:24px;background:radial-gradient(ellipse at 78% 20%,rgba(166,91,224,.34),transparent 34%),linear-gradient(112deg,#1b1027 0%,#2b173d 58%,#45205f 100%);box-shadow:0 18px 42px rgba(39,14,57,.15)}
+.hero-copy{padding:0;max-width:530px}
+.eyebrow{font-size:9px;letter-spacing:2px}
+.hero h1{max-width:500px;margin:16px 0 14px;font-size:clamp(43px,4.2vw,58px);line-height:1.02;letter-spacing:-2.2px}
+.hero p{max-width:390px;margin-bottom:20px;font-size:12px;line-height:1.75}
+.hero .primary{padding:12px 18px;border-radius:9px;font-size:9px}
+.hero-note{margin-top:17px;font-size:8px;letter-spacing:1px}
+.hero-art{min-height:0;padding:0;display:grid;place-items:center}
+.logo-showcase{width:min(100%,286px);aspect-ratio:1.18/1;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.015));box-shadow:inset 0 1px rgba(255,255,255,.1),0 18px 42px rgba(0,0,0,.2)}
+.logo-orbit{width:66%;box-shadow:none}
+.hero-logo{width:84%;height:84%;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.showcase-caption{bottom:12px;font-size:7px;letter-spacing:2px}
+.hero-index{right:18px;bottom:15px;color:#c6a9da}
+.catalogue-section{padding:0 0 68px}
+.catalogue-heading{margin-bottom:20px;padding-bottom:18px;border-color:#e5dce9}
+.catalogue-heading h2{font-size:36px;letter-spacing:-1.1px}
+.catalogue-heading p{font-size:12px}
+.shop-tools{margin:18px 0 24px}
+.searchbox{height:46px;border-radius:10px}
+.category-chip{border-radius:20px;padding:9px 15px}
+.category-chip.active{background:#7136a0;border-color:#7136a0}
+.grid{gap:17px}
+.product{border-radius:15px;box-shadow:0 5px 18px rgba(35,19,49,.045)}
+.photo{height:218px;border-radius:14px 14px 0 0}
+.pbody{padding:15px}
+.pbody h3{font-size:16px}
+.desc{font-size:11px;min-height:34px}
+.price{font-size:19px}
+.addbtn{border-radius:9px}
+.footer{padding:22px 0}
+@media(max-width:850px){
+ .redesign-main{padding-left:24px;padding-right:24px}
+ .hero{height:auto;min-height:340px!important;padding:30px 32px}
+ .hero h1{font-size:48px}
+ .logo-showcase{width:min(100%,250px)}
+}
+@media(max-width:650px){
+ .topinner{height:68px}
+ .brand-logo{width:38px;height:38px;flex-basis:38px;border-radius:10px}
+ .redesign-main{padding:0 14px}
+ .hero{height:auto;min-height:0!important;margin:16px auto 32px;padding:28px 22px 22px;grid-template-columns:1fr;gap:16px;border-radius:18px}
+ .hero h1{font-size:44px;letter-spacing:-2px}
+ .hero p{font-size:11px}
+ .hero-art{min-height:0}
+ .logo-showcase{width:min(100%,220px);aspect-ratio:1.2/1;border-radius:16px}
+ .hero-logo{width:78%;height:78%}
+ .hero-index{right:12px;bottom:9px}
+ .catalogue-heading h2{font-size:29px}
+ .photo{height:155px}
+}
+
 /* Connexion seule : aucun slogan, logo ou décor supplémentaire */
 body:not(.customer-authenticated) #accountOverlay{
  display:flex!important;align-items:center!important;justify-content:center!important;
