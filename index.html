@@ -116,7 +116,7 @@ async function loadPublicSettings(){
    if(audio.readyState>=1)restore();else audio.addEventListener('loadedmetadata',restore,{once:true});
    try{sessionStorage.removeItem('mpp_music_state')}catch(e){}
   }
-  if(musicPlaylist.length){let keep=musicPlaylist.findIndex(t=>t.url===previousUrl);if(keep<0)keep=0;if(changed||!audio.src){setMusicTrack(keep,false);if(wasPlaying){audio.currentTime=oldTime||0;audio.play().then(()=>{play.textContent='Ⅱ';status.textContent='Lecture en cours'}).catch(()=>{});}}if(!musicAutoplayAttempted){musicAutoplayAttempted=true;attemptMusicAutoplay();}}
+  if(musicPlaylist.length){let keep=musicPlaylist.findIndex(t=>t.url===previousUrl);if(keep<0)keep=0;if(restoreIndex<0&&(changed||!audio.src)){setMusicTrack(keep,false);if(wasPlaying){audio.currentTime=oldTime||0;audio.play().then(()=>{play.textContent='Ⅱ';status.textContent='Lecture en cours'}).catch(()=>{});}}if(restoreIndex<0&&!musicAutoplayAttempted){musicAutoplayAttempted=true;attemptMusicAutoplay();}}
   else status.textContent='Aucune musique configurée';
  }
  const heroResult=await db.from('site_settings').select('hero_background_url,hero_background_type,hero_background_overlay').eq('id',1).maybeSingle();
