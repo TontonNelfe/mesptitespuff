@@ -309,6 +309,12 @@ body{animation:shopPageIn .45s ease both}
 }
 @media(max-width:370px){.grid{grid-template-columns:1fr}.photo{height:205px}}
 </style>
+<style>
+.snow-layer{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.snowflake{position:absolute;top:-20px;left:var(--x);color:#fff;text-shadow:0 1px 5px #75628b88;font-size:var(--size);opacity:var(--opacity);animation:snow-fall var(--duration) linear var(--delay) infinite;will-change:transform}
+@keyframes snow-fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}50%{transform:translate3d(var(--drift),50vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--drift)*-.45),110vh,0) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.snow-layer{display:none}}
+</style>
 </head>
 <body>
 <div id="siteToastRegion" aria-live="polite" aria-atomic="false"></div><div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
