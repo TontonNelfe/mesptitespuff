@@ -489,7 +489,7 @@ async function loadProducts(){
   $('products').innerHTML='<div class="empty">Chargement de la collection…</div>';
   const results=await Promise.all([client.from('public_shop_catalog').select('*').order('display_order').order('name'),client.from('shop_promotions').select('product_id,promo_price').eq('active',true)]);const data=results[0].data,error=results[0].error,promoRows=results[1].data,promoError=results[1].error;
   if(error){$('products').innerHTML='<div class="empty">La boutique ne peut pas charger les articles pour le moment. Vérifie que la configuration Supabase a bien été exécutée.</div>';console.error(error);return}
-  products=data||[];
+  products=data||[];promoMap=new Map((promoError?[]:(promoRows||[])).map(x=>[String(x.product_id),Number(x.promo_price)]));
   renderProducts();
 }
 let activeCategory='all';
@@ -538,9 +538,7 @@ function openProduct(productId) {
   $('modalProductDescription').textContent = p.description || '';
   $('modalProductPrice').innerHTML = effectivePrice(p)<Number(p.price)?'<span class="price-old">'+money(p.price)+'</span> <span class="price-current">'+money(effectivePrice(p))+'</span>':money(p.price);
 
-  $('modalProductPhoto').innerHTML = p.photo_url
-    ? `<img src="${esc(p.photo_url)}" alt="${esc(p.name)}">`
-    : '<span class="placeholder">✦</span>';
+  $('modalProductPhoto').innerHTML = (effectivePrice(p)<Number(p.price)?'<span class="promo-pill">PROMO</span>':'')+(p.photo_url?`<img src="${esc(p.photo_url)}" alt="${esc(p.name)}">`:'<span class="placeholder">✦</span>')+(variants.length?'':'<span class="soldout-badge">RUPTURE DE STOCK</span>');
 
   const variants = (p.variants || []).filter(v => Number(v.stock) > 0);
   const colors = [...new Set(variants.map(v => v.color))];
@@ -555,7 +553,7 @@ function openProduct(productId) {
 
   $('modalProductStock').textContent = variants.length
     ? 'Disponible'
-    : 'Victime de son succès';
+    : 'RUPTURE DE STOCK — article indisponible';
 
   updateModalSizes();
 
