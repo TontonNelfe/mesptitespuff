@@ -338,6 +338,16 @@ body{animation:shopPageIn .45s ease both}
  body:not(.customer-authenticated) #accountOverlay .modalbody{padding:14px;}
 }
 </style>
+<style id="persistentMusicPlayerStyles">/* Lecteur flottant global : hors des conteneurs de navigation/scroll */
+#siteMusicPlayer{
+ position:fixed!important;left:max(20px,env(safe-area-inset-left))!important;right:auto!important;
+ top:auto!important;bottom:max(20px,env(safe-area-inset-bottom))!important;
+ z-index:2147483000!important;transform:none!important;float:none!important;
+ margin:0!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+}
+@media(max-width:600px){
+ #siteMusicPlayer{left:max(14px,env(safe-area-inset-left))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;width:min(300px,calc(100vw - 28px))!important}
+}</style>
 </head>
 <body>
 <div id="siteToastRegion" aria-live="polite" aria-atomic="false"></div><div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
@@ -485,6 +495,10 @@ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // Réglages publics de l’accueil et lecteur musical partagé avec la page d’accueil
 const siteMusicAudio=document.getElementById('siteMusicAudio');
 const siteMusicPlay=document.getElementById('siteMusicPlay');
+// Le lecteur est enfant direct de body pour rester fixe, même si les sections changent.
+const persistentMusicPlayer=document.getElementById('siteMusicPlayer');
+if(persistentMusicPlayer&&persistentMusicPlayer.parentElement!==document.body)document.body.appendChild(persistentMusicPlayer);
+if(persistentMusicPlayer)Object.assign(persistentMusicPlayer.style,{position:'fixed',left:'max(20px, env(safe-area-inset-left))',right:'auto',top:'auto',bottom:'max(20px, env(safe-area-inset-bottom))',zIndex:'2147483000',transform:'none',margin:'0'});
 siteMusicAudio.volume=0.15;document.getElementById("siteMusicVolume").value=15;
 const siteMusicStatus=document.getElementById('siteMusicStatus');
 const siteTime=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
@@ -502,15 +516,20 @@ async function attemptSiteMusicAutoplay(){
   }
  }
 }
+function normalizedMusicUrl(url){try{return new URL(url,window.location.href).href}catch{return String(url||'')}}
 function setSiteMusicTrack(i,autoplay=false){
  if(!siteMusicPlaylist.length)return;
  siteMusicIndex=(i+siteMusicPlaylist.length)%siteMusicPlaylist.length;
  const track=siteMusicPlaylist[siteMusicIndex];
- if(siteMusicAudio.src!==track.url){siteMusicAudio.pause();siteMusicAudio.src=track.url;document.getElementById('siteMusicSeek').value=0;document.getElementById('siteMusicElapsed').textContent='0:00';document.getElementById('siteMusicDuration').textContent='0:00';}
+ const sameTrack=normalizedMusicUrl(siteMusicAudio.currentSrc||siteMusicAudio.src)===normalizedMusicUrl(track.url);
+ if(!sameTrack){
+  siteMusicAudio.pause();siteMusicAudio.src=track.url;siteMusicAudio.load();
+  document.getElementById('siteMusicSeek').value=0;document.getElementById('siteMusicElapsed').textContent='0:00';document.getElementById('siteMusicDuration').textContent='0:00';
+ }
  document.getElementById('siteMusicTitle').textContent=track.title||'Mes P\'tites Puff';
  siteMusicPlay.disabled=false;siteMusicStatus.textContent=(siteMusicIndex+1)+' / '+siteMusicPlaylist.length;
  document.getElementById('siteMusicPrev').disabled=siteMusicPlaylist.length<2;document.getElementById('siteMusicNext').disabled=siteMusicPlaylist.length<2;
- if(autoplay)siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Clique une fois sur la page pour lancer la musique'});
+ if(autoplay&&!sameTrack)siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Clique une fois sur la page pour lancer la musique'});
  else siteMusicPlay.textContent=siteMusicAudio.paused?'▶':'Ⅱ';
 }
 async function loadPublicSiteSettings(){
@@ -522,15 +541,24 @@ async function loadPublicSiteSettings(){
   console.warn('Chargement playlist:',musicResult.error);
  }else{
   const data=musicResult.data||{};
-  const previousUrl=siteMusicAudio.src,wasPlaying=!siteMusicAudio.paused,oldTime=siteMusicAudio.currentTime;
+  const wasPlaying=!siteMusicAudio.paused,oldTime=siteMusicAudio.currentTime;
+  const currentUrl=normalizedMusicUrl(siteMusicAudio.currentSrc||siteMusicAudio.src);
   const nextPlaylist=Array.isArray(data.music_playlist)?data.music_playlist.filter(t=>t&&t.url):[];
   if(!nextPlaylist.length&&data.music_url)nextPlaylist.push({title:data.music_title||'Ambiance boutique',url:data.music_url});
-  const changed=JSON.stringify(nextPlaylist)!==JSON.stringify(siteMusicPlaylist);
+  const currentIndex=nextPlaylist.findIndex(t=>normalizedMusicUrl(t.url)===currentUrl);
+  const activeTrackStillExists=!!currentUrl&&currentIndex>=0;
   siteMusicPlaylist=nextPlaylist;
   if(siteMusicPlaylist.length){
-   let keep=siteMusicPlaylist.findIndex(t=>t.url===previousUrl);
-   if(keep<0)keep=0;
-   if(changed||!siteMusicAudio.src){setSiteMusicTrack(keep,false);if(wasPlaying){siteMusicAudio.currentTime=oldTime||0;siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{});}}
+   if(activeTrackStillExists){
+    siteMusicIndex=currentIndex;
+    document.getElementById('siteMusicTitle').textContent=siteMusicPlaylist[siteMusicIndex].title||'Mes P\'tites Puff';
+    siteMusicPlay.disabled=false;
+   }else{
+    const nextIndex=Math.min(siteMusicIndex,siteMusicPlaylist.length-1);
+    setSiteMusicTrack(nextIndex,false);
+    if(wasPlaying){siteMusicAudio.currentTime=oldTime||0;siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{});}
+   }
+   document.getElementById('siteMusicPrev').disabled=siteMusicPlaylist.length<2;document.getElementById('siteMusicNext').disabled=siteMusicPlaylist.length<2;
    if(!siteMusicAutoplayAttempted){siteMusicAutoplayAttempted=true;attemptSiteMusicAutoplay();}
   }else siteMusicStatus.textContent='Aucune musique configurée';
  }
