@@ -491,11 +491,23 @@ const siteTime=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60
 let siteMusicPlaylist=[],siteMusicIndex=0;
 function setSiteMusicTrack(i,autoplay=false){if(!siteMusicPlaylist.length)return;siteMusicIndex=(i+siteMusicPlaylist.length)%siteMusicPlaylist.length;const track=siteMusicPlaylist[siteMusicIndex];siteMusicAudio.pause();siteMusicAudio.src=track.url;document.getElementById('siteMusicTitle').textContent=track.title||'Mes P\'tites Puff';document.getElementById('siteMusicSeek').value=0;document.getElementById('siteMusicElapsed').textContent='0:00';document.getElementById('siteMusicDuration').textContent='0:00';siteMusicPlay.disabled=false;siteMusicStatus.textContent=(siteMusicIndex+1)+' / '+siteMusicPlaylist.length;document.getElementById('siteMusicPrev').disabled=siteMusicPlaylist.length<2;document.getElementById('siteMusicNext').disabled=siteMusicPlaylist.length<2;if(autoplay)siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Appuie sur lecture'});else siteMusicPlay.textContent='▶'}
 async function loadPublicSiteSettings(){
- const {data,error}=await client.from('site_settings').select('hero_background_url,music_url,music_title,music_playlist').eq('id',1).maybeSingle();
+ const {data,error}=await client.from('site_settings').select('hero_background_url,hero_background_type,hero_background_overlay,music_url,music_title,music_playlist').eq('id',1).maybeSingle();
  if(error){siteMusicStatus.textContent='Réglages à configurer';console.warn('site_settings:',error.message);return}
- if(data?.hero_background_url){const hero=document.getElementById('accueil');if(hero)hero.style.backgroundImage='linear-gradient(115deg,rgba(31,13,53,.78),rgba(83,40,130,.48)),url('+JSON.stringify(data.hero_background_url)+')';}
+ const hero=document.getElementById('accueil');
+ if(hero&&data?.hero_background_url){
+  const overlay=Math.max(0,Math.min(85,Number(data.hero_background_overlay??45)))/100;
+  hero.style.backgroundImage=data.hero_background_type==='video'?'none':'linear-gradient(rgba(0,0,0,'+overlay+'),rgba(0,0,0,'+overlay+')),url('+JSON.stringify(data.hero_background_url)+')';
+  if(data.hero_background_type==='video'){
+   hero.style.position='relative';hero.style.overflow='hidden';
+   const video=document.createElement('video');video.src=data.hero_background_url;video.autoplay=true;video.muted=true;video.loop=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
+   Object.assign(video.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'cover',zIndex:'0',pointerEvents:'none'});
+   const shade=document.createElement('div');Object.assign(shade.style,{position:'absolute',inset:'0',background:'rgba(0,0,0,'+overlay+')',zIndex:'0',pointerEvents:'none'});
+   hero.prepend(video);hero.insertBefore(shade,video.nextSibling);
+   [...hero.children].filter(node=>node!==video&&node!==shade).forEach(node=>{node.style.position='relative';node.style.zIndex='1';});
+  }
+ }
  siteMusicPlaylist=Array.isArray(data?.music_playlist)?data.music_playlist.filter(t=>t&&t.url):[];
- if(!siteMusicPlaylist.length&&data?.music_url)siteMusicPlaylist=[{title:data.music_title||'Ambiance Mes P\'tites Puff',url:data.music_url}];
+ if(!siteMusicPlaylist.length&&data?.music_url)siteMusicPlaylist=[{title:data.music_title||'Ambiance boutique',url:data.music_url}];
  if(siteMusicPlaylist.length)setSiteMusicTrack(0,false);
 }
 siteMusicPlay.addEventListener('click',async()=>{if(!siteMusicAudio.src)return;try{if(siteMusicAudio.paused){await siteMusicAudio.play();siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}else{siteMusicAudio.pause();siteMusicPlay.textContent='▶';siteMusicStatus.textContent='En pause'}}catch(e){siteMusicStatus.textContent='Lecture impossible : vérifie le lien audio'}});
