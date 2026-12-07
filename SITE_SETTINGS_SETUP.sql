@@ -5,8 +5,11 @@ create table if not exists public.site_settings (
   hero_background_url text,
   music_url text,
   music_title text not null default 'Ambiance Mes P''tites Puff',
+  music_playlist jsonb not null default '[]'::jsonb,
   updated_at timestamptz not null default now()
 );
+
+alter table public.site_settings add column if not exists music_playlist jsonb not null default '[]'::jsonb;
 
 alter table public.site_settings enable row level security;
 
