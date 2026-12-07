@@ -292,7 +292,7 @@ body{animation:shopPageIn .45s ease both}
 @media(max-width:650px){
  .announcement{height:27px;font-size:8px;letter-spacing:1.5px}
  .topinner{height:67px}.brand{gap:8px}.brand-logo{width:40px;height:40px;flex-basis:40px}.brand strong{font-size:13px}.brand small{font-size:7px;letter-spacing:1.3px}
- .mainnav{display:none}.head-actions{gap:3px}.account-link{padding:8px;font-size:0}.account-symbol{font-size:19px}
+ .mainnav{display:flex;order:3;width:100%;justify-content:center;gap:clamp(10px,4vw,20px);margin:0;padding:0 0 8px}.mainnav a{font-size:10px}.topinner{height:auto;min-height:67px;flex-wrap:wrap}.head-actions{gap:3px}.account-link{padding:8px;font-size:0}.account-symbol{font-size:19px}
  .cartbtn{padding:9px 11px;font-size:10px;gap:5px}
  .redesign-main{padding:0 14px}
  .hero{grid-template-columns:1fr;gap:18px;margin:18px auto 29px;padding:32px 22px 20px;border-radius:21px;text-align:left}
@@ -311,12 +311,12 @@ body{animation:shopPageIn .45s ease both}
 </style>
 </head>
 <body>
-<div id="siteToastRegion" aria-live="polite" aria-atomic="false"></div>
+<div id="siteToastRegion" aria-live="polite" aria-atomic="false"></div><div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
 <div class="announcement" aria-label="Actualité de la boutique"><div class="announcement-label">MES P'TITES PUFF</div><div class="announcement-track"><span>✦ LA BOUTIQUE OFFICIELLE</span><span>✧ EXPLORE LA COLLECTION</span><span>✦ DÉCOUVRE LES CATÉGORIES</span><span>✧ LA BOUTIQUE OFFICIELLE</span><span>✦ EXPLORE LA COLLECTION</span><span>✧ DÉCOUVRE LES CATÉGORIES</span></div></div>
 <header class="topbar"><div class="container topinner">
 <a class="brand" href="./"><img class="brand-logo" src="./logo-officiel-mes-ptites-puff.jpg" alt="Logo Mes P'tites Puff"><span><strong>Mes P'tites Puff</strong><small>BOUTIQUE OFFICIELLE</small></span></a>
-<nav class="mainnav" aria-label="Navigation principale"><a href="./">Accueil</a><a href="#catalogue">La collection</a></nav>
+<nav class="mainnav" aria-label="Navigation principale"><a href="./">Accueil</a><a href="#catalogue" aria-current="page">Boutique</a><a href="#catalogue">Nouveautés</a><a href="#infos">Informations</a></nav>
 <div class="head-actions"><button class="account-link" id="openAccount"><span class="account-symbol">♙</span><span>Mon compte</span></button><button class="cartbtn" id="openCart"><span class="bag-symbol">⌑</span> Panier <b id="cartCount">0</b></button></div>
 </div></header>
 
@@ -341,7 +341,7 @@ body{animation:shopPageIn .45s ease both}
 <audio id="siteMusicAudio" preload="metadata"></audio>
 </aside>
 
-<footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="#accueil">Mes P'tites Puff<span>.</span></a><span>Merci de ta visite.</span><a class="instagram-link" href="https://www.instagram.com/pu_ff.ll/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Mes P'tites Puff : @pu_ff.ll"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg><span>@pu_ff.ll</span></a></div></footer>
+<section id="infos" class="container" style="padding:0 24px 38px"><div class="catalogue-heading"><div><h2>Informations</h2><p>Une question sur la boutique ? Retrouve ici les informations utiles.</p></div></div></section><footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="#accueil">Mes P'tites Puff<span>.</span></a><span>Merci de ta visite.</span><a class="instagram-link" href="https://www.instagram.com/pu_ff.ll/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Mes P'tites Puff : @pu_ff.ll"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg><span>@pu_ff.ll</span></a></div></footer>
 
 <div class="overlay" id="accountOverlay">
   <div class="modal">
@@ -466,7 +466,9 @@ siteMusicAudio.addEventListener('timeupdate',()=>{document.getElementById('siteM
 siteMusicAudio.addEventListener('ended',()=>{siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Lecture terminée'});
 document.getElementById('siteMusicCollapse').addEventListener('click',()=>{const p=document.getElementById('siteMusicPlayer');p.classList.toggle('collapsed');document.getElementById('siteMusicCollapse').textContent=p.classList.contains('collapsed')?'+':'−'});
 
-let products=[],cart=[],reviewPayload=null,currentUser=null;
+let products=[],cart=[],reviewPayload=null,currentUser=null,promoMap=new Map();
+const effectivePrice=p=>{const n=Number(promoMap.get(String(p.id)));return Number.isFinite(n)&&n>0&&n<Number(p.price)?n:Number(p.price)};
+function startSnow(){const layer=document.getElementById('snowLayer');if(!layer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<38;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=i%5===0?'❄':'•';f.style.setProperty('--x',Math.random()*100+'%');f.style.setProperty('--size',(5+Math.random()*11)+'px');f.style.setProperty('--opacity',(0.28+Math.random()*.5).toFixed(2));f.style.setProperty('--duration',(11+Math.random()*18)+'s');f.style.setProperty('--delay',(-Math.random()*25)+'s');f.style.setProperty('--drift',(Math.random()*80-40)+'px');layer.appendChild(f)}}
 const $=id=>document.getElementById(id);
 
 function showToast(message,type='error'){
@@ -485,7 +487,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 async function loadProducts(){
   $('products').innerHTML='<div class="empty">Chargement de la collection…</div>';
-  const {data,error}=await client.from('public_shop_catalog').select('*').order('display_order').order('name');
+  const results=await Promise.all([client.from('public_shop_catalog').select('*').order('display_order').order('name'),client.from('shop_promotions').select('product_id,promo_price').eq('active',true)]);const data=results[0].data,error=results[0].error,promoRows=results[1].data,promoError=results[1].error;
   if(error){$('products').innerHTML='<div class="empty">La boutique ne peut pas charger les articles pour le moment. Vérifie que la configuration Supabase a bien été exécutée.</div>';console.error(error);return}
   products=data||[];
   renderProducts();
@@ -510,8 +512,8 @@ function renderProducts(){
   if(!visible.length){$('products').innerHTML='<div class="empty">Aucun produit ne correspond. Essaie une autre recherche.</div>';if($('resultsCount'))$('resultsCount').textContent='0 produit';return}
   $('products').innerHTML=visible.map(p=>{
     const variants=(p.variants||[]).filter(v=>Number(v.stock)>0);
-    const colors=[...new Set(variants.map(v=>v.color))],available=variants.length>0;
-    return `<article class="product"><div class="photo">${p.photo_url?`<img src="${esc(p.photo_url)}" alt="${esc(p.name)}" loading="lazy">`:'<span class="placeholder">✦</span>'}</div><div class="pbody"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.description||'')}</p><div class="price">${money(p.price)}</div><div class="stockhint">${available?'Disponible':'Victime de son succès'}</div><div class="selectors"><div class="field"><label>Goût</label><select id="color-${p.id}" ${available?'':'disabled'}>${colors.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div><div class="field"><label>Style</label><select id="size-${p.id}" ${available?'':'disabled'}></select></div></div><button class="addbtn" ${available?'':'disabled'} onclick="addToCart('${p.id}')">${available?'Ajouter au panier':'Indisponible'}</button></div></article>`;
+     const colors=[...new Set(variants.map(v=>v.color))],available=variants.length>0,price=effectivePrice(p),isPromo=price<Number(p.price);
+     return `<article class="product ${available?'':'sold-out'}"><div class="photo">${isPromo?'<span class="promo-pill">PROMO</span>':''}${available?'':'<span class="soldout-badge">RUPTURE DE STOCK</span>'}${p.photo_url?`<img src="${esc(p.photo_url)}" alt="${esc(p.name)}" loading="lazy">`:'<span class="placeholder">✦</span>'}</div><div class="pbody"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.description||'')}</p><div class="price-line">${isPromo?`<span class="price-old">${money(p.price)}</span>`:''}<span class="price-current">${money(price)}</span></div><div class="stockhint">${available?'Disponible':'Victime de son succès'}</div><div class="selectors"><div class="field"><label>Goût</label><select id="color-${p.id}" ${available?'':'disabled'}>${colors.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div><div class="field"><label>Style</label><select id="size-${p.id}" ${available?'':'disabled'}></select></div></div><button class="addbtn" ${available?'':'disabled'} onclick="addToCart('${p.id}')">${available?'Ajouter au panier':'Indisponible'}</button></div></article>`;
   }).join('');
   visible.forEach(p=>{const color=$('color-'+p.id);if(color){color.addEventListener('change',()=>updateSizes(p.id));updateSizes(p.id)}});
   if($('resultsCount'))$('resultsCount').textContent=`${visible.length} produit${visible.length>1?'s':''}`;
@@ -534,7 +536,7 @@ function openProduct(productId) {
 
   $('modalProductName').textContent = p.name;
   $('modalProductDescription').textContent = p.description || '';
-  $('modalProductPrice').textContent = money(p.price);
+  $('modalProductPrice').innerHTML = effectivePrice(p)<Number(p.price)?'<span class="price-old">'+money(p.price)+'</span> <span class="price-current">'+money(effectivePrice(p))+'</span>':money(p.price);
 
   $('modalProductPhoto').innerHTML = p.photo_url
     ? `<img src="${esc(p.photo_url)}" alt="${esc(p.name)}">`
@@ -607,7 +609,7 @@ $('modalAddToCart').onclick = () => {
       name: p.name,
       color: variant.color,
       size: variant.size,
-      price: Number(p.price),
+      price: effectivePrice(p),
       quantity: 1,
       stock: Number(variant.stock)
     });
@@ -647,7 +649,7 @@ function addToCart(productId){
   if(!p||!variant)return;
   const existing=cart.find(x=>x.variant_id===variant.id);
   if(existing){if(existing.quantity>=variant.stock)return alert('La quantité disponible est atteinte.');existing.quantity++}
-  else cart.push({variant_id:variant.id,product_id:p.id,name:p.name,color:variant.color,size:variant.size,price:Number(p.price),quantity:1,stock:Number(variant.stock)});
+  else cart.push({variant_id:variant.id,product_id:p.id,name:p.name,color:variant.color,size:variant.size,price:effectivePrice(p),quantity:1,stock:Number(variant.stock)});
   renderCart();$('cartOverlay').classList.add('show');showStep('cart');
 }
 function deliveryFee(){return document.querySelector('input[name="delivery"]:checked')?.value==='delivery'?2:0}
@@ -780,7 +782,7 @@ client.auth.onAuthStateChange(()=>{setTimeout(()=>loadCustomerAccount(),0)});
 
 renderCart();
 loadCustomerAccount();
-loadPublicSiteSettings();
+loadPublicSiteSettings();startSnow();
 </script>
 </body>
 </html>
