@@ -303,6 +303,32 @@ body{animation:shopPageIn .45s ease both}
 @keyframes snow-fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}50%{transform:translate3d(var(--drift),50vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--drift)*-.45),110vh,0) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.snow-layer{display:none}}
 </style>
+
+<style>
+/* Lecteur musical — finition premium */
+.site-music-player{width: min(390px,calc(100vw - 28px));min-height:132px;padding:17px 18px 15px;display:grid;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:auto auto;gap:14px 10px;align-items:center;border:1px solid rgba(255,255,255,.28);border-radius:23px;background:radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.2),transparent 42%),linear-gradient(135deg,#8150bd 0%,#623393 54%,#48206f 100%);box-shadow:0 16px 42px rgba(48,20,76,.28),inset 0 1px rgba(255,255,255,.24);backdrop-filter:blur(18px);transition:width .28s ease,min-height .28s ease,padding .28s ease,border-radius .28s ease}
+.site-music-player .music-track{min-width:0}
+.site-music-player .music-track strong{display:block;font-size:13px;font-weight:850;letter-spacing:-.15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-music-player .music-track small{display:block;margin-top:3px;font-size:10px;color:#eadcf8;letter-spacing:.1px}
+.site-music-player .music-collapse{width:34px;height:34px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:19px;cursor:pointer;transition:background .2s,transform .2s}
+.site-music-player .music-collapse:hover{background:rgba(255,255,255,.24);transform:scale(1.04)}
+.site-music-player .music-controls{grid-column:1/-1;display:flex;align-items:center;gap:9px;min-width:0}
+.site-music-player .music-skip{width:26px;height:30px;flex:0 0 26px;padding:3px;border:0;border-radius:8px;background:transparent;color:rgba(255,255,255,.88);cursor:pointer;display:grid;place-items:center;transition:color .18s,transform .18s,background .18s}
+.site-music-player .music-skip svg{width:20px;height:20px;display:block}
+.site-music-player .music-skip:hover{color:#fff;background:rgba(255,255,255,.13);transform:scale(1.12)}
+.site-music-player .music-skip:disabled{opacity:.35;cursor:not-allowed}
+.site-music-player .music-play{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#fff;color:#5a2c87;font-size:17px;font-weight:900;box-shadow:0 5px 15px rgba(27,8,45,.22);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.site-music-player .music-play:hover{transform:scale(1.08);box-shadow:0 7px 20px rgba(27,8,45,.3)}
+.site-music-player .music-play:disabled{opacity:.55;cursor:not-allowed}
+.site-music-player .music-time{font-size:9px;color:#f1e7fa;white-space:nowrap;font-variant-numeric:tabular-nums}
+.site-music-player .music-seek{flex:1;min-width:35px;width:auto;accent-color:#fff;height:4px;cursor:pointer}
+.site-music-player .music-volume-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#f1e7fa;white-space:nowrap}
+.site-music-player .music-volume-label input{width:48px;accent-color:#fff;height:4px;cursor:pointer}
+.site-music-player.collapsed{width:62px;min-width:62px;height:62px;min-height:62px;padding:9px;display:flex;justify-content:center;align-items:center;border-radius:19px}
+.site-music-player.collapsed .music-track,.site-music-player.collapsed .music-controls{display:none}
+.site-music-player.collapsed .music-collapse{width:42px;height:42px;border:0;border-radius:14px;background:rgba(255,255,255,.18);font-size:22px}
+@media(max-width:420px){.site-music-player{left:12px;bottom:12px;width:calc(100vw - 24px);padding:14px 13px}.site-music-player .music-controls{gap:6px}.site-music-player .music-volume-label input{width:38px}}
+</style>
 </head>
 <body>
 <div id="siteToastRegion" aria-live="polite" aria-atomic="false"></div><div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
@@ -329,10 +355,18 @@ body{animation:shopPageIn .45s ease both}
 </main>
 
 <aside class="site-music-player" id="siteMusicPlayer" aria-label="Lecteur musical">
-<button class="music-play" id="siteMusicPlay" aria-label="Lire la musique" disabled>▶</button>
-<div class="music-track"><strong id="siteMusicTitle">Ambiance Mes P'tites Puff</strong><small id="siteMusicStatus">Aucune musique configurée</small></div>
-<button class="music-collapse" id="siteMusicCollapse" aria-label="Réduire le lecteur">−</button><div class="music-controls"><button class="music-skip" id="siteMusicPrev" aria-label="Musique précédente">‹</button><button class="music-skip" id="siteMusicNext" aria-label="Musique suivante">›</button><span class="music-time" id="siteMusicElapsed">0:00</span><input class="music-seek" id="siteMusicSeek" type="range" min="0" max="100" value="0" aria-label="Position de lecture"><span class="music-time" id="siteMusicDuration">0:00</span><label class="music-volume-label">VOL <input id="siteMusicVolume" type="range" min="0" max="100" value="65" aria-label="Volume"></label></div>
-<audio id="siteMusicAudio" preload="metadata"></audio>
+ <div class="music-track"><strong id="siteMusicTitle">Ambiance Mes P'tites Puff</strong><small id="siteMusicStatus">Lecteur prêt — musique à configurer</small></div>
+ <button class="music-collapse" id="siteMusicCollapse" aria-label="Réduire le lecteur">−</button>
+ <div class="music-controls">
+ <button class="music-skip" id="siteMusicPrev" aria-label="Musique précédente" title="Précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 6 8 12l11 6V6Z" fill="currentColor"/></svg></button>
+ <button class="music-play" id="siteMusicPlay" aria-label="Lire la musique" disabled>▶</button>
+ <button class="music-skip" id="siteMusicNext" aria-label="Musique suivante" title="Suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 6l11 6-11 6V6Z" fill="currentColor"/></svg></button>
+ <span class="music-time" id="siteMusicElapsed">0:00</span>
+ <input class="music-seek" id="siteMusicSeek" type="range" min="0" max="100" value="0" aria-label="Position de lecture">
+ <span class="music-time" id="siteMusicDuration">0:00</span>
+ <label class="music-volume-label">VOL <input id="siteMusicVolume" type="range" min="0" max="100" value="65" aria-label="Volume"></label>
+ </div>
+ <audio id="siteMusicAudio" preload="metadata"></audio>
 </aside>
 
 <section id="infos" class="container" style="padding:0 24px 38px"><div class="catalogue-heading"><div><h2>Informations</h2><p>Une question sur la boutique ? Retrouve ici les informations utiles.</p></div></div></section><footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="#accueil">Mes P'tites Puff<span>.</span></a><span>Merci de ta visite.</span><a class="instagram-link" href="https://www.instagram.com/pu_ff.ll/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Mes P'tites Puff : @pu_ff.ll"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg><span>@pu_ff.ll</span></a></div></footer>
