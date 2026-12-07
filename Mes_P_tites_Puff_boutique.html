@@ -570,7 +570,7 @@ async function loadPublicSiteSettings(){
     if(wasPlaying){siteMusicAudio.currentTime=oldTime||0;siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{});}
    }
    document.getElementById('siteMusicPrev').disabled=siteMusicPlaylist.length<2;document.getElementById('siteMusicNext').disabled=siteMusicPlaylist.length<2;
-   if(!siteMusicAutoplayAttempted){siteMusicAutoplayAttempted=true;attemptSiteMusicAutoplay();}
+   if(restoreIndex<0&&!siteMusicAutoplayAttempted){siteMusicAutoplayAttempted=true;attemptSiteMusicAutoplay();}
   }else siteMusicStatus.textContent='Aucune musique configurée';
  }
  // Charger le fond séparément : une colonne d'apparence manquante ne bloque plus la musique.
