@@ -52,7 +52,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
 </section>
 <div id="appShell" class="hidden">
 <header class="top"><div><h1><span class="brand-mark">M</span>Maman d’amour</h1><div class="sub">Gestion commerciale · Comptabilité · Produits & stocks</div><div style="margin-top:10px"><span class="sync-pill" id="syncStatus">● Connexion en cours…</span></div></div><div class="top-actions"><button class="secondary" onclick="exportCSV()">Exporter les opérations CSV</button><button class="danger" id="logoutBtn">Déconnexion</button></div></header>
-<div class="layout"><nav class="nav"><button class="active" data-tab="dashboard">▦ Tableau de bord</button><button data-tab="products">▤ Produits & stocks</button><button data-tab="sales">＋ Enregistrer une vente</button><button data-tab="expenses">− Dépenses</button><button data-tab="history">◷ Historique</button><button data-tab="shop">🛍 Boutique Mes P'tites Puff</button><button data-tab="members" id="membersNav" class="hidden">♙ Employés</button></nav>
+<div class="layout"><nav class="nav"><button class="active" data-tab="dashboard">▦ Tableau de bord</button><button data-tab="products">▤ Produits & stocks</button><button data-tab="sales">＋ Enregistrer une vente</button><button data-tab="expenses">− Dépenses</button><button data-tab="history">◷ Historique</button><button data-tab="shop">🛍 Boutique Mes P'tites Puff</button><button data-tab="siteSettings" id="siteSettingsNav" class="hidden">⚙ Apparence & musique</button><button data-tab="members" id="membersNav" class="hidden">♙ Employés</button></nav>
 <main class="tabs">
 <section id="dashboard" class="active"><div class="stats"><div class="stat"><small>CA encaissé · ce mois</small><strong id="monthCA">0,00 €</strong></div><div class="stat"><small>CA encaissé · total</small><strong id="totalCA">0,00 €</strong></div><div class="stat"><small>Dépenses enregistrées</small><strong id="totalExp">0,00 €</strong></div><div class="stat"><small>Résultat estimé</small><strong id="profit">0,00 €</strong></div></div>
 <div class="panel"><h2>Évolution du chiffre d'affaires — 7 derniers jours</h2><div class="chart" id="chart"></div><div class="note">Seules les ventes marquées comme encaissées sont incluses dans le chiffre d'affaires encaissé.</div></div>
@@ -75,7 +75,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
       <h3 id="shopFormTitle">Ajouter un article</h3>
       <div class="row">
         <div class="field"><label>Nom de l'article</label><input id="spName" required maxlength="100" placeholder="Nom du produit"></div>
-        <div class="field"><label>Prix de vente (€)</label><input id="spPrice" type="number" min="0" step="0.01" required></div>
+        <div class="field"><label>Prix de vente (€)</label><input id="spPrice" type="number" min="0" step="0.01" required></div><div class="field"><label>Prix promotionnel (€)</label><input id="spPromoPrice" type="number" min="0" step="0.01" placeholder="Laisser vide si aucune promo"></div>
         <div class="field"><label>Coût d'achat (€) — privé</label><input id="spCost" type="number" min="0" step="0.01" value="0"></div>
       </div>
       <div class="row" style="margin-top:10px">
@@ -84,7 +84,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
         <div class="field"><label>Ou URL de la photo</label><input id="spPhotoUrl" type="url" placeholder="https://..."></div>
       </div>
       <div class="row" style="margin:12px 0">
-        <label style="display:flex;align-items:center;gap:8px;color:var(--muted)"><input id="spActive" type="checkbox" checked style="width:auto"> Publier cet article dans la boutique</label>
+        <label style="display:flex;align-items:center;gap:8px;color:var(--muted)"><input id="spPromoActive" type="checkbox" style="width:auto"> Activer la promotion et l’afficher sur l’accueil</label><label style="display:flex;align-items:center;gap:8px;color:var(--muted)"><input id="spActive" type="checkbox" checked style="width:auto"> Publier cet article dans la boutique</label>
       </div>
       <div class="panel" style="background:#160f1d;margin:12px 0">
         <h3 style="margin-top:0">Goûts, styles et stocks</h3>
@@ -112,7 +112,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
 
 
 
-<section id="members"><div class="panel"><h2>Gestion des employés</h2><p class="muted">Valide les comptes en attente ou suspends un accès. Seule la direction peut effectuer ces actions.</p><div class="tablewrap"><table><thead><tr><th>E-mail</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="memberRows"><tr><td colspan="4" class="empty">Chargement…</td></tr></tbody></table></div><button class="secondary" id="refreshMembers" type="button" style="margin-top:12px">Actualiser la liste</button><div id="memberStatus" class="note" role="status"></div></div></section>
+<section id="siteSettings"><div class="panel"><h2>Apparence de l’accueil</h2><p class="muted">Ces réglages sont publiés sur le site public et synchronisés pour tous les visiteurs.</p><form id="siteSettingsForm"><div class="row"><div class="field" style="flex-basis:100%"><label>Image de fond de l’accueil — URL de l’image</label><input id="siteHeroBackground" type="url" placeholder="https://exemple.com/fond.jpg"></div><div class="field" style="flex-basis:100%"><label>URL du fichier audio (MP3, OGG ou WAV)</label><input id="siteMusicUrl" type="url" placeholder="https://exemple.com/musique.mp3"></div><div class="field"><label>Titre affiché dans le lecteur (musique principale)</label><input id="siteMusicTitle" maxlength="90" placeholder="Ambiance Mes P'tites Puff"></div><div class="field" style="flex-basis:100%"><label>Playlist — une musique par ligne (Titre | URL audio)</label><textarea id="siteMusicPlaylist" rows="6" placeholder="Ambiance chill | https://exemple.com/chill.mp3&#10;Musique 2 | https://exemple.com/musique2.mp3&#10;Musique 3 | https://exemple.com/musique3.mp3"></textarea><small class="muted">Les petites flèches du lecteur permettront aux clients de passer d’un morceau à l’autre.</small></div></div><div class="row"><button type="submit" id="saveSiteSettings">Enregistrer les réglages</button><button type="button" class="secondary" id="clearSiteBackground">Retirer le fond personnalisé</button></div><div class="note" id="siteSettingsStatus" role="status">Les modifications seront visibles après actualisation du site.</div></form></div><div class="panel"><h2>Aperçu du fond</h2><div id="siteBackgroundPreview" style="height:180px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,#28133e,#8850b9);background-size:cover;background-position:center"></div></div></section><section id="members"><div class="panel"><h2>Gestion des employés</h2><p class="muted">Valide les comptes en attente ou suspends un accès. Seule la direction peut effectuer ces actions.</p><div class="tablewrap"><table><thead><tr><th>E-mail</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="memberRows"><tr><td colspan="4" class="empty">Chargement…</td></tr></tbody></table></div><button class="secondary" id="refreshMembers" type="button" style="margin-top:12px">Actualiser la liste</button><div id="memberStatus" class="note" role="status"></div></div></section>
 </main></div><div class="foot">Données synchronisées en ligne · Les changements sont partagés avec les autres appareils connectés.</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -142,6 +142,7 @@ async function startSharedApp(user){
   currentUser=user;currentRole=member.role;startingUserId=null;
   const membersNav=document.getElementById('membersNav');
   if(membersNav)membersNav.classList.toggle('hidden',currentRole!=='direction');
+  const siteSettingsNav=document.getElementById('siteSettingsNav');if(siteSettingsNav)siteSettingsNav.classList.toggle('hidden',currentRole!=='direction');
   const clearButton=document.querySelector('#history button[onclick="clearData()"]');
   if(clearButton)clearButton.classList.toggle('hidden',currentRole!=='direction');
   document.getElementById('authPanel').classList.add('hidden');document.getElementById('appShell').classList.remove('hidden');setSyncStatus('Chargement des données…');
@@ -150,7 +151,7 @@ async function startSharedApp(user){
   if(row){db=normalizeDB(row.data);localStorage.setItem(KEY,JSON.stringify(db));lastRemoteJSON=JSON.stringify(db);render();setSyncStatus('Synchronisé · '+user.email)}
   else {const local=JSON.parse(localStorage.getItem(KEY)||'null');if(local&&confirm('La base commune est vide. Importer les données déjà présentes sur cet ordinateur ?'))db=normalizeDB(local);else db={products:[],sales:[],expenses:[],moves:[]};const {error:insertError}=await supabaseClient.from('app_shared_state').upsert({id:1,data:db});if(insertError){setSyncStatus('Erreur de sauvegarde');alert('Impossible de créer les données communes : '+insertError.message);return}lastRemoteJSON=JSON.stringify(db);localStorage.setItem(KEY,lastRemoteJSON);render();setSyncStatus('Synchronisé · '+user.email)}
   remoteReady=true;
-  if(currentRole==='direction')loadMembers();
+  if(currentRole==='direction'){loadMembers();loadSiteSettingsAdmin();}
   loadShopData();
   if(remoteChannel)supabaseClient.removeChannel(remoteChannel);
   remoteChannel=supabaseClient.channel('shared-state-changes').on('postgres_changes',{event:'UPDATE',schema:'public',table:'app_shared_state',filter:'id=eq.1'},payload=>{if(!remoteReady||!payload.new?.data)return;const incoming=normalizeDB(payload.new.data),json=JSON.stringify(incoming);if(json!==lastRemoteJSON){db=incoming;lastRemoteJSON=json;localStorage.setItem(KEY,json);render();setSyncStatus('Mis à jour · '+new Date().toLocaleTimeString('fr-BE'))}}).subscribe();
@@ -208,8 +209,35 @@ el('pendingRows').innerHTML=db.sales.filter(s=>!s.paid).map(s=>`<tr><td>${fmt(s.
 db.expenses.forEach(x=>{if(!x.id)x.id=crypto.randomUUID()});let hist=[...db.sales.map(s=>({id:s.id,date:s.date,type:'Vente',detail:s.name+' × '+s.qty+(s.client?' · Client : '+s.client:'')+(s.note?' · '+s.note:''),amount:s.total,status:s.paid?'Encaissée':'En attente',action:`<button class="secondary" onclick="editSale('${s.id}')">Modifier</button>`})),...db.expenses.map(x=>({id:x.id,date:x.date,type:'Dépense',detail:x.name+' · '+x.category,amount:-x.amount,status:'Enregistrée',action:`<button class="secondary" onclick="editExpense('${x.id}')">Modifier</button>`})),...db.moves.map(x=>({date:x.date,type:x.type,detail:x.detail,amount:x.amount,status:'Enregistré',action:'<span class="muted">—</span>'}))].sort((a,b)=>b.date.localeCompare(a.date));el('historyRows').innerHTML=hist.map(x=>`<tr><td>${fmt(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.detail)}</td><td class="${x.amount<0?'negative':''}">${money(x.amount)}</td><td>${esc(x.status)}</td><td>${x.action}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Aucune opération.</td></tr>';
 let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=d.toLocaleDateString('fr-CA');let sum=paid.filter(s=>new Date(s.date).toLocaleDateString('fr-CA')===key).reduce((a,s)=>a+s.total,0);days.push({label:d.toLocaleDateString('fr-BE',{weekday:'short'}),sum})}let max=Math.max(1,...days.map(x=>x.sum));el('chart').innerHTML=days.map(x=>`<div class="colbar" title="${money(x.sum)}" style="height:${Math.max(4,x.sum/max*100)}%"><small>${x.label}</small></div>`).join('')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function exportCSV(){let rows=[['Date','Type','Détail','Montant','Statut'],...db.sales.map(s=>[s.date,'Vente',s.name+' x '+s.qty,s.total,s.paid?'Encaissée':'En attente']),...db.expenses.map(x=>[x.date,'Dépense',x.name+' - '+x.category,-x.amount,'Enregistrée']),...db.moves.map(x=>[x.date,x.type,x.detail,x.amount,'Enregistré'])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='operations.csv';a.click();URL.revokeObjectURL(a.href)}function clearData(){if(currentRole!=='direction'){alert('Cette action est réservée à la direction.');return}if(confirm('Effacer toutes les données partagées de l’entreprise ? Cette action est irréversible.')){db={products:[],sales:[],expenses:[],moves:[]};save()}}
+
+async function loadSiteSettingsAdmin(){
+ if(currentRole!=='direction')return;
+ const status=el('siteSettingsStatus');if(status)status.textContent='Chargement des réglages…';
+ const {data,error}=await supabaseClient.from('site_settings').select('*').eq('id',1).maybeSingle();
+ if(error){if(status)status.textContent='Impossible de lire les réglages : '+error.message+' · Vérifie la migration SQL site_settings.';return}
+ el('siteHeroBackground').value=data?.hero_background_url||'';
+ el('siteMusicUrl').value=data?.music_url||'';
+ el('siteMusicTitle').value=data?.music_title||"Ambiance Mes P'tites Puff";
+ el('siteMusicPlaylist').value=Array.isArray(data?.music_playlist)?data.music_playlist.map(t=>(t.title||'Musique')+' | '+t.url).join('\n'):'';
+ updateSiteBackgroundPreview();if(status)status.textContent='Réglages chargés.';
+}
+function updateSiteBackgroundPreview(){
+ const url=el('siteHeroBackground').value.trim(),preview=el('siteBackgroundPreview');
+ preview.style.backgroundImage=url?'linear-gradient(#1b102044,#1b102044),url('+JSON.stringify(url)+')':'linear-gradient(120deg,#28133e,#8850b9)';
+}
+el('siteHeroBackground')?.addEventListener('input',updateSiteBackgroundPreview);
+el('clearSiteBackground')?.addEventListener('click',()=>{el('siteHeroBackground').value='';updateSiteBackgroundPreview()});
+el('siteSettingsForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();if(currentRole!=='direction'){alert('Action réservée à la direction.');return}
+ const btn=el('saveSiteSettings'),status=el('siteSettingsStatus');btn.disabled=true;status.textContent='Enregistrement…';
+ const playlist=el('siteMusicPlaylist').value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const cut=line.indexOf('|');return cut<0?{title:'Musique',url:line.trim()}:{title:line.slice(0,cut).trim()||'Musique',url:line.slice(cut+1).trim()}}).filter(t=>/^https?:\/\//i.test(t.url));
+ const payload={id:1,hero_background_url:el('siteHeroBackground').value.trim()||null,music_url:playlist[0]?.url||el('siteMusicUrl').value.trim()||null,music_title:playlist[0]?.title||el('siteMusicTitle').value.trim()||"Ambiance Mes P'tites Puff",music_playlist:playlist,updated_at:new Date().toISOString()};
+ try{const {error}=await supabaseClient.from('site_settings').upsert(payload);if(error)throw error;status.textContent='Réglages enregistrés et publiés.';}
+ catch(err){status.textContent='Erreur : '+(err.message||String(err));}finally{btn.disabled=false}
+});
+
 // --- Gestion de la boutique Mes P'tites Puff ---
-let shopProducts=[], shopVariants=[], shopOrders=[], editingShopProductId=null;
+let shopProducts=[], shopVariants=[], shopOrders=[], shopPromotions=[], editingShopProductId=null;
 function addShopVariantRow(color='',size='M',stock=0){
   const tr=document.createElement('tr');
   tr.innerHTML=`<td><input class="variant-input sv-color" required maxlength="40" placeholder="Fraise" value="${esc(color)}"></td>
@@ -221,17 +249,18 @@ function addShopVariantRow(color='',size='M',stock=0){
 async function loadShopData(){
   if(!currentUser||!currentRole)return;
   el('shopProductRows').innerHTML='<tr><td colspan="5" class="empty">Chargement…</td></tr>';
-  const [p,v,o]=await Promise.all([
+  const [p,v,o,pr]=await Promise.all([
     supabaseClient.from('shop_products').select('*').order('display_order').order('created_at',{ascending:false}),
     supabaseClient.from('shop_variants').select('*').order('color').order('size'),
-    supabaseClient.from('shop_orders').select('*').order('created_at',{ascending:false}).limit(100)
+    supabaseClient.from('shop_orders').select('*').order('created_at',{ascending:false}).limit(100),
+    supabaseClient.from('shop_promotions').select('*')
   ]);
-  if(p.error||v.error||o.error){
-    const err=p.error||v.error||o.error;
+  if(p.error||v.error||o.error||pr.error){
+    const err=p.error||v.error||o.error||pr.error;
     el('shopProductRows').innerHTML=`<tr><td colspan="5" class="empty">Erreur de chargement : ${esc(err.message)}</td></tr>`;
     return;
   }
-  shopProducts=p.data||[];shopVariants=v.data||[];shopOrders=o.data||[];
+  shopProducts=p.data||[];shopVariants=v.data||[];shopOrders=o.data||[];shopPromotions=pr.data||[];
   renderShop();
 }
 function renderShop(){
@@ -241,8 +270,9 @@ function renderShop(){
     const vs=shopVariants.filter(v=>v.product_id===p.id);
     const stock=vs.reduce((n,v)=>n+Number(v.stock||0),0);
     const variants=vs.length?vs.map(v=>`${esc(v.color)} / ${esc(v.size)} : ${v.stock}`).join('<br>'):'<span class="muted">Aucune variante</span>';
+    const promo=shopPromotions.find(x=>x.product_id===p.id&&x.active);
     const photo=p.photo_url?`<img class="shop-thumb" src="${esc(p.photo_url)}" alt="">`:'';
-    return `<tr><td>${photo}<strong>${esc(p.name)}</strong><br><small class="muted">${esc(p.description||'')}</small></td><td>${money(p.price)}</td><td>${variants}<br><span class="pill">${stock} unité(s)</span></td><td><span class="pill">${p.active?'Publié':'Masqué'}</span></td><td><div class="actions"><button class="secondary" onclick="editShopProduct('${p.id}')">Modifier</button><button class="danger" onclick="deleteShopProduct('${p.id}')">Supprimer</button></div></td></tr>`;
+    return `<tr><td>${photo}<strong>${esc(p.name)}</strong><br><small class="muted">${esc(p.description||'')}</small></td><td>${money(p.price)}${promo?'<br><span class="pill">Promo : '+money(promo.promo_price)+'</span>':''}</td><td>${variants}<br><span class="pill">${stock} unité(s)</span></td><td><span class="pill">${p.active?'Publié':'Masqué'}</span></td><td><div class="actions"><button class="secondary" onclick="editShopProduct('${p.id}')">Modifier</button><button class="danger" onclick="deleteShopProduct('${p.id}')">Supprimer</button></div></td></tr>`;
   }).join('')||'<tr><td colspan="5" class="empty">Aucun article. Ajoute ton premier produit ci-dessus.</td></tr>';
   const labels={pending:'En attente',accepted:'Acceptée',preparing:'En préparation',ready:'Prête',delivered:'Livrée',refused:'Refusée'};
   el('shopOrderRows').innerHTML=shopOrders.map(o=>{
@@ -261,7 +291,7 @@ function renderShop(){
   }).join('')||'<tr><td colspan="6" class="empty">Aucune commande pour le moment.</td></tr>';
 }
 function resetShopForm(){
-  editingShopProductId=null;el('shopProductForm').reset();el('spCost').value='0';el('spActive').checked=true;
+  editingShopProductId=null;el('shopProductForm').reset();el('spCost').value='0';el('spPromoPrice').value='';el('spPromoActive').checked=false;el('spActive').checked=true;
   el('shopVariantRows').innerHTML='';addShopVariantRow('Noir','M',0);
   el('shopFormTitle').textContent='Ajouter un article';el('shopSaveBtn').textContent="Enregistrer l'article";
   el('shopCancelBtn').classList.add('hidden');el('shopFormStatus').textContent='';
@@ -269,7 +299,7 @@ function resetShopForm(){
 async function editShopProduct(id){
   const p=shopProducts.find(x=>x.id===id);if(!p)return;
   editingShopProductId=id;el('spName').value=p.name;el('spPrice').value=p.price;el('spCost').value=p.purchase_cost;
-  el('spDescription').value=p.description||'';el('spPhotoUrl').value=p.photo_url||'';el('spPhoto').value='';el('spActive').checked=!!p.active;
+  el('spDescription').value=p.description||'';el('spPhotoUrl').value=p.photo_url||'';el('spPhoto').value='';el('spActive').checked=!!p.active;const promo=shopPromotions.find(x=>x.product_id===id);el('spPromoPrice').value=promo?promo.promo_price:'';el('spPromoActive').checked=!!promo?.active;
   el('shopVariantRows').innerHTML='';
   const vars=shopVariants.filter(v=>v.product_id===id);
   (vars.length?vars:[{color:'Noir',size:'M',stock:0}]).forEach(v=>addShopVariantRow(v.color,v.size,v.stock));
@@ -296,7 +326,9 @@ el('shopProductForm').addEventListener('submit',async e=>{
     if(!variants.length)throw new Error('Ajoute au moins une combinaison goût / style.');
     if(variants.some(v=>!v.color||!v.size||!Number.isInteger(v.stock)||v.stock<0))throw new Error('Vérifie les goûts, styles et quantités.');
     const payload={name:el('spName').value.trim(),description:el('spDescription').value.trim(),price:Number(el('spPrice').value),purchase_cost:Number(el('spCost').value||0),active:el('spActive').checked};
+    const promoValue=el('spPromoPrice').value.trim()===''?null:Number(el('spPromoPrice').value),promoActive=el('spPromoActive').checked;
     if(!payload.name||payload.price<0||payload.purchase_cost<0)throw new Error('Vérifie le nom et les prix.');
+    if(promoActive&&(!Number.isFinite(promoValue)||promoValue<=0||promoValue>=payload.price))throw new Error('Le prix promo doit être positif et inférieur au prix normal.');
     let id=editingShopProductId;
     if(id){
       const {error}=await supabaseClient.from('shop_products').update(payload).eq('id',id);if(error)throw error;
@@ -308,6 +340,7 @@ el('shopProductForm').addEventListener('submit',async e=>{
     if(editingShopProductId){const {error}=await supabaseClient.from('shop_variants').delete().eq('product_id',id);if(error)throw error}
     const {error:variantError}=await supabaseClient.from('shop_variants').insert(variants.map(v=>({...v,product_id:id,active:true})));
     if(variantError)throw variantError;
+    if(promoActive){const {error:promoError}=await supabaseClient.from('shop_promotions').upsert({product_id:id,promo_price:promoValue,active:true,updated_at:new Date().toISOString()},{onConflict:'product_id'});if(promoError)throw promoError;}else{const {error:promoError}=await supabaseClient.from('shop_promotions').delete().eq('product_id',id);if(promoError)throw promoError;}
     resetShopForm();await loadShopData();el('shopFormStatus').textContent='Article enregistré.';
   }catch(err){el('shopFormStatus').textContent='Erreur : '+(err.message||String(err));}
   finally{btn.disabled=false}

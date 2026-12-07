@@ -168,6 +168,9 @@ body:not(.customer-authenticated) #closeAccount{display:none!important}
   #siteToastRegion{top:12px;right:12px;width:calc(100vw - 24px)}
 }
 @media(max-width:370px){.grid{grid-template-columns:1fr}.photo{height:210px}.desc{min-height:0}.brand strong{font-size:15px}}
+
+/* Lecteur musical mauve fixe en bas à gauche */
+.site-music-player{position:fixed;z-index:100;left:18px;bottom:18px;transform:none;width:310px;min-height:132px;display:grid;grid-template-columns:42px minmax(0,1fr) 32px;grid-template-rows:auto auto;align-items:center;gap:12px;padding:14px;border:1px solid #bca0e5;border-radius:20px;background:linear-gradient(145deg,#7043a5,#48236f);color:#fff;box-shadow:0 16px 48px #29143e55;backdrop-filter:blur(16px)}.site-music-player.collapsed{width:58px;min-width:58px;height:58px;min-height:58px;padding:7px;display:flex;justify-content:center;border-radius:17px}.site-music-player .music-play{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#fff;color:#5a3187;font-size:17px}.site-music-player .music-track{min-width:0}.site-music-player .music-track strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#fff}.site-music-player .music-track small{color:#e2d4f3;font-size:10px}.site-music-player .music-controls{grid-column:1/-1;display:flex;align-items:center;gap:8px}.site-music-player .music-skip{width:24px;height:24px;flex:0 0 24px;padding:0;border:1px solid #ffffff55;border-radius:8px;background:#ffffff20;color:#fff;font-size:19px;line-height:1;cursor:pointer}.site-music-player .music-skip:disabled{opacity:.35;cursor:not-allowed}.site-music-player .music-controls input{width:68px;accent-color:#fff}.site-music-player .music-controls .music-seek{flex:1;width:auto}.site-music-player .music-time{font-size:10px;color:#eadff5;white-space:nowrap}.site-music-player .music-collapse{border:1px solid #ffffff55;background:#ffffff20;color:#fff;border-radius:10px;padding:7px 9px;font-weight:900}.site-music-player .music-volume-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#eadff5}.site-music-player .music-play:disabled{opacity:.45;cursor:not-allowed}.site-music-player.collapsed .music-play,.site-music-player.collapsed .music-track,.site-music-player.collapsed .music-controls{display:none}.site-music-player.collapsed .music-collapse{width:42px;height:42px;font-size:22px;border:0;background:#ffffff25}@media(max-width:600px){.site-music-player{left:12px;bottom:12px;width:min(300px,calc(100vw - 24px))}.site-music-player.collapsed{width:58px;min-width:58px}}
 </style>
 
 <style>
@@ -186,7 +189,21 @@ body:not(.customer-authenticated) #closeAccount{display:none!important}
 body:not(.customer-authenticated) .announcement{display:none!important}
 :root{--purple:#8b4de8;--purple-dark:#4c1d75;--purple-bright:#b77aff;--ink:#20162b;--muted:#82788d;--line:#e9e1f1;--page:#f7f4fa}
 body{background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.announcement{height:31px;display:flex;align-items:center;justify-content:center;gap:12px;background:#1a1024;color:#e9d8ff;font-size:9px;font-weight:850;letter-spacing:2px}
+.announcement{height:34px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,#2a1740,#68409a,#2a1740);color:#fff;font-size:10px;font-weight:850;letter-spacing:1.5px}
+.announcement-label{height:100%;display:flex;align-items:center;padding:0 17px;background:#4f2c7d;white-space:nowrap;position:relative;z-index:1}
+.announcement-track{display:flex;width:max-content;min-width:200%;animation:shopTicker 28s linear infinite}
+.announcement-track span{padding:0 28px;white-space:nowrap}
+.announcement:hover .announcement-track{animation-play-state:paused}
+@keyframes shopTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes shopPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@view-transition{navigation:auto}
+::view-transition-new(root){animation:shopPageIn .3s ease both}
+body{animation:shopPageIn .45s ease both}
+.category-chip{position:relative;overflow:hidden}
+.category-chip:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff55 48%,transparent 70%);transform:translateX(-130%);transition:transform .45s}
+.category-chip:hover:after{transform:translateX(130%)}
+.product{animation:shopPageIn .45s both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 .announcement span{color:#bd8cff}
 .topbar{background:rgba(255,255,255,.96);border-bottom:1px solid #eae2f2;box-shadow:0 6px 24px rgba(32,16,48,.045);backdrop-filter:blur(16px)}
 .topinner{height:78px}
@@ -263,7 +280,7 @@ body{background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,sys
 @media(max-width:650px){
  .announcement{height:27px;font-size:8px;letter-spacing:1.5px}
  .topinner{height:67px}.brand{gap:8px}.brand-logo{width:40px;height:40px;flex-basis:40px}.brand strong{font-size:13px}.brand small{font-size:7px;letter-spacing:1.3px}
- .mainnav{display:none}.head-actions{gap:3px}.account-link{padding:8px;font-size:0}.account-symbol{font-size:19px}
+ .mainnav{display:flex;order:3;width:100%;justify-content:center;gap:clamp(10px,4vw,20px);margin:0;padding:0 0 8px}.mainnav a{font-size:10px}.topinner{height:auto;min-height:67px;flex-wrap:wrap}.head-actions{gap:3px}.account-link{padding:8px;font-size:0}.account-symbol{font-size:19px}
  .cartbtn{padding:9px 11px;font-size:10px;gap:5px}
  .redesign-main{padding:0 14px}
  .hero{grid-template-columns:1fr;gap:18px;margin:18px auto 29px;padding:32px 22px 20px;border-radius:21px;text-align:left}
@@ -280,14 +297,55 @@ body{background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,sys
 }
 @media(max-width:370px){.grid{grid-template-columns:1fr}.photo{height:205px}}
 </style>
+<style>
+.snow-layer{position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden}
+.snowflake{position:absolute;top:-20px;left:var(--x);color:#d9c8f2;text-shadow:0 1px 5px #75628b99;font-size:var(--size);opacity:var(--opacity);animation:snow-fall var(--duration) linear var(--delay) infinite;will-change:transform}
+@keyframes snow-fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}50%{transform:translate3d(var(--drift),50vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--drift)*-.45),110vh,0) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.snowflake{animation-duration:24s!important;animation-iteration-count:infinite!important}}
+</style>
+
+<style>
+/* Lecteur musical — finition premium */
+.site-music-player{width: min(390px,calc(100vw - 28px));min-height:132px;padding:17px 18px 15px;display:grid;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:auto auto;gap:14px 10px;align-items:center;border:1px solid rgba(255,255,255,.28);border-radius:23px;background:radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.2),transparent 42%),linear-gradient(135deg,#8150bd 0%,#623393 54%,#48206f 100%);box-shadow:0 16px 42px rgba(48,20,76,.28),inset 0 1px rgba(255,255,255,.24);backdrop-filter:blur(18px);transition:width .28s ease,min-height .28s ease,padding .28s ease,border-radius .28s ease}
+.site-music-player .music-track{min-width:0}
+.site-music-player .music-track strong{display:block;font-size:13px;font-weight:850;letter-spacing:-.15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-music-player .music-track small{display:block;margin-top:3px;font-size:10px;color:#eadcf8;letter-spacing:.1px}
+.site-music-player .music-collapse{width:34px;height:34px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:19px;cursor:pointer;transition:background .2s,transform .2s}
+.site-music-player .music-collapse:hover{background:rgba(255,255,255,.24);transform:scale(1.04)}
+.site-music-player .music-controls{grid-column:1/-1;display:flex;align-items:center;gap:9px;min-width:0}
+.site-music-player .music-skip{width:26px;height:30px;flex:0 0 26px;padding:3px;border:0;border-radius:8px;background:transparent;color:rgba(255,255,255,.88);cursor:pointer;display:grid;place-items:center;transition:color .18s,transform .18s,background .18s}
+.site-music-player .music-skip svg{width:20px;height:20px;display:block}
+.site-music-player .music-skip:hover{color:#fff;background:rgba(255,255,255,.13);transform:scale(1.12)}
+.site-music-player .music-skip:disabled{opacity:.35;cursor:not-allowed}
+.site-music-player .music-play{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#fff;color:#5a2c87;font-size:17px;font-weight:900;box-shadow:0 5px 15px rgba(27,8,45,.22);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.site-music-player .music-play:hover{transform:scale(1.08);box-shadow:0 7px 20px rgba(27,8,45,.3)}
+.site-music-player .music-play:disabled{opacity:.55;cursor:not-allowed}
+.site-music-player .music-time{font-size:9px;color:#f1e7fa;white-space:nowrap;font-variant-numeric:tabular-nums}
+.site-music-player .music-seek{flex:1;min-width:35px;width:auto;accent-color:#fff;height:4px;cursor:pointer}
+.site-music-player .music-volume-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#f1e7fa;white-space:nowrap}
+.site-music-player .music-volume-label input{width:48px;accent-color:#fff;height:4px;cursor:pointer}
+.site-music-player.collapsed{width:62px;min-width:62px;height:62px;min-height:62px;padding:9px;display:flex;justify-content:center;align-items:center;border-radius:19px}
+.site-music-player.collapsed .music-track,.site-music-player.collapsed .music-controls{display:none}
+.site-music-player.collapsed .music-collapse{width:42px;height:42px;border:0;border-radius:14px;background:rgba(255,255,255,.18);font-size:22px}
+@media(max-width:420px){.site-music-player{left:12px;bottom:12px;width:calc(100vw - 24px);padding:14px 13px}.site-music-player .music-controls{gap:6px}.site-music-player .music-volume-label input{width:38px}}
+</style>
+
+<style>
+/* Ajustement final de la fenêtre de connexion sur téléphone */
+@media(max-width:620px){
+ body:not(.customer-authenticated) #accountOverlay{display:flex!important;align-items:center!important;justify-content:center!important;padding:12px!important;}
+ body:not(.customer-authenticated) #accountOverlay .modal,#accountOverlay .modal{width:100%;max-width:480px;margin:0 auto;max-height:calc(100dvh - 24px);border-radius:20px;}
+ body:not(.customer-authenticated) #accountOverlay .modalbody{padding:14px;}
+}
+</style>
 </head>
 <body>
-<div id="siteToastRegion" aria-live="polite" aria-atomic="false"></div>
+<div id="siteToastRegion" aria-live="polite" aria-atomic="false"></div><div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
-<div class="announcement"><span>✦</span> MES P'TITES PUFF <span>·</span> LA BOUTIQUE OFFICIELLE</div>
+<div class="announcement" aria-label="Actualité de la boutique"><div class="announcement-label">MES P'TITES PUFF</div><div class="announcement-track"><span>✦ LA BOUTIQUE OFFICIELLE</span><span>✧ EXPLORE LA COLLECTION</span><span>✦ DÉCOUVRE LES CATÉGORIES</span><span>✧ LA BOUTIQUE OFFICIELLE</span><span>✦ EXPLORE LA COLLECTION</span><span>✧ DÉCOUVRE LES CATÉGORIES</span></div></div>
 <header class="topbar"><div class="container topinner">
-<a class="brand" href="#accueil"><img class="brand-logo" src="./logo-officiel-mes-ptites-puff.jpg" alt="Logo Mes P'tites Puff"><span><strong>Mes P'tites Puff</strong><small>BOUTIQUE OFFICIELLE</small></span></a>
-<nav class="mainnav" aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#catalogue">La collection</a></nav>
+<a class="brand" href="./"><img class="brand-logo" src="./logo-officiel-mes-ptites-puff.jpg" alt="Logo Mes P'tites Puff"><span><strong>Mes P'tites Puff</strong><small>BOUTIQUE OFFICIELLE</small></span></a>
+<nav class="mainnav" aria-label="Navigation principale"><a href="./">Accueil</a><a href="#catalogue" aria-current="page">Boutique</a><a href="#catalogue">Nouveautés</a><a href="#infos">Informations</a></nav>
 <div class="head-actions"><button class="account-link" id="openAccount"><span class="account-symbol">♙</span><span>Mon compte</span></button><button class="cartbtn" id="openCart"><span class="bag-symbol">⌑</span> Panier <b id="cartCount">0</b></button></div>
 </div></header>
 
@@ -304,7 +362,23 @@ body{background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,sys
   <p class="results-count" id="resultsCount" aria-live="polite"></p>
 </section>
 </main>
-<footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="#accueil">Mes P'tites Puff<span>.</span></a><span>Merci de ta visite.</span><a class="instagram-link" href="https://www.instagram.com/pu_ff.ll/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Mes P'tites Puff : @pu_ff.ll"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg><span>@pu_ff.ll</span></a></div></footer>
+
+<aside class="site-music-player" id="siteMusicPlayer" aria-label="Lecteur musical">
+ <div class="music-track"><strong id="siteMusicTitle">Ambiance Mes P'tites Puff</strong><small id="siteMusicStatus">Lecteur prêt — musique à configurer</small></div>
+ <button class="music-collapse" id="siteMusicCollapse" aria-label="Réduire le lecteur">−</button>
+ <div class="music-controls">
+ <button class="music-skip" id="siteMusicPrev" aria-label="Musique précédente" title="Précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 6 8 12l11 6V6Z" fill="currentColor"/></svg></button>
+ <button class="music-play" id="siteMusicPlay" aria-label="Lire la musique" disabled>▶</button>
+ <button class="music-skip" id="siteMusicNext" aria-label="Musique suivante" title="Suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 6l11 6-11 6V6Z" fill="currentColor"/></svg></button>
+ <span class="music-time" id="siteMusicElapsed">0:00</span>
+ <input class="music-seek" id="siteMusicSeek" type="range" min="0" max="100" value="0" aria-label="Position de lecture">
+ <span class="music-time" id="siteMusicDuration">0:00</span>
+ <label class="music-volume-label">VOL <input id="siteMusicVolume" type="range" min="0" max="100" value="65" aria-label="Volume"></label>
+ </div>
+ <audio id="siteMusicAudio" preload="metadata"></audio>
+</aside>
+
+<section id="infos" class="container" style="padding:0 24px 38px"><div class="catalogue-heading"><div><h2>Informations</h2><p>Une question sur la boutique ? Retrouve ici les informations utiles.</p></div></div></section><footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="#accueil">Mes P'tites Puff<span>.</span></a><span>Merci de ta visite.</span><a class="instagram-link" href="https://www.instagram.com/pu_ff.ll/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Mes P'tites Puff : @pu_ff.ll"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg><span>@pu_ff.ll</span></a></div></footer>
 
 <div class="overlay" id="accountOverlay">
   <div class="modal">
@@ -407,7 +481,36 @@ body{background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,sys
 const SUPABASE_URL = 'https://odexadvmnxjpwbqtbjsc.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_Kg62OQn-2_soZtSUifyhTA_-Ha4lJ0S';
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-let products=[],cart=[],reviewPayload=null,currentUser=null;
+
+// Réglages publics de l’accueil et lecteur musical partagé avec la page d’accueil
+const siteMusicAudio=document.getElementById('siteMusicAudio');
+const siteMusicPlay=document.getElementById('siteMusicPlay');
+siteMusicAudio.volume=0.65;
+const siteMusicStatus=document.getElementById('siteMusicStatus');
+const siteTime=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
+let siteMusicPlaylist=[],siteMusicIndex=0;
+function setSiteMusicTrack(i,autoplay=false){if(!siteMusicPlaylist.length)return;siteMusicIndex=(i+siteMusicPlaylist.length)%siteMusicPlaylist.length;const track=siteMusicPlaylist[siteMusicIndex];siteMusicAudio.pause();siteMusicAudio.src=track.url;document.getElementById('siteMusicTitle').textContent=track.title||'Mes P\'tites Puff';document.getElementById('siteMusicSeek').value=0;document.getElementById('siteMusicElapsed').textContent='0:00';document.getElementById('siteMusicDuration').textContent='0:00';siteMusicPlay.disabled=false;siteMusicStatus.textContent=(siteMusicIndex+1)+' / '+siteMusicPlaylist.length;document.getElementById('siteMusicPrev').disabled=siteMusicPlaylist.length<2;document.getElementById('siteMusicNext').disabled=siteMusicPlaylist.length<2;if(autoplay)siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Appuie sur lecture'});else siteMusicPlay.textContent='▶'}
+async function loadPublicSiteSettings(){
+ const {data,error}=await client.from('site_settings').select('hero_background_url,music_url,music_title,music_playlist').eq('id',1).maybeSingle();
+ if(error){siteMusicStatus.textContent='Réglages à configurer';console.warn('site_settings:',error.message);return}
+ if(data?.hero_background_url){const hero=document.getElementById('accueil');if(hero)hero.style.backgroundImage='linear-gradient(115deg,rgba(31,13,53,.78),rgba(83,40,130,.48)),url('+JSON.stringify(data.hero_background_url)+')';}
+ siteMusicPlaylist=Array.isArray(data?.music_playlist)?data.music_playlist.filter(t=>t&&t.url):[];
+ if(!siteMusicPlaylist.length&&data?.music_url)siteMusicPlaylist=[{title:data.music_title||'Ambiance Mes P\'tites Puff',url:data.music_url}];
+ if(siteMusicPlaylist.length)setSiteMusicTrack(0,false);
+}
+siteMusicPlay.addEventListener('click',async()=>{if(!siteMusicAudio.src)return;try{if(siteMusicAudio.paused){await siteMusicAudio.play();siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}else{siteMusicAudio.pause();siteMusicPlay.textContent='▶';siteMusicStatus.textContent='En pause'}}catch(e){siteMusicStatus.textContent='Lecture impossible : vérifie le lien audio'}});
+document.getElementById('siteMusicPrev').addEventListener('click',()=>setSiteMusicTrack(siteMusicIndex-1,!siteMusicAudio.paused));
+document.getElementById('siteMusicNext').addEventListener('click',()=>setSiteMusicTrack(siteMusicIndex+1,!siteMusicAudio.paused));
+document.getElementById('siteMusicVolume').addEventListener('input',e=>siteMusicAudio.volume=Number(e.target.value)/100);
+document.getElementById('siteMusicSeek').addEventListener('input',e=>{if(Number.isFinite(siteMusicAudio.duration))siteMusicAudio.currentTime=siteMusicAudio.duration*Number(e.target.value)/100});
+siteMusicAudio.addEventListener('loadedmetadata',()=>document.getElementById('siteMusicDuration').textContent=siteTime(siteMusicAudio.duration));
+siteMusicAudio.addEventListener('timeupdate',()=>{document.getElementById('siteMusicElapsed').textContent=siteTime(siteMusicAudio.currentTime);if(Number.isFinite(siteMusicAudio.duration))document.getElementById('siteMusicSeek').value=siteMusicAudio.currentTime/siteMusicAudio.duration*100});
+siteMusicAudio.addEventListener('ended',()=>{if(siteMusicPlaylist.length>1)setSiteMusicTrack(siteMusicIndex+1,true);else{siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Lecture terminée'}});
+document.getElementById('siteMusicCollapse').addEventListener('click',()=>{const p=document.getElementById('siteMusicPlayer');p.classList.toggle('collapsed');document.getElementById('siteMusicCollapse').textContent=p.classList.contains('collapsed')?'+':'−'});
+
+let products=[],cart=[],reviewPayload=null,currentUser=null,promoMap=new Map();
+const effectivePrice=p=>{const n=Number(promoMap.get(String(p.id)));return Number.isFinite(n)&&n>0&&n<Number(p.price)?n:Number(p.price)};
+function startSnow(){const layer=document.getElementById('snowLayer');if(!layer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<110;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=i%4===0?'❄':'•';f.style.setProperty('--x',Math.random()*100+'%');f.style.setProperty('--size',(6+Math.random()*13)+'px');f.style.setProperty('--opacity',(0.38+Math.random()*.58).toFixed(2));f.style.setProperty('--duration',(9+Math.random()*16)+'s');f.style.setProperty('--delay',(-Math.random()*25)+'s');f.style.setProperty('--drift',(Math.random()*100-50)+'px');layer.appendChild(f)}}
 const $=id=>document.getElementById(id);
 
 function showToast(message,type='error'){
@@ -426,9 +529,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 async function loadProducts(){
   $('products').innerHTML='<div class="empty">Chargement de la collection…</div>';
-  const {data,error}=await client.from('public_shop_catalog').select('*').order('display_order').order('name');
+  const results=await Promise.all([client.from('public_shop_catalog').select('*').order('display_order').order('name'),client.from('shop_promotions').select('product_id,promo_price').eq('active',true)]);const data=results[0].data,error=results[0].error,promoRows=results[1].data,promoError=results[1].error;
   if(error){$('products').innerHTML='<div class="empty">La boutique ne peut pas charger les articles pour le moment. Vérifie que la configuration Supabase a bien été exécutée.</div>';console.error(error);return}
-  products=data||[];
+  products=data||[];promoMap=new Map((promoError?[]:(promoRows||[])).map(x=>[String(x.product_id),Number(x.promo_price)]));
   renderProducts();
 }
 let activeCategory='all';
@@ -451,8 +554,8 @@ function renderProducts(){
   if(!visible.length){$('products').innerHTML='<div class="empty">Aucun produit ne correspond. Essaie une autre recherche.</div>';if($('resultsCount'))$('resultsCount').textContent='0 produit';return}
   $('products').innerHTML=visible.map(p=>{
     const variants=(p.variants||[]).filter(v=>Number(v.stock)>0);
-    const colors=[...new Set(variants.map(v=>v.color))],available=variants.length>0;
-    return `<article class="product"><div class="photo">${p.photo_url?`<img src="${esc(p.photo_url)}" alt="${esc(p.name)}" loading="lazy">`:'<span class="placeholder">✦</span>'}</div><div class="pbody"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.description||'')}</p><div class="price">${money(p.price)}</div><div class="stockhint">${available?'Disponible':'Victime de son succès'}</div><div class="selectors"><div class="field"><label>Goût</label><select id="color-${p.id}" ${available?'':'disabled'}>${colors.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div><div class="field"><label>Style</label><select id="size-${p.id}" ${available?'':'disabled'}></select></div></div><button class="addbtn" ${available?'':'disabled'} onclick="addToCart('${p.id}')">${available?'Ajouter au panier':'Indisponible'}</button></div></article>`;
+     const colors=[...new Set(variants.map(v=>v.color))],available=variants.length>0,price=effectivePrice(p),isPromo=price<Number(p.price);
+     return `<article class="product ${available?'':'sold-out'}"><div class="photo">${isPromo?'<span class="promo-pill">PROMO</span>':''}${available?'':'<span class="soldout-badge">RUPTURE DE STOCK</span>'}${p.photo_url?`<img src="${esc(p.photo_url)}" alt="${esc(p.name)}" loading="lazy">`:'<span class="placeholder">✦</span>'}</div><div class="pbody"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.description||'')}</p><div class="price-line">${isPromo?`<span class="price-old">${money(p.price)}</span>`:''}<span class="price-current">${money(price)}</span></div><div class="stockhint">${available?'Disponible':'Victime de son succès'}</div><div class="selectors"><div class="field"><label>Goût</label><select id="color-${p.id}" ${available?'':'disabled'}>${colors.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div><div class="field"><label>Style</label><select id="size-${p.id}" ${available?'':'disabled'}></select></div></div><button class="addbtn" ${available?'':'disabled'} onclick="addToCart('${p.id}')">${available?'Ajouter au panier':'Indisponible'}</button></div></article>`;
   }).join('');
   visible.forEach(p=>{const color=$('color-'+p.id);if(color){color.addEventListener('change',()=>updateSizes(p.id));updateSizes(p.id)}});
   if($('resultsCount'))$('resultsCount').textContent=`${visible.length} produit${visible.length>1?'s':''}`;
@@ -475,11 +578,9 @@ function openProduct(productId) {
 
   $('modalProductName').textContent = p.name;
   $('modalProductDescription').textContent = p.description || '';
-  $('modalProductPrice').textContent = money(p.price);
+  $('modalProductPrice').innerHTML = effectivePrice(p)<Number(p.price)?'<span class="price-old">'+money(p.price)+'</span> <span class="price-current">'+money(effectivePrice(p))+'</span>':money(p.price);
 
-  $('modalProductPhoto').innerHTML = p.photo_url
-    ? `<img src="${esc(p.photo_url)}" alt="${esc(p.name)}">`
-    : '<span class="placeholder">✦</span>';
+  $('modalProductPhoto').innerHTML = (effectivePrice(p)<Number(p.price)?'<span class="promo-pill">PROMO</span>':'')+(p.photo_url?`<img src="${esc(p.photo_url)}" alt="${esc(p.name)}">`:'<span class="placeholder">✦</span>')+(variants.length?'':'<span class="soldout-badge">RUPTURE DE STOCK</span>');
 
   const variants = (p.variants || []).filter(v => Number(v.stock) > 0);
   const colors = [...new Set(variants.map(v => v.color))];
@@ -494,7 +595,7 @@ function openProduct(productId) {
 
   $('modalProductStock').textContent = variants.length
     ? 'Disponible'
-    : 'Victime de son succès';
+    : 'RUPTURE DE STOCK — article indisponible';
 
   updateModalSizes();
 
@@ -548,7 +649,7 @@ $('modalAddToCart').onclick = () => {
       name: p.name,
       color: variant.color,
       size: variant.size,
-      price: Number(p.price),
+      price: effectivePrice(p),
       quantity: 1,
       stock: Number(variant.stock)
     });
@@ -588,7 +689,7 @@ function addToCart(productId){
   if(!p||!variant)return;
   const existing=cart.find(x=>x.variant_id===variant.id);
   if(existing){if(existing.quantity>=variant.stock)return alert('La quantité disponible est atteinte.');existing.quantity++}
-  else cart.push({variant_id:variant.id,product_id:p.id,name:p.name,color:variant.color,size:variant.size,price:Number(p.price),quantity:1,stock:Number(variant.stock)});
+  else cart.push({variant_id:variant.id,product_id:p.id,name:p.name,color:variant.color,size:variant.size,price:effectivePrice(p),quantity:1,stock:Number(variant.stock)});
   renderCart();$('cartOverlay').classList.add('show');showStep('cart');
 }
 function deliveryFee(){return document.querySelector('input[name="delivery"]:checked')?.value==='delivery'?2:0}
@@ -721,6 +822,7 @@ client.auth.onAuthStateChange(()=>{setTimeout(()=>loadCustomerAccount(),0)});
 
 renderCart();
 loadCustomerAccount();
+loadPublicSiteSettings();startSnow();
 </script>
 </body>
 </html>
