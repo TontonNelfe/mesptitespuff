@@ -298,10 +298,10 @@ body{animation:shopPageIn .45s ease both}
 @media(max-width:370px){.grid{grid-template-columns:1fr}.photo{height:205px}}
 </style>
 <style>
-.snow-layer{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.snow-layer{position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden}
 .snowflake{position:absolute;top:-20px;left:var(--x);color:#d9c8f2;text-shadow:0 1px 5px #75628b99;font-size:var(--size);opacity:var(--opacity);animation:snow-fall var(--duration) linear var(--delay) infinite;will-change:transform}
 @keyframes snow-fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}50%{transform:translate3d(var(--drift),50vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--drift)*-.45),110vh,0) rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.snow-layer{display:none}}
+@media(prefers-reduced-motion:reduce){.snowflake{animation-duration:24s!important;animation-iteration-count:infinite!important}}
 </style>
 
 <style>
@@ -328,6 +328,15 @@ body{animation:shopPageIn .45s ease both}
 .site-music-player.collapsed .music-track,.site-music-player.collapsed .music-controls{display:none}
 .site-music-player.collapsed .music-collapse{width:42px;height:42px;border:0;border-radius:14px;background:rgba(255,255,255,.18);font-size:22px}
 @media(max-width:420px){.site-music-player{left:12px;bottom:12px;width:calc(100vw - 24px);padding:14px 13px}.site-music-player .music-controls{gap:6px}.site-music-player .music-volume-label input{width:38px}}
+</style>
+
+<style>
+/* Ajustement final de la fenêtre de connexion sur téléphone */
+@media(max-width:620px){
+ body:not(.customer-authenticated) #accountOverlay{display:flex!important;align-items:center!important;justify-content:center!important;padding:12px!important;}
+ body:not(.customer-authenticated) #accountOverlay .modal,#accountOverlay .modal{width:100%;max-width:480px;margin:0 auto;max-height:calc(100dvh - 24px);border-radius:20px;}
+ body:not(.customer-authenticated) #accountOverlay .modalbody{padding:14px;}
+}
 </style>
 </head>
 <body>
@@ -501,7 +510,7 @@ document.getElementById('siteMusicCollapse').addEventListener('click',()=>{const
 
 let products=[],cart=[],reviewPayload=null,currentUser=null,promoMap=new Map();
 const effectivePrice=p=>{const n=Number(promoMap.get(String(p.id)));return Number.isFinite(n)&&n>0&&n<Number(p.price)?n:Number(p.price)};
-function startSnow(){const layer=document.getElementById('snowLayer');if(!layer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<38;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=i%5===0?'❄':'•';f.style.setProperty('--x',Math.random()*100+'%');f.style.setProperty('--size',(5+Math.random()*11)+'px');f.style.setProperty('--opacity',(0.28+Math.random()*.5).toFixed(2));f.style.setProperty('--duration',(11+Math.random()*18)+'s');f.style.setProperty('--delay',(-Math.random()*25)+'s');f.style.setProperty('--drift',(Math.random()*80-40)+'px');layer.appendChild(f)}}
+function startSnow(){const layer=document.getElementById('snowLayer');if(!layer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<110;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=i%4===0?'❄':'•';f.style.setProperty('--x',Math.random()*100+'%');f.style.setProperty('--size',(6+Math.random()*13)+'px');f.style.setProperty('--opacity',(0.38+Math.random()*.58).toFixed(2));f.style.setProperty('--duration',(9+Math.random()*16)+'s');f.style.setProperty('--delay',(-Math.random()*25)+'s');f.style.setProperty('--drift',(Math.random()*100-50)+'px');layer.appendChild(f)}}
 const $=id=>document.getElementById(id);
 
 function showToast(message,type='error'){
