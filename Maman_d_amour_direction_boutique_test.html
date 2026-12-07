@@ -377,7 +377,7 @@ function renderPromotions(){
  select.innerHTML='<option value="">Choisir un article…</option>'+eligible.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+money(p.price)+'</option>').join('');
  if(eligible.some(p=>String(p.id)===previous))select.value=previous;
  const rows=shopPromotions.filter(x=>x.active).map(promo=>{const product=shopProducts.find(p=>String(p.id)===String(promo.product_id));if(!product)return '';const amount=Math.max(0,Number(product.price)-Number(promo.promo_price)),percent=product.price>0?Math.round(amount/Number(product.price)*100):0;
- return '<tr><td><strong>'+esc(product.name)+'</strong></td><td>'+money(product.price)+'</td><td><span class="pill">-'+money(amount)+'</span></td><td><strong>'+money(promo.promo_price)+'</strong><br><small class="muted">-'+percent+' %</small></td><td><span class="pill">En ligne</span></td><td><button type="button" class="danger remove-shop-promo" data-promo-id="'+esc(promo.id)+'">Retirer</button></td></tr>';}).join('');
+ return '<tr><td><strong>'+esc(product.name)+'</strong></td><td>'+money(product.price)+'</td><td><span class="pill">-'+money(amount)+'</span></td><td><strong>'+money(promo.promo_price)+'</strong><br><small class="muted">-'+percent+' %</small></td><td><span class="pill">En ligne</span></td><td><button type="button" class="danger remove-shop-promo" data-promo-id="'+esc(promo.product_id)+'">Retirer</button></td></tr>';}).join('');
  el('shopPromotionRows').innerHTML=rows||'<tr><td colspan="6" class="empty">Aucune promotion en ligne pour le moment.</td></tr>';
 }
 el('shopPromotionForm')?.addEventListener('submit',async e=>{e.preventDefault();if(!currentUser||!currentRole){alert('Connecte-toi pour gérer les promotions.');return}
@@ -387,7 +387,7 @@ el('shopPromotionForm')?.addEventListener('submit',async e=>{e.preventDefault();
  const promoPrice=Math.round((Number(product.price)-discount)*100)/100;btn.disabled=true;status.textContent='Publication de la promotion…';
  try{const {error}=await supabaseClient.from('shop_promotions').upsert({product_id:product.id,promo_price:promoPrice,active:true,updated_at:new Date().toISOString()},{onConflict:'product_id'});if(error)throw error;el('promotionDiscount').value='';status.textContent=product.name+' est maintenant en promotion à '+money(promoPrice)+'.';await loadShopData();}
  catch(err){status.textContent='Erreur : '+(err.message||String(err));}finally{btn.disabled=false}});
-el('shopPromotionRows')?.addEventListener('click',async e=>{const btn=e.target.closest('.remove-shop-promo');if(!btn)return;if(!confirm('Retirer cette promotion de la boutique ?'))return;btn.disabled=true;const {error}=await supabaseClient.from('shop_promotions').delete().eq('id',btn.dataset.promoId);if(error){alert('Impossible de retirer la promotion : '+error.message);btn.disabled=false;return}await loadShopData();});
+el('shopPromotionRows')?.addEventListener('click',async e=>{const btn=e.target.closest('.remove-shop-promo');if(!btn)return;if(!confirm('Retirer cette promotion de la boutique ?'))return;btn.disabled=true;const {error}=await supabaseClient.from('shop_promotions').delete().eq('product_id',btn.dataset.promoId);if(error){alert('Impossible de retirer la promotion : '+error.message);btn.disabled=false;return}await loadShopData();});
 function resetShopForm(){
   editingShopProductId=null;el('shopProductForm').reset();el('spCost').value='0';el('spActive').checked=true;
   el('shopVariantRows').innerHTML='';addShopVariantRow('Noir','M',0);
