@@ -268,8 +268,9 @@ function renderShop(){
     const vs=shopVariants.filter(v=>v.product_id===p.id);
     const stock=vs.reduce((n,v)=>n+Number(v.stock||0),0);
     const variants=vs.length?vs.map(v=>`${esc(v.color)} / ${esc(v.size)} : ${v.stock}`).join('<br>'):'<span class="muted">Aucune variante</span>';
+    const promo=shopPromotions.find(x=>x.product_id===p.id&&x.active);
     const photo=p.photo_url?`<img class="shop-thumb" src="${esc(p.photo_url)}" alt="">`:'';
-    return `<tr><td>${photo}<strong>${esc(p.name)}</strong><br><small class="muted">${esc(p.description||'')}</small></td><td>${money(p.price)}</td><td>${variants}<br><span class="pill">${stock} unité(s)</span></td><td><span class="pill">${p.active?'Publié':'Masqué'}</span></td><td><div class="actions"><button class="secondary" onclick="editShopProduct('${p.id}')">Modifier</button><button class="danger" onclick="deleteShopProduct('${p.id}')">Supprimer</button></div></td></tr>`;
+    return `<tr><td>${photo}<strong>${esc(p.name)}</strong><br><small class="muted">${esc(p.description||'')}</small></td><td>${money(p.price)}${promo?'<br><span class="pill">Promo : '+money(promo.promo_price)+'</span>':''}</td><td>${variants}<br><span class="pill">${stock} unité(s)</span></td><td><span class="pill">${p.active?'Publié':'Masqué'}</span></td><td><div class="actions"><button class="secondary" onclick="editShopProduct('${p.id}')">Modifier</button><button class="danger" onclick="deleteShopProduct('${p.id}')">Supprimer</button></div></td></tr>`;
   }).join('')||'<tr><td colspan="5" class="empty">Aucun article. Ajoute ton premier produit ci-dessus.</td></tr>';
   const labels={pending:'En attente',accepted:'Acceptée',preparing:'En préparation',ready:'Prête',delivered:'Livrée',refused:'Refusée'};
   el('shopOrderRows').innerHTML=shopOrders.map(o=>{
