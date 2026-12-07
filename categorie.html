@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6d28d9">
+<link rel="icon" type="image/jpeg" href="./logo-officiel-mes-ptites-puff.jpg">
+<title>Mes P'tites Puff — Boutique</title>
+<style>
+:root{
+  color-scheme:light;
+  --purple:#7041c5;--purple-dark:#542b9e;--purple-soft:#f2ecfb;
+  --ink:#241b31;--muted:#81778d;--line:#eee8f5;--surface:#fff;
+  --page:#faf8fd;--shadow:0 12px 34px rgba(48,28,76,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:0 4px 20px rgba(38,20,61,.035)}
+.topinner{height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0}
+.brand-logo{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:cover;border-radius:12px;box-shadow:0 5px 16px rgba(35,18,55,.13)}
+.brand strong{display:block;font-size:20px;line-height:1.1;letter-spacing:-.65px;font-weight:850;color:#261a36}
+.head-actions{display:flex;align-items:center;gap:10px}
+.account-link{display:flex;align-items:center;gap:8px;padding:11px 13px;border-radius:12px;background:transparent;color:#62566f;font-size:13px;font-weight:750;transition:background .18s,color .18s}
+.account-link:hover{background:#f5f0fb;color:var(--purple)}
+.account-symbol{font-size:19px;color:var(--purple)}
+.cartbtn,.primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,var(--purple),#8b5cf6);color:#fff;font-weight:800;border-radius:12px;padding:12px 18px;box-shadow:0 7px 18px rgba(112,65,197,.2);transition:transform .18s,box-shadow .18s,filter .18s}
+.cartbtn:hover,.primary:hover{transform:translateY(-2px);filter:brightness(1.035);box-shadow:0 11px 24px rgba(112,65,197,.25)}
+.cartbtn b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:50px;background:#fff;color:var(--purple);font-size:11px}
+.cartbtn span{display:none}
+.bag-symbol{font-size:17px}
+.redesign-main{max-width:1200px;padding:0 24px}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:34px auto 48px;padding:62px 30px;border:1px solid #e9e0f4;border-radius:28px;background:radial-gradient(ellipse at 12% 0%,rgba(215,195,245,.5),transparent 40%),radial-gradient(ellipse at 90% 100%,rgba(230,216,250,.7),transparent 42%),linear-gradient(135deg,#fff 0%,#fbf8ff 55%,#f4edfc 100%);box-shadow:0 18px 48px rgba(47,24,76,.065);text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(126,88,181,.12);border-radius:50%;pointer-events:none}
+.hero:before{width:360px;height:360px;right:-115px;top:-210px}
+.hero:after{width:250px;height:250px;left:-100px;bottom:-170px}
+.hero-copy{max-width:720px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;color:#8663b8;font-size:10px;font-weight:900;letter-spacing:2.4px}
+.eyebrow i{display:block;width:24px;height:1px;background:#a98bcf}
+.hero .tag{display:inline-block;margin-bottom:15px;padding:6px 12px;border:1px solid #e7dcf3;border-radius:99px;background:#f7f2fd;color:var(--purple);font-size:10px;font-weight:850;letter-spacing:1.2px}
+.hero h1{margin:17px 0 15px;color:#291d38;font-size:clamp(38px,5vw,58px);font-weight:850;line-height:1.06;letter-spacing:-2.2px}
+.hero h1 span,.hero h1 em{color:var(--purple)}
+.hero p{max-width:540px;margin:0 auto 25px;color:#786e84;font-size:15px;line-height:1.8}
+.primary{padding:14px 21px;border-radius:12px;font-size:13px}
+.primary span{font-size:17px}
+.hero-note{margin-top:22px;color:#958ba0;font-size:11px}
+.hero-note span{color:#8b66cb;margin-right:6px}
+.catalogue-section{padding:0 0 55px}
+.catalogue-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 20px}
+.catalogue-heading h2{margin:0;color:#2a2037;font-size:30px;font-weight:850;letter-spacing:-1px}
+.catalogue-heading p{margin:5px 0 0;color:#877d92;font-size:13px}
+.shop-tools{display:flex;flex-direction:column;gap:13px;margin:20px 0 24px}
+.searchbox{display:flex;align-items:center;gap:11px;width:min(480px,100%);height:48px;padding:0 15px;border:1px solid #e8e0f0;border-radius:13px;background:#fff;box-shadow:0 5px 18px rgba(49,25,82,.035);color:#8b70b2}
+.searchbox span{font-size:24px;line-height:1}
+.searchbox input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px}
+.searchbox input::placeholder{color:#a69bb3}
+.searchbox:focus-within{border-color:#b89cde;box-shadow:0 0 0 4px rgba(139,92,246,.09)}
+.category-filters{display:flex;gap:8px;flex-wrap:wrap}
+.category-chip{padding:8px 15px;border:1px solid #e8def4;border-radius:99px;background:#fff;color:#6f6280;font-size:12px;font-weight:750;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.category-chip:hover{border-color:#b99bdf;color:var(--purple);transform:translateY(-1px)}
+.category-chip.active{border-color:var(--purple);background:var(--purple);color:#fff;box-shadow:0 5px 14px rgba(109,40,217,.16)}
+.results-count{margin:12px 2px 0;color:#968aa4;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0 0 58px}
+.product{overflow:hidden;border:1px solid #eee8f5;border-radius:20px;background:#fff;box-shadow:0 7px 24px rgba(48,28,76,.045);transition:transform .22s,border-color .22s,box-shadow .22s;cursor:pointer}
+.product:hover{transform:translateY(-4px);border-color:#d9c8ee;box-shadow:0 16px 36px rgba(48,28,76,.095)}
+.photo{height:250px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#faf7fd,#f1eafa);border-bottom:1px solid #f0eaf6}
+.photo img{width:100%;height:100%;object-fit:contain;padding:14px;transition:transform .3s}
+.product:hover .photo img{transform:scale(1.035)}
+.photo .placeholder{color:#a68acb;font-size:52px}
+.pbody{padding:18px}
+.pbody h3{margin:0;color:#2d2338;font-size:17px;font-weight:800;letter-spacing:-.25px}
+.desc{min-height:40px;margin:7px 0 12px;color:#81778b;font-size:12px;line-height:1.6}
+.price{color:var(--purple);font-size:21px;font-weight:900;letter-spacing:-.45px}
+.stockhint{margin-top:2px;color:#8a8193;font-size:11px}
+.selectors{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.field label{display:block;margin-bottom:5px;color:#675b74;font-size:11px;font-weight:800}
+.field select,.field input,.field textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #e5ddec;border-radius:10px;background:#fff;color:#30263b;outline:none;font-size:12px;transition:border-color .18s,box-shadow .18s}
+.field select:focus,.field input:focus,.field textarea:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(139,92,246,.11)}
+.addbtn{width:100%;padding:11px 13px;border:1px solid #e5d8f6;border-radius:11px;background:#f3edfb;color:#6336a8;font-size:12px;font-weight:850;transition:background .18s,border-color .18s,transform .18s}
+.addbtn:hover{transform:translateY(-1px);border-color:#d4c0ef;background:#eae0f8}
+.addbtn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.empty{grid-column:1/-1;padding:48px 18px;border:1px dashed #d9cbea;border-radius:18px;background:#fff;color:#81778b;text-align:center}
+.footer{padding:27px 0;border-top:1px solid var(--line);background:#fff;color:#8a8093;font-size:12px}
+.footer-inner{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.footer-brand{color:#5d3b8d;text-decoration:none;font-size:14px;font-weight:850}
+.footer-brand span{color:#9a75e8}
+.footer-inner .instagram-link{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border:1px solid #e7d9fb;border-radius:99px;background:#f7f2ff;color:var(--purple)!important;text-decoration:none;font-size:11px;font-weight:800;transition:transform .18s,background .18s}
+.footer-inner .instagram-link:hover{transform:translateY(-2px);background:#eee4ff}
+.footer-inner .instagram-link svg{width:18px;height:18px;flex:none}
+.overlay{position:fixed;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;padding:18px;background:rgba(25,13,39,.62);backdrop-filter:blur(7px)}
+.overlay.show{display:flex}
+.drawer{width:min(620px,100%);max-height:92vh;overflow:auto;padding:24px;border:1px solid #eee8f5;border-radius:24px;background:#fff;box-shadow:0 25px 80px rgba(20,5,30,.28)}
+.drawerhead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}
+.drawerhead h2{margin:0;color:#2b2235;font-size:23px}
+.close,.product-modal-close,#accountOverlay .closebtn{width:39px;height:39px;border:1px solid #ebe3f4;border-radius:11px;background:#f5f0fb;color:var(--purple);font-size:20px}
+.cartline{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.cartline small{display:block;color:var(--muted)}
+.qtyctrl{display:flex;align-items:center;gap:8px}
+.qtyctrl button{width:29px;height:29px;border-radius:9px;background:#f0e9fa;color:var(--purple);font-weight:900}
+.total{display:flex;justify-content:space-between;gap:12px;padding:17px 0;color:#30263b;font-size:18px;font-weight:900}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.wide{grid-column:1/-1}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice label{padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;color:#51465f;cursor:pointer}
+.choice input{accent-color:var(--purple)}
+.primary:disabled{opacity:.55;cursor:wait}
+.notice{margin:12px 0;padding:12px 14px;border:1px solid #e9def9;border-radius:12px;background:#f5f0fd;color:#6540a3;font-size:12px}
+.note{color:#786e84;font-size:12px}
+.status{min-height:20px;margin-top:10px;color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+body:not(.customer-authenticated) header,body:not(.customer-authenticated) main,body:not(.customer-authenticated) footer{display:none!important}
+body:not(.customer-authenticated) #accountOverlay{display:flex!important;align-items:center;z-index:1000;background:rgba(25,13,39,.94)}
+body:not(.customer-authenticated) #closeAccount{display:none!important}
+#accountOverlay{align-items:center;z-index:40}
+#accountOverlay .modal{width:min(620px,100%);max-height:92vh;overflow:auto;border:1px solid #e9ddff;border-radius:22px;background:#fff;color:#30263b;box-shadow:0 25px 80px rgba(20,5,30,.3)}
+#accountOverlay .modalhead{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line);background:#fff}
+#accountOverlay .modalhead h2{margin:0;color:var(--purple);font-size:23px}
+#accountOverlay .modalbody{padding:22px;background:#fff;color:#30263b}
+#accountOverlay #accountLogin,#accountOverlay #accountConnected{padding:20px;border:1px solid #eee8f5;border-radius:16px;background:#fcfaff}
+#accountOverlay h3{margin:0 0 15px;padding-bottom:10px;border-bottom:1px solid #eee8f5;color:var(--purple);font-size:17px}
+#accountOverlay p{color:#766d80;font-size:13px}
+#accountOverlay label{display:block;margin:13px 0 6px;color:#61566f;font-size:12px;font-weight:750}
+#accountOverlay input{display:block;width:100%;padding:12px;border:1px solid #e2d9ec;border-radius:10px;background:#fff;color:#29213b}
+#accountOverlay input:focus{outline:0;border-color:#a78bfa;box-shadow:0 0 0 3px rgba(139,92,246,.1)}
+#accountOverlay .cartbtn,#accountOverlay .addbtn{margin-top:12px}
+#accountOverlay #saveAccount{padding:13px 20px;border:0;border-radius:10px;background:linear-gradient(115deg,#6d28d9,#9333ea);color:#fff;font-weight:750;cursor:pointer}
+#accountOverlay #accountOrders{margin-top:12px;padding:12px;border:1px solid #e5d5ff;border-radius:12px;background:#fff}
+#accountOverlay #accountOrders p{margin:5px 0}
+#productOverlay{z-index:50;align-items:center;padding:20px}
+#productOverlay .product-modal{position:relative;width:min(850px,100%);max-height:92vh;overflow:auto;border:1px solid #eee8f5;border-radius:24px;background:#fff;color:#30263b;box-shadow:0 25px 80px rgba(20,5,30,.3)}
+.product-modal-head{display:flex;justify-content:flex-end;padding:14px 16px 0}
+.product-modal-content{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:10px 25px 28px}
+.product-modal-photo{display:grid;place-items:center;width:100%;min-height:330px;max-height:480px;overflow:hidden;border:1px solid #eee8f5;border-radius:18px;background:linear-gradient(145deg,#faf8fd,#f3eef9)}
+.product-modal-photo img{width:100%;height:100%;max-height:480px;object-fit:contain}
+.product-modal-info{padding:12px 0}
+.product-modal-info h2{margin:0 0 12px;color:#2b2038;font-size:28px;line-height:1.2}
+.product-modal-info .price{margin:15px 0;font-size:27px}
+.product-modal-info .desc{min-height:0;font-size:13px;line-height:1.75}
+.product-modal-info .selectors{grid-template-columns:1fr}
+.product-modal-info .addbtn{margin-top:12px;padding:14px;font-size:14px}
+.product{cursor:pointer}
+.product .field,.product .addbtn{cursor:default}
+#siteToastRegion{position:fixed;top:22px;right:22px;z-index:3000;display:grid;gap:10px;width:min(390px,calc(100vw - 32px));pointer-events:none}
+.site-toast{display:flex;align-items:flex-start;gap:11px;padding:14px 16px;border:1px solid #e8e2ee;border-radius:13px;background:#fff;box-shadow:0 12px 35px rgba(36,21,50,.14);color:#30263b;font:600 13px/1.5 Inter,system-ui,sans-serif;animation:toastIn .22s ease both;pointer-events:auto}
+.site-toast:before{content:"";flex:0 0 9px;width:9px;height:9px;margin-top:5px;border-radius:50%;background:#fff}
+.site-toast.error{border-color:#b91c1c;background:#dc2626;color:#fff}
+.site-toast.success{border-color:#15803d;background:#16a34a;color:#fff}
+.site-toast .toast-close{margin-left:auto;padding:0 0 0 8px;background:transparent;color:#fff;font-size:18px;line-height:1;opacity:.9}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:225px}}
+@media(max-width:620px){
+  .container{padding:0 14px}.topinner{height:68px;gap:8px}.brand{gap:9px}.brand-logo{width:40px;height:40px;flex-basis:40px}.brand strong{font-size:16px}
+  .head-actions{gap:4px}.account-link{padding:8px;font-size:0}.account-symbol{font-size:20px}.cartbtn{gap:6px;padding:9px 11px;font-size:11px;border-radius:10px}
+  .redesign-main{padding:0 14px}.hero{margin:18px auto 30px;padding:36px 20px;border-radius:22px}.hero h1{font-size:39px;letter-spacing:-1.6px}.hero p{font-size:13px}
+  .catalogue-section{padding-bottom:35px}.catalogue-heading h2{font-size:25px}.catalogue-heading p{font-size:12px}
+  .shop-tools{gap:11px;margin:15px 0 18px}.searchbox{height:44px}.category-filters{flex-wrap:nowrap;overflow-x:auto;padding:1px 1px 7px;scrollbar-width:thin}.category-chip{flex:0 0 auto;white-space:nowrap;padding:8px 13px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:160px}.photo img{padding:7px}.pbody{padding:11px}.pbody h3{font-size:14px}.desc{min-height:44px;font-size:10px}.price{font-size:17px}.stockhint{font-size:10px}
+  .selectors{grid-template-columns:1fr;gap:6px;margin:10px 0}.field label{font-size:10px}.field select,.field input,.field textarea{padding:9px;font-size:11px}.addbtn{padding:9px 5px;font-size:10px}
+  .footer-inner{gap:12px}.footer-inner .instagram-link{padding:8px 12px;font-size:10px}
+  .formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.drawer{padding:18px;border-radius:22px 22px 12px 12px}.overlay{padding:8px}
+  #accountOverlay .modalbody{padding:14px}#accountOverlay #accountLogin,#accountOverlay #accountConnected{padding:15px}
+  #productOverlay{padding:10px}.product-modal-content{grid-template-columns:1fr;gap:12px;padding:8px 17px 22px}.product-modal-photo{min-height:230px;max-height:300px}.product-modal-photo img{max-height:300px}.product-modal-info h2{font-size:24px}
+  #siteToastRegion{top:12px;right:12px;width:calc(100vw - 24px)}
+}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.photo{height:210px}.desc{min-height:0}.brand strong{font-size:15px}}
+
+/* Lecteur musical mauve fixe en bas à gauche */
+.site-music-player{position:fixed!important;z-index:9999;left:24px!important;right:auto!important;top:auto!important;bottom:24px!important;margin:0!important;transform:none!important;transform:none;width:310px;min-height:132px;display:grid;grid-template-columns:42px minmax(0,1fr) 32px;grid-template-rows:auto auto;align-items:center;gap:12px;padding:14px;border:1px solid #bca0e5;border-radius:20px;background:linear-gradient(145deg,#7043a5,#48236f);color:#fff;box-shadow:0 16px 48px #29143e55;backdrop-filter:blur(16px)}.site-music-player.collapsed{width:58px;min-width:58px;height:58px;min-height:58px;padding:7px;display:flex;justify-content:center;border-radius:17px}.site-music-player .music-play{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#fff;color:#5a3187;font-size:17px}.site-music-player .music-track{min-width:0}.site-music-player .music-track strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#fff}.site-music-player .music-track small{color:#e2d4f3;font-size:10px}.site-music-player .music-controls{grid-column:1/-1;display:flex;align-items:center;gap:8px}.site-music-player .music-skip{width:24px;height:24px;flex:0 0 24px;padding:0;border:1px solid #ffffff55;border-radius:8px;background:#ffffff20;color:#fff;font-size:19px;line-height:1;cursor:pointer}.site-music-player .music-skip:disabled{opacity:.35;cursor:not-allowed}.site-music-player .music-controls input{width:68px;accent-color:#fff}.site-music-player .music-controls .music-seek{flex:1;width:auto}.site-music-player .music-time{font-size:10px;color:#eadff5;white-space:nowrap}.site-music-player .music-collapse{border:1px solid #ffffff55;background:#ffffff20;color:#fff;border-radius:10px;padding:7px 9px;font-weight:900}.site-music-player .music-volume-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#eadff5}.site-music-player .music-play:disabled{opacity:.45;cursor:not-allowed}.site-music-player.collapsed .music-play,.site-music-player.collapsed .music-track,.site-music-player.collapsed .music-controls{display:none}.site-music-player.collapsed .music-collapse{width:42px;height:42px;font-size:22px;border:0;background:#ffffff25}@media(max-width:600px){.site-music-player{left:16px!important;bottom:16px!important;width:min(300px,calc(100vw - 32px))}.site-music-player.collapsed{width:58px;min-width:58px}}
+</style>
+
+<style>
+#siteToastRegion{position:fixed;top:22px;right:22px;z-index:3000;display:grid;gap:10px;width:min(390px,calc(100vw - 32px));pointer-events:none}
+.site-toast{display:flex;align-items:flex-start;gap:11px;padding:14px 16px;border-radius:13px;background:#fff;border:1px solid #e8e2ee;box-shadow:0 12px 35px #24153224;color:#30263b;font:600 13px/1.5 Inter,system-ui,sans-serif;animation:toastIn .22s ease both;pointer-events:auto}
+.site-toast:before{content:"";flex:0 0 9px;width:9px;height:9px;border-radius:50%;margin-top:5px;background:#ffffff}
+.site-toast.error{border-color:#b91c1c;background:#dc2626;color:#fff}
+.site-toast.success{border-color:#15803d;background:#16a34a;color:#fff}
+.site-toast .toast-close{margin-left:auto;background:transparent;color:#fff;font-size:18px;line-height:1;padding:0 0 0 8px;opacity:.9}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){#siteToastRegion{top:12px;right:12px;width:calc(100vw - 24px)}}
+</style>
+
+<style>
+/* ===== NOUVEL UNIVERS VISUEL : STREET LUXE VIOLET / NOIR ===== */
+body:not(.customer-authenticated) .announcement{display:none!important}
+:root{--purple:#8b4de8;--purple-dark:#4c1d75;--purple-bright:#b77aff;--ink:#20162b;--muted:#82788d;--line:#e9e1f1;--page:#f7f4fa}
+body{background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.announcement{height:34px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,#2a1740,#68409a,#2a1740);color:#fff;font-size:10px;font-weight:850;letter-spacing:1.5px}
+.announcement-label{height:100%;display:flex;align-items:center;padding:0 17px;background:#4f2c7d;white-space:nowrap;position:relative;z-index:1}
+.announcement-track{display:flex;width:max-content;min-width:200%;animation:shopTicker 28s linear infinite}
+.announcement-track span{padding:0 28px;white-space:nowrap}
+.announcement:hover .announcement-track{animation-play-state:paused}
+@keyframes shopTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes shopPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@view-transition{navigation:auto}
+::view-transition-new(root){animation:shopPageIn .3s ease both}
+body{animation:shopPageFadeIn .45s ease both}
+@keyframes shopPageFadeIn{from{opacity:0}to{opacity:1}}
+.category-chip{position:relative;overflow:hidden}
+.category-chip:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff55 48%,transparent 70%);transform:translateX(-130%);transition:transform .45s}
+.category-chip:hover:after{transform:translateX(130%)}
+.product{animation:shopPageIn .45s both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.announcement span{color:#bd8cff}
+.topbar{background:rgba(255,255,255,.96);border-bottom:1px solid #eae2f2;box-shadow:0 6px 24px rgba(32,16,48,.045);backdrop-filter:blur(16px)}
+.topinner{height:78px}
+.brand{gap:11px}
+.brand-logo{width:49px;height:49px;flex-basis:49px;object-fit:contain;border-radius:13px;background:#160d20;box-shadow:0 5px 16px rgba(53,22,82,.18)}
+.brand strong{font-size:17px;font-weight:950;letter-spacing:-.55px;text-transform:uppercase}
+.brand small{display:block;margin-top:3px;color:#8e7c9f;font-size:8px;font-weight:900;letter-spacing:2px}
+.mainnav{display:flex;align-items:center;gap:30px;margin-left:auto;margin-right:24px}
+.mainnav a{position:relative;color:#665a70;text-decoration:none;font-size:12px;font-weight:800;transition:color .18s}
+.mainnav a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:2px;background:#9854e9;transition:right .2s}
+.mainnav a:hover{color:#7737c4}.mainnav a:hover:after{right:0}
+.head-actions{gap:8px}
+.account-link{padding:10px 12px;border-radius:11px;color:#574966;font-size:12px;font-weight:800}
+.account-link:hover{background:#f2eafb;color:#783dc0}
+.account-symbol{color:#8746d2}
+.cartbtn,.primary{border-radius:11px;background:linear-gradient(115deg,#6724a6,#a14fe8);box-shadow:0 7px 18px rgba(111,44,171,.24);font-weight:900}
+.cartbtn{padding:11px 16px;font-size:12px}
+.cartbtn:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(111,44,171,.3)}
+.redesign-main{max-width:1280px}
+.hero{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:24px;min-height:410px;margin:32px auto 42px;padding:48px 56px;border:0;border-radius:27px;background:radial-gradient(ellipse at 76% 18%,rgba(153,76,220,.5),transparent 34%),radial-gradient(ellipse at 8% 100%,rgba(104,40,155,.45),transparent 40%),linear-gradient(115deg,#170e22 0%,#281239 48%,#421d61 100%);box-shadow:0 22px 55px rgba(39,14,57,.2);text-align:left;color:#fff}
+.hero:before{width:420px;height:420px;right:8%;top:-290px;border:1px solid rgba(221,182,255,.2);box-shadow:0 0 0 28px rgba(184,123,238,.035),0 0 0 58px rgba(184,123,238,.025)}
+.hero:after{width:260px;height:260px;left:-120px;bottom:-180px;border-color:rgba(205,161,246,.15)}
+.hero-copy{position:relative;z-index:1;max-width:580px;margin:0}
+.eyebrow{justify-content:flex-start;color:#d4a9ff;font-size:10px;letter-spacing:2.7px}
+.eyebrow i{width:28px;background:#b67bfa}
+.hero h1{margin:19px 0 18px;color:#fff;font-size:clamp(48px,6vw,76px);font-weight:950;line-height:.98;letter-spacing:-3.8px}
+.hero h1 span,.hero h1 em{color:#c28aff}
+.hero p{max-width:430px;margin:0 0 26px;color:#d4c7df;font-size:14px;line-height:1.85}
+.hero .primary{padding:14px 21px;background:linear-gradient(110deg,#8c3dd1,#bb6df3);color:#fff;box-shadow:0 8px 22px rgba(157,75,220,.28)}
+.hero-note{margin-top:22px;color:#b9a7c8;font-size:10px;letter-spacing:.3px}
+.hero-note span{color:#c28aff}
+.hero-art{position:relative;display:grid;place-items:center;min-height:310px}
+.logo-showcase{position:relative;display:grid;place-items:center;width:min(100%,390px);aspect-ratio:1.12/1;overflow:hidden;border:1px solid rgba(217,176,255,.23);border-radius:28px;background:radial-gradient(circle at 50% 46%,rgba(119,49,171,.42),transparent 52%),linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.015));box-shadow:inset 0 1px rgba(255,255,255,.1),0 24px 60px rgba(0,0,0,.24)}
+.logo-orbit{position:absolute;width:72%;aspect-ratio:1;border:1px solid rgba(215,174,255,.2);border-radius:50%;box-shadow:0 0 0 20px rgba(191,133,244,.035),0 0 0 42px rgba(191,133,244,.025)}
+.hero-logo{position:relative;z-index:1;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 12px 25px rgba(0,0,0,.38))}
+.showcase-caption{position:absolute;bottom:17px;left:0;right:0;color:#d8c2ec;text-align:center;font-size:8px;font-weight:900;letter-spacing:2.4px}
+.showcase-caption i{padding:0 5px;color:#bd7bfa;font-style:normal}
+.catalogue-section{padding:12px 0 58px}
+.catalogue-heading{align-items:center;margin-bottom:18px}
+.catalogue-heading h2{font-size:34px;letter-spacing:-1.3px;color:#261a31}
+.catalogue-heading h2 span{color:#8e45d4}
+.catalogue-heading p{color:#887e92;font-size:13px}
+.shop-tools{margin:22px 0 25px;gap:14px}
+.searchbox{height:50px;width:min(520px,100%);border:1px solid #e7deef;border-radius:12px;background:#fff;box-shadow:0 6px 20px rgba(41,20,60,.045)}
+.searchbox:focus-within{border-color:#ad7be0;box-shadow:0 0 0 4px rgba(151,83,214,.1)}
+.category-filters{gap:9px}
+.category-chip{padding:9px 16px;border:1px solid #e5d9ef;background:#fff;color:#695a77;font-size:11px;font-weight:850}
+.category-chip.active{border-color:#7c35bd;background:#7c35bd;color:#fff;box-shadow:0 6px 16px rgba(124,53,189,.2)}
+.grid{gap:19px}
+.product{border:1px solid #eae2f0;border-radius:17px;background:#fff;box-shadow:0 7px 24px rgba(35,19,49,.055);transition:transform .22s,border-color .22s,box-shadow .22s}
+.product:hover{transform:translateY(-5px);border-color:#d3b9eb;box-shadow:0 17px 36px rgba(49,20,73,.12)}
+.photo{height:252px;background:linear-gradient(145deg,#f7f2fb,#eee6f6);border-bottom:1px solid #eee6f3}
+.photo img{object-fit:contain;padding:16px}
+.pbody{padding:17px}
+.pbody h3{color:#2a1e35;font-size:16px}
+.desc{color:#80758a;font-size:12px}
+.price{color:#813ac4;font-size:22px}
+.stockhint{color:#8a7f93}
+.field label{color:#5d5069}
+.field select,.field input,.field textarea{border-color:#e4d9eb;border-radius:9px}
+.addbtn{border:1px solid #e1d1ef;border-radius:10px;background:#f3eafb;color:#7132b2;font-weight:900}
+.addbtn:hover{border-color:#caa9e7;background:#eadcf7}
+.footer{background:#1b1025;border:0;color:#bbaac9}
+.footer-brand{color:#fff}.footer-brand span{color:#b97af2}
+.footer-inner .instagram-link{border-color:#5a3b70;background:#2c193c;color:#e5cfff!important}
+.overlay{background:rgba(17,8,25,.72)}
+.drawer,#accountOverlay .modal,#productOverlay .product-modal{border-color:#eadff2;box-shadow:0 28px 80px rgba(12,4,19,.35)}
+#accountOverlay .modalhead h2,#accountOverlay h3{color:#783bb8}
+#accountOverlay #saveAccount{background:linear-gradient(115deg,#6724a6,#a14fe8)}
+#siteToastRegion{z-index:3000}
+.site-toast.error{background:#dc2626!important;color:#fff!important;border-color:#b91c1c!important}
+.site-toast.success{background:#16a34a!important;color:#fff!important;border-color:#15803d!important}
+@media(max-width:850px){.mainnav{gap:16px;margin-right:8px}.hero{padding:38px 34px;min-height:360px}.hero h1{font-size:56px}.logo-showcase{width:100%}}
+@media(max-width:650px){
+ .announcement{height:27px;font-size:8px;letter-spacing:1.5px}
+ .topinner{height:67px}.brand{gap:8px}.brand-logo{width:40px;height:40px;flex-basis:40px}.brand strong{font-size:13px}.brand small{font-size:7px;letter-spacing:1.3px}
+ .mainnav{display:flex;order:3;width:100%;justify-content:center;gap:clamp(10px,4vw,20px);margin:0;padding:0 0 8px}.mainnav a{font-size:10px}.topinner{height:auto;min-height:67px;flex-wrap:wrap}.head-actions{gap:3px}.account-link{padding:8px;font-size:0}.account-symbol{font-size:19px}
+ .cartbtn{padding:9px 11px;font-size:10px;gap:5px}
+ .redesign-main{padding:0 14px}
+ .hero{grid-template-columns:1fr;gap:18px;margin:18px auto 29px;padding:32px 22px 20px;border-radius:21px;text-align:left}
+ .hero h1{font-size:47px;letter-spacing:-2.6px}.hero p{font-size:12px;line-height:1.7;margin-bottom:19px}
+ .hero-art{min-height:0}.logo-showcase{width:min(100%,260px);aspect-ratio:1.2/1;border-radius:20px}.hero-logo{width:72%;height:72%}.showcase-caption{bottom:10px;font-size:7px}
+ .hero-note{margin-top:15px}
+ .catalogue-section{padding:4px 0 36px}.catalogue-heading h2{font-size:27px}.catalogue-heading p{font-size:11px}
+ .shop-tools{margin:16px 0 18px}.searchbox{height:44px}
+ .category-filters{flex-wrap:nowrap;overflow-x:auto;padding:1px 1px 7px;scrollbar-width:thin}.category-chip{flex:0 0 auto;white-space:nowrap;padding:8px 13px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:155px}.photo img{padding:8px}
+ .pbody{padding:11px}.pbody h3{font-size:13px}.desc{min-height:42px;font-size:10px}.price{font-size:17px}
+ .selectors{grid-template-columns:1fr;gap:6px;margin:9px 0}.field label{font-size:10px}.field select,.field input,.field textarea{padding:8px;font-size:10px}.addbtn{padding:9px 5px;font-size:10px}
+ .footer-inner{gap:10px;font-size:10px}
+}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.photo{height:205px}}
+</style>
+<style>
+.snow-layer{position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden}
+.snowflake{position:absolute;top:-20px;left:var(--x);color:#d9c8f2;text-shadow:0 1px 5px #75628b99;font-size:var(--size);opacity:var(--opacity);animation:snow-fall var(--duration) linear var(--delay) infinite;will-change:transform}
+@keyframes snow-fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}50%{transform:translate3d(var(--drift),50vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--drift)*-.45),110vh,0) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.snowflake{animation-duration:24s!important;animation-iteration-count:infinite!important}}
+</style>
+
+<style>
+/* Lecteur musical — finition premium */
+.site-music-player{width: min(390px,calc(100vw - 28px));min-height:132px;padding:17px 18px 15px;display:grid;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:auto auto;gap:14px 10px;align-items:center;border:1px solid rgba(255,255,255,.28);border-radius:23px;background:radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.2),transparent 42%),linear-gradient(135deg,#8150bd 0%,#623393 54%,#48206f 100%);box-shadow:0 16px 42px rgba(48,20,76,.28),inset 0 1px rgba(255,255,255,.24);backdrop-filter:blur(18px);transition:width .28s ease,min-height .28s ease,padding .28s ease,border-radius .28s ease}
+.site-music-player .music-track{min-width:0}
+.site-music-player .music-track strong{display:block;font-size:13px;font-weight:850;letter-spacing:-.15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-music-player .music-track small{display:block;margin-top:3px;font-size:10px;color:#eadcf8;letter-spacing:.1px}
+.site-music-player .music-collapse{width:34px;height:34px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:19px;cursor:pointer;transition:background .2s,transform .2s}
+.site-music-player .music-collapse:hover{background:rgba(255,255,255,.24);transform:scale(1.04)}
+.site-music-player .music-controls{grid-column:1/-1;display:flex;align-items:center;gap:9px;min-width:0}
+.site-music-player .music-skip{width:26px;height:30px;flex:0 0 26px;padding:3px;border:0;border-radius:8px;background:transparent;color:rgba(255,255,255,.88);cursor:pointer;display:grid;place-items:center;transition:color .18s,transform .18s,background .18s}
+.site-music-player .music-skip svg{width:20px;height:20px;display:block}
+.site-music-player .music-skip:hover{color:#fff;background:rgba(255,255,255,.13);transform:scale(1.12)}
+.site-music-player .music-skip:disabled{opacity:.35;cursor:not-allowed}
+.site-music-player .music-play{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#fff;color:#5a2c87;font-size:17px;font-weight:900;box-shadow:0 5px 15px rgba(27,8,45,.22);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.site-music-player .music-play:hover{transform:scale(1.08);box-shadow:0 7px 20px rgba(27,8,45,.3)}
+.site-music-player .music-play:disabled{opacity:.55;cursor:not-allowed}
+.site-music-player .music-time{font-size:9px;color:#f1e7fa;white-space:nowrap;font-variant-numeric:tabular-nums}
+.site-music-player .music-seek{flex:1;min-width:35px;width:auto;accent-color:#fff;height:4px;cursor:pointer}
+.site-music-player .music-volume-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#f1e7fa;white-space:nowrap}
+.site-music-player .music-volume-label input{width:48px;accent-color:#fff;height:4px;cursor:pointer}
+.site-music-player.collapsed{width:62px;min-width:62px;height:62px;min-height:62px;padding:9px;display:flex;justify-content:center;align-items:center;border-radius:19px}
+.site-music-player.collapsed .music-track,.site-music-player.collapsed .music-controls{display:none}
+.site-music-player.collapsed .music-collapse{width:42px;height:42px;border:0;border-radius:14px;background:rgba(255,255,255,.18);font-size:22px}
+@media(max-width:420px){.site-music-player{left:12px;bottom:12px;width:calc(100vw - 24px);padding:14px 13px}.site-music-player .music-controls{gap:6px}.site-music-player .music-volume-label input{width:38px}}
+</style>
+
+<style>
+/* Ajustement final de la fenêtre de connexion sur téléphone */
+@media(max-width:620px){
+ body:not(.customer-authenticated) #accountOverlay{display:flex!important;align-items:center!important;justify-content:center!important;padding:12px!important;}
+ body:not(.customer-authenticated) #accountOverlay .modal,#accountOverlay .modal{width:100%;max-width:480px;margin:0 auto;max-height:calc(100dvh - 24px);border-radius:20px;}
+ body:not(.customer-authenticated) #accountOverlay .modalbody{padding:14px;}
+}
+</style>
+<style id="persistentMusicPlayerStyles">
+/* Portail au niveau de la racine HTML : le lecteur est fixe à la fenêtre, pas à la page */
+html>#siteMusicPlayer{
+ position:fixed!important;
+ left:24px!important;right:auto!important;top:auto!important;bottom:24px!important;
+ z-index:2147483647!important;transform:none!important;float:none!important;
+ margin:0!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+}
+@media(max-width:600px){
+ html>#siteMusicPlayer{left:16px!important;right:auto!important;bottom:16px!important;width:min(300px,calc(100vw - 32px))!important}
+}
+</style>
+</head>
+<body>
+<div id="siteToastRegion" aria-live="polite" aria-atomic="false"></div><div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+<div class="announcement" aria-label="Actualité de la boutique"><div class="announcement-label">MES P'TITES PUFF</div><div class="announcement-track"><span>✦ LA BOUTIQUE OFFICIELLE</span><span>✧ EXPLORE LA COLLECTION</span><span>✦ DÉCOUVRE LES CATÉGORIES</span><span>✧ LA BOUTIQUE OFFICIELLE</span><span>✦ EXPLORE LA COLLECTION</span><span>✧ DÉCOUVRE LES CATÉGORIES</span></div></div>
+<header class="topbar"><div class="container topinner">
+<a class="brand" href="./"><img class="brand-logo" src="./logo-officiel-mes-ptites-puff.jpg" alt="Logo Mes P'tites Puff"><span><strong>Mes P'tites Puff</strong><small>BOUTIQUE OFFICIELLE</small></span></a>
+<nav class="mainnav" aria-label="Navigation principale"><a href="./">Accueil</a><a href="#catalogue" aria-current="page">Boutique</a><a href="#catalogue">Nouveautés</a><a href="#infos">Informations</a></nav>
+<div class="head-actions"><button class="account-link" id="openAccount"><span class="account-symbol">♙</span><span>Mon compte</span></button><button class="cartbtn" id="openCart"><span class="bag-symbol">⌑</span> Panier <b id="cartCount">0</b></button></div>
+</div></header>
+
+<main class="container redesign-main">
+<section class="hero" id="accueil"><div class="hero-copy"><div class="eyebrow"><i></i> MES P'TITES PUFF</div><h1>La boutique<span>.</span></h1><p>Découvre les articles disponibles et passe commande en quelques clics.</p><button class="primary" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Voir les produits <span>↗</span></button><div class="hero-note"><span>✦</span> Une sélection à découvrir</div></div><div class="hero-art"><div class="logo-showcase"><div class="logo-orbit"></div><img class="hero-logo" src="./logo-officiel-mes-ptites-puff.jpg" alt="Logo officiel Mes P'tites Puff"><span class="showcase-caption">MES P'TITES PUFF <i>•</i> OFFICIEL</span></div></div></section>
+
+<section id="catalogue" class="catalogue-section">
+  <div class="catalogue-heading"><div><h2>Nos produits</h2><p>Choisis simplement ce qui te plaît.</p></div></div>
+  <div class="shop-tools">
+    <label class="searchbox"><span>⌕</span><input id="productSearch" type="search" placeholder="Rechercher un produit…" autocomplete="off"></label>
+    <div class="category-filters" id="categoryFilters" aria-label="Filtrer les produits"><button class="category-chip active" type="button" data-category="all">Tout voir</button></div>
+  </div>
+  <div class="grid" id="products"><div class="empty">Chargement des produits…</div></div>
+  <p class="results-count" id="resultsCount" aria-live="polite"></p>
+</section>
+</main>
+
+<aside class="site-music-player" id="siteMusicPlayer" aria-label="Lecteur musical">
+ <div class="music-track"><strong id="siteMusicTitle">Ambiance Mes P'tites Puff</strong><small id="siteMusicStatus">Lecteur prêt — musique à configurer</small></div>
+ <button class="music-collapse" id="siteMusicCollapse" aria-label="Réduire le lecteur">−</button>
+ <div class="music-controls">
+ <button class="music-skip" id="siteMusicPrev" aria-label="Musique précédente" title="Précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 6 8 12l11 6V6Z" fill="currentColor"/></svg></button>
+ <button class="music-play" id="siteMusicPlay" aria-label="Lire la musique" disabled>▶</button>
+ <button class="music-skip" id="siteMusicNext" aria-label="Musique suivante" title="Suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 6l11 6-11 6V6Z" fill="currentColor"/></svg></button>
+ <span class="music-time" id="siteMusicElapsed">0:00</span>
+ <input class="music-seek" id="siteMusicSeek" type="range" min="0" max="100" value="0" aria-label="Position de lecture">
+ <span class="music-time" id="siteMusicDuration">0:00</span>
+ <label class="music-volume-label">VOL <input id="siteMusicVolume" type="range" min="0" max="100" value="15" aria-label="Volume"></label>
+ </div>
+ <audio id="siteMusicAudio" preload="metadata"></audio>
+</aside>
+
+<section id="infos" class="container" style="padding:0 24px 38px"><div class="catalogue-heading"><div><h2>Informations</h2><p>Une question sur la boutique ? Retrouve ici les informations utiles.</p></div></div></section><footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="#accueil">Mes P'tites Puff<span>.</span></a><span>Merci de ta visite.</span><a class="instagram-link" href="https://www.instagram.com/pu_ff.ll/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Mes P'tites Puff : @pu_ff.ll"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg><span>@pu_ff.ll</span></a></div></footer>
+
+<div class="overlay" id="accountOverlay">
+  <div class="modal">
+    <div class="modalhead"><h2>Mon compte</h2><button class="closebtn" id="closeAccount" aria-label="Fermer">✕</button></div>
+    <div class="modalbody">
+      <div id="accountLogin">
+        <h3>Bienvenue !</h3>
+        <p>Connecte-toi ou crée ton compte pour retrouver tes commandes.</p>
+        <label for="accountEmail">Adresse e-mail</label>
+        <input type="email" id="accountEmail" placeholder="Ton adresse e-mail" autocomplete="email">
+        <label for="accountPassword">Mot de passe</label>
+        <input type="password" id="accountPassword" placeholder="Ton mot de passe" autocomplete="current-password">
+        <label for="accountSignupPhone">Numéro de téléphone (obligatoire pour créer un compte)</label>
+        <input type="tel" id="accountSignupPhone" placeholder="Ton numéro de téléphone" autocomplete="tel">
+        <button class="cartbtn" id="accountSignIn">Se connecter</button>
+        <button class="addbtn" id="accountSignUp">Créer mon compte</button>
+        <p class="status" id="accountStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div id="accountConnected" style="display:none">
+        <h3>Mon espace client</h3>
+        <p id="accountWelcome"></p>
+        <label for="accountFullName">Nom complet</label>
+        <input id="accountFullName" placeholder="Ton nom" autocomplete="name">
+        <label for="accountPhone">Téléphone</label>
+        <input id="accountPhone" placeholder="Ton numéro" autocomplete="tel">
+        <button class="cartbtn" id="saveAccount">Enregistrer mes informations</button>
+        <h3 style="margin-top:24px">Mes commandes</h3>
+        <div id="accountOrders">Chargement...</div>
+        <button class="addbtn" id="accountSignOut">Me déconnecter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+<div class="overlay" id="productOverlay">
+  <div class="product-modal">
+    <div class="product-modal-head">
+      <button class="product-modal-close" id="closeProduct">✕</button>
+    </div>
+    <div class="product-modal-content">
+      <div class="product-modal-photo" id="modalProductPhoto"></div>
+      <div class="product-modal-info">
+        <h2 id="modalProductName"></h2>
+        <p class="desc" id="modalProductDescription"></p>
+        <div class="price" id="modalProductPrice"></div>
+        <div class="stockhint" id="modalProductStock"></div>
+        <div class="selectors">
+          <div class="field">
+            <label>Goût</label>
+            <select id="modalColor"></select>
+          </div>
+          <div class="field">
+            <label>Style</label>
+            <select id="modalSize"></select>
+          </div>
+        </div>
+        <button class="addbtn" id="modalAddToCart">Ajouter au panier</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="cartOverlay"><div class="drawer">
+<div class="drawerhead"><h2 id="drawerTitle">Ton panier</h2><button class="close" id="closeCart" aria-label="Fermer">×</button></div>
+<div id="cartStep">
+<div id="cartLines"></div><div class="total"><span>Total</span><span id="cartTotal">0,00 €</span></div>
+<button class="primary" id="checkoutBtn" style="width:100%">Passer commande</button>
+<p class="status" id="cartStatus"></p>
+</div>
+<div id="checkoutStep" class="hidden">
+<div class="notice">Vérifie tes coordonnées et choisis le mode de remise. Aucun paiement en ligne ne sera demandé.</div>
+<form id="orderForm">
+<div class="formgrid">
+<div class="field"><label for="customerName">Nom et prénom *</label><input id="customerName" required maxlength="100" autocomplete="name"></div>
+<div class="field"><label for="customerPhone">Téléphone *</label><input id="customerPhone" required maxlength="30" autocomplete="tel"></div>
+<div class="field wide"><label>Mode de remise *</label><div class="choice"><label><input type="radio" name="delivery" value="pickup" checked> Retrait</label><label><input type="radio" name="delivery" value="delivery"> Livraison</label></div></div>
+<div class="field wide hidden" id="addressField"><label for="customerAddress">Adresse complète *</label><textarea id="customerAddress" rows="2" maxlength="500" placeholder="Rue, numéro, code postal, ville"></textarea></div>
+<div class="field wide"><label for="customerNote">Note (facultatif)</label><textarea id="customerNote" rows="2" maxlength="1000" placeholder="Une précision pour ta commande…"></textarea></div>
+</div>
+<div id="deliveryFeeInfo" class="note hidden" style="margin:8px 0">Frais de livraison : +2,00 €</div><div class="total"><span>Total de la commande</span><span id="checkoutTotal">0,00 €</span></div>
+<button class="primary" type="submit" style="width:100%">Voir le récapitulatif</button>
+<button type="button" class="addbtn" id="backToCart" style="margin-top:8px">Retour au panier</button>
+</form>
+</div>
+<div id="reviewStep" class="hidden">
+<div class="notice">Dernière vérification : ta commande ne sera envoyée qu'après avoir appuyé sur « Confirmer ma commande ».</div>
+<div id="reviewContent"></div>
+<button class="primary" id="confirmOrder" style="width:100%">Confirmer ma commande</button>
+<button class="addbtn" id="editOrder" style="margin-top:8px">Modifier mes informations</button>
+<p class="status" id="orderStatus" role="status"></p>
+</div>
+<div id="successStep" class="hidden">
+<div style="text-align:center;padding:24px 8px"><div style="font-size:48px">💜</div><h2>Merci pour ta commande !</h2><p id="successMessage" class="muted">Ta demande a bien été envoyée.</p><button class="primary" id="finishOrder">Retour à la boutique</button></div>
+</div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://odexadvmnxjpwbqtbjsc.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Kg62OQn-2_soZtSUifyhTA_-Ha4lJ0S';
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// Réglages publics de l’accueil et lecteur musical partagé avec la page d’accueil
+const siteMusicAudio=document.getElementById('siteMusicAudio');
+const siteMusicPlay=document.getElementById('siteMusicPlay');
+// Portail hors de body : position fixed calculée directement par rapport à la fenêtre.
+const persistentMusicPlayer=document.getElementById('siteMusicPlayer');
+if(persistentMusicPlayer&&persistentMusicPlayer.parentElement!==document.documentElement)document.documentElement.appendChild(persistentMusicPlayer);
+if(persistentMusicPlayer)Object.assign(persistentMusicPlayer.style,{position:'fixed',left:'24px',right:'auto',top:'auto',bottom:'24px',zIndex:'2147483647',transform:'none',margin:'0'});
+siteMusicAudio.volume=0.15;document.getElementById("siteMusicVolume").value=15;
+const siteMusicStatus=document.getElementById('siteMusicStatus');
+const siteTime=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
+let siteMusicPlaylist=[],siteMusicIndex=0,siteMusicAutoplayAttempted=false,siteMusicGestureFallbackArmed=false,siteMusicActiveUrl='';
+async function attemptSiteMusicAutoplay(){
+ if(!siteMusicAudio.src||!siteMusicAudio.paused)return;
+ siteMusicAudio.volume=Number(document.getElementById('siteMusicVolume').value)/100;
+ try{await siteMusicAudio.play();siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours';}
+ catch(e){
+  siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Clique une fois sur la page pour lancer la musique';
+  if(!siteMusicGestureFallbackArmed){
+   siteMusicGestureFallbackArmed=true;
+   const resume=()=>{if(siteMusicAudio.paused&&siteMusicAudio.src)siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{});document.removeEventListener('pointerdown',resume,true);document.removeEventListener('keydown',resume,true);siteMusicGestureFallbackArmed=false;};
+   document.addEventListener('pointerdown',resume,true);document.addEventListener('keydown',resume,true);
+  }
+ }
+}
+function normalizedMusicUrl(url){try{return new URL(url,window.location.href).href}catch{return String(url||'')}}
+function setSiteMusicTrack(i,autoplay=false){
+ if(!siteMusicPlaylist.length)return;
+ siteMusicIndex=(i+siteMusicPlaylist.length)%siteMusicPlaylist.length;
+ const track=siteMusicPlaylist[siteMusicIndex];
+ const sameTrack=siteMusicActiveUrl===normalizedMusicUrl(track.url);
+ if(!sameTrack){
+  siteMusicAudio.pause();siteMusicAudio.src=track.url;siteMusicActiveUrl=normalizedMusicUrl(track.url);siteMusicAudio.load();
+  document.getElementById('siteMusicSeek').value=0;document.getElementById('siteMusicElapsed').textContent='0:00';document.getElementById('siteMusicDuration').textContent='0:00';
+ }
+ document.getElementById('siteMusicTitle').textContent=track.title||'Mes P\'tites Puff';
+ siteMusicPlay.disabled=false;siteMusicStatus.textContent=(siteMusicIndex+1)+' / '+siteMusicPlaylist.length;
+ document.getElementById('siteMusicPrev').disabled=siteMusicPlaylist.length<2;document.getElementById('siteMusicNext').disabled=siteMusicPlaylist.length<2;
+ if(autoplay&&!sameTrack)siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Clique une fois sur la page pour lancer la musique'});
+ else siteMusicPlay.textContent=siteMusicAudio.paused?'▶':'Ⅱ';
+}
+async function loadPublicSiteSettings(){
+ const db=client;
+ // Charger la musique indépendamment des réglages d'apparence.
+ const musicResult=await db.from('site_settings').select('music_url,music_title,music_playlist').eq('id',1).maybeSingle();
+ if(musicResult.error){
+  siteMusicStatus.textContent='Musique indisponible — '+musicResult.error.message;
+  console.warn('Chargement playlist:',musicResult.error);
+ }else{
+  const data=musicResult.data||{};
+  const wasPlaying=!siteMusicAudio.paused,oldTime=siteMusicAudio.currentTime;
+  const currentUrl=siteMusicActiveUrl||normalizedMusicUrl(siteMusicAudio.src);
+  const nextPlaylist=Array.isArray(data.music_playlist)?data.music_playlist.filter(t=>t&&t.url):[];
+  if(!nextPlaylist.length&&data.music_url)nextPlaylist.push({title:data.music_title||'Ambiance boutique',url:data.music_url});
+  const currentIndex=nextPlaylist.findIndex(t=>normalizedMusicUrl(t.url)===currentUrl);
+  const activeTrackStillExists=!!currentUrl&&currentIndex>=0;
+  siteMusicPlaylist=nextPlaylist;
+  if(siteMusicPlaylist.length){
+   if(activeTrackStillExists){
+    siteMusicIndex=currentIndex;
+    document.getElementById('siteMusicTitle').textContent=siteMusicPlaylist[siteMusicIndex].title||'Mes P\'tites Puff';
+    siteMusicPlay.disabled=false;
+   }else{
+    const nextIndex=Math.min(siteMusicIndex,siteMusicPlaylist.length-1);
+    setSiteMusicTrack(nextIndex,false);
+    if(wasPlaying){siteMusicAudio.currentTime=oldTime||0;siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{});}
+   }
+   document.getElementById('siteMusicPrev').disabled=siteMusicPlaylist.length<2;document.getElementById('siteMusicNext').disabled=siteMusicPlaylist.length<2;
+   if(!siteMusicAutoplayAttempted){siteMusicAutoplayAttempted=true;attemptSiteMusicAutoplay();}
+  }else siteMusicStatus.textContent='Aucune musique configurée';
+ }
+ // Charger le fond séparément : une colonne d'apparence manquante ne bloque plus la musique.
+ const heroResult=await db.from('site_settings').select('hero_background_url,hero_background_type,hero_background_overlay').eq('id',1).maybeSingle();
+ if(heroResult.error){console.warn('Chargement apparence:',heroResult.error.message);return}
+ const data=heroResult.data||{},hero=document.getElementById('accueil');
+ if(!hero||!data.hero_background_url)return;
+ const overlay=Math.max(0,Math.min(85,Number(data.hero_background_overlay??45)))/100;
+ if(data.hero_background_type==='video'){
+  hero.style.backgroundImage='none';hero.style.position='relative';hero.style.overflow='hidden';
+  const existing=hero.querySelector('.site-dynamic-hero-video');if(existing)existing.remove();
+  const video=document.createElement('video');video.className='site-dynamic-hero-video';video.src=data.hero_background_url;video.autoplay=true;video.muted=true;video.loop=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
+  Object.assign(video.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'cover',zIndex:'0',pointerEvents:'none'});
+  const shade=document.createElement('div');shade.className='site-dynamic-hero-shade';Object.assign(shade.style,{position:'absolute',inset:'0',background:'rgba(0,0,0,'+overlay+')',zIndex:'0',pointerEvents:'none'});
+  hero.prepend(video);hero.insertBefore(shade,video.nextSibling);
+  [...hero.children].filter(node=>node!==video&&node!==shade).forEach(node=>{node.style.position='relative';node.style.zIndex='1';});
+ }else{
+  hero.style.backgroundImage='linear-gradient(rgba(0,0,0,'+overlay+'),rgba(0,0,0,'+overlay+')),url('+JSON.stringify(data.hero_background_url)+')';
+ }
+}
+
+siteMusicPlay.addEventListener('click',async()=>{if(!siteMusicAudio.src)return;try{if(siteMusicAudio.paused){await siteMusicAudio.play();siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}else{siteMusicAudio.pause();siteMusicPlay.textContent='▶';siteMusicStatus.textContent='En pause'}}catch(e){siteMusicStatus.textContent='Lecture impossible : vérifie le lien audio'}});
+document.getElementById('siteMusicPrev').addEventListener('click',()=>setSiteMusicTrack(siteMusicIndex-1,!siteMusicAudio.paused));
+document.getElementById('siteMusicNext').addEventListener('click',()=>setSiteMusicTrack(siteMusicIndex+1,!siteMusicAudio.paused));
+document.getElementById('siteMusicVolume').addEventListener('input',e=>siteMusicAudio.volume=Number(e.target.value)/100);
+document.getElementById('siteMusicSeek').addEventListener('input',e=>{if(Number.isFinite(siteMusicAudio.duration))siteMusicAudio.currentTime=siteMusicAudio.duration*Number(e.target.value)/100});
+siteMusicAudio.addEventListener('loadedmetadata',()=>document.getElementById('siteMusicDuration').textContent=siteTime(siteMusicAudio.duration));
+siteMusicAudio.addEventListener('timeupdate',()=>{document.getElementById('siteMusicElapsed').textContent=siteTime(siteMusicAudio.currentTime);if(Number.isFinite(siteMusicAudio.duration))document.getElementById('siteMusicSeek').value=siteMusicAudio.currentTime/siteMusicAudio.duration*100});
+siteMusicAudio.addEventListener('ended',()=>{if(siteMusicPlaylist.length>1)setSiteMusicTrack(siteMusicIndex+1,true);else{siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Lecture terminée'}});
+document.getElementById('siteMusicCollapse').addEventListener('click',()=>{const p=document.getElementById('siteMusicPlayer');p.classList.toggle('collapsed');document.getElementById('siteMusicCollapse').textContent=p.classList.contains('collapsed')?'+':'−'});
+
+let products=[],cart=[],reviewPayload=null,currentUser=null,promoMap=new Map();
+const effectivePrice=p=>{const n=Number(promoMap.get(String(p.id)));return Number.isFinite(n)&&n>0&&n<Number(p.price)?n:Number(p.price)};
+function startSnow(){const layer=document.getElementById('snowLayer');if(!layer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<110;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=i%4===0?'❄':'•';f.style.setProperty('--x',Math.random()*100+'%');f.style.setProperty('--size',(6+Math.random()*13)+'px');f.style.setProperty('--opacity',(0.38+Math.random()*.58).toFixed(2));f.style.setProperty('--duration',(9+Math.random()*16)+'s');f.style.setProperty('--delay',(-Math.random()*25)+'s');f.style.setProperty('--drift',(Math.random()*100-50)+'px');layer.appendChild(f)}}
+const $=id=>document.getElementById(id);
+
+function showToast(message,type='error'){
+ const region=$('siteToastRegion');if(!region)return;
+ const toast=document.createElement('div');toast.className='site-toast '+(type==='success'?'success':'error');toast.setAttribute('role','status');
+ const label=document.createElement('span');label.textContent=String(message);
+ const close=document.createElement('button');close.type='button';close.className='toast-close';close.setAttribute('aria-label','Fermer');close.textContent='×';close.onclick=()=>toast.remove();
+ toast.append(label,close);region.appendChild(toast);
+ while(region.children.length>4)region.firstElementChild.remove();
+ window.setTimeout(()=>toast.remove(),5200);
+}
+window.alert=(message)=>showToast(message,/bienvenue|enregistr|créé|succès|merci|commande.*envoyée/i.test(String(message))?'success':'error');
+
+const money=n=>(Number(n)||0).toLocaleString('fr-BE',{style:'currency',currency:'EUR'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function loadProducts(){
+  $('products').innerHTML='<div class="empty">Chargement de la collection…</div>';
+  const results=await Promise.all([client.from('public_shop_catalog').select('*').order('display_order').order('name'),client.from('shop_promotions').select('product_id,promo_price').eq('active',true)]);const data=results[0].data,error=results[0].error,promoRows=results[1].data,promoError=results[1].error;
+  if(error){$('products').innerHTML='<div class="empty">La boutique ne peut pas charger les articles pour le moment. Vérifie que la configuration Supabase a bien été exécutée.</div>';console.error(error);return}
+  products=data||[];promoMap=new Map((promoError?[]:(promoRows||[])).map(x=>[String(x.product_id),Number(x.promo_price)]));
+  renderProducts();
+}
+const categoryPageValue=new URLSearchParams(location.search).get('category')||'';
+let activeCategory=categoryPageValue||'all';
+if(categoryPageValue){document.body.classList.add('category-page');const heading=document.querySelector('.catalogue-heading h2');if(heading)heading.textContent=categoryPageValue;const sub=document.querySelector('.catalogue-heading p');if(sub)sub.textContent='Découvre notre sélection dans cette catégorie.';document.title='Mes P\'tites Puff — '+categoryPageValue;}
+function productCategory(p){return String(p.category_name||p.category_label||p.category||'').trim()}
+function renderCategoryFilters(){
+  const categories=[...new Set(products.map(productCategory).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+  const wrap=$('categoryFilters');
+  if(!wrap)return;
+  wrap.innerHTML='<a class="category-chip '+(activeCategory==='all'?'active':'')+'" href="./Mes_P_tites_Puff_boutique.html#catalogue">Tout voir</a>'+categories.map(c=>'<a class="category-chip '+(activeCategory===c?'active':'')+'" href="./categorie.html?category='+encodeURIComponent(c)+'">'+esc(c)+'</a>').join('');
+}
+function renderProducts(){
+  if(!products.length){$('products').innerHTML='<div class="empty">Les produits arrivent bientôt.</div>';if($('resultsCount'))$('resultsCount').textContent='';return}
+  renderCategoryFilters();
+  const term=($('productSearch')?.value||'').trim().toLocaleLowerCase('fr');
+  const visible=products.filter(p=>{
+    const matchesCategory=activeCategory==='all'||productCategory(p)===activeCategory;
+    const haystack=[p.name,p.description,productCategory(p)].join(' ').toLocaleLowerCase('fr');
+    return matchesCategory&&(!term||haystack.includes(term));
+  });
+  if(!visible.length){$('products').innerHTML='<div class="empty">Aucun produit ne correspond. Essaie une autre recherche.</div>';if($('resultsCount'))$('resultsCount').textContent='0 produit';return}
+  $('products').innerHTML=visible.map(p=>{
+    const variants=(p.variants||[]).filter(v=>Number(v.stock)>0);
+     const colors=[...new Set(variants.map(v=>v.color))],available=variants.length>0,price=effectivePrice(p),isPromo=price<Number(p.price);
+     return `<article class="product ${available?'':'sold-out'}"><div class="photo">${isPromo?'<span class="promo-pill">PROMO</span>':''}${available?'':'<span class="soldout-badge">RUPTURE DE STOCK</span>'}${p.photo_url?`<img src="${esc(p.photo_url)}" alt="${esc(p.name)}" loading="lazy">`:'<span class="placeholder">✦</span>'}</div><div class="pbody"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.description||'')}</p><div class="price-line">${isPromo?`<span class="price-old">${money(p.price)}</span>`:''}<span class="price-current">${money(price)}</span></div><div class="stockhint">${available?'Disponible':'Victime de son succès'}</div><div class="selectors"><div class="field"><label>Goût</label><select id="color-${p.id}" ${available?'':'disabled'}>${colors.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div><div class="field"><label>Style</label><select id="size-${p.id}" ${available?'':'disabled'}></select></div></div><button class="addbtn" ${available?'':'disabled'} onclick="addToCart('${p.id}')">${available?'Ajouter au panier':'Indisponible'}</button></div></article>`;
+  }).join('');
+  visible.forEach(p=>{const color=$('color-'+p.id);if(color){color.addEventListener('change',()=>updateSizes(p.id));updateSizes(p.id)}});
+  if($('resultsCount'))$('resultsCount').textContent=`${visible.length} produit${visible.length>1?'s':''}`;
+}
+function updateSizes(productId){
+  const p=products.find(x=>x.id===productId);if(!p)return;
+  const color=$('color-'+productId)?.value;
+  const sizes=(p.variants||[]).filter(v=>v.color===color&&Number(v.stock)>0);
+  $('size-'+productId).innerHTML=sizes.map(v=>`<option value="${v.id}">${esc(v.size)} · ${v.stock} dispo.</option>`).join('');
+}
+  /* ===== FONCTIONNEMENT FICHE PRODUIT ===== */
+
+let selectedProduct = null;
+
+function openProduct(productId) {
+  const p = products.find(x => String(x.id) === String(productId));
+  if (!p) return;
+
+  selectedProduct = p;
+
+  $('modalProductName').textContent = p.name;
+  $('modalProductDescription').textContent = p.description || '';
+  $('modalProductPrice').innerHTML = effectivePrice(p)<Number(p.price)?'<span class="price-old">'+money(p.price)+'</span> <span class="price-current">'+money(effectivePrice(p))+'</span>':money(p.price);
+
+  $('modalProductPhoto').innerHTML = (effectivePrice(p)<Number(p.price)?'<span class="promo-pill">PROMO</span>':'')+(p.photo_url?`<img src="${esc(p.photo_url)}" alt="${esc(p.name)}">`:'<span class="placeholder">✦</span>')+(variants.length?'':'<span class="soldout-badge">RUPTURE DE STOCK</span>');
+
+  const variants = (p.variants || []).filter(v => Number(v.stock) > 0);
+  const colors = [...new Set(variants.map(v => v.color))];
+
+  $('modalColor').innerHTML = colors.map(c =>
+    `<option value="${esc(c)}">${esc(c)}</option>`
+  ).join('');
+
+  $('modalColor').disabled = !variants.length;
+  $('modalSize').disabled = !variants.length;
+  $('modalAddToCart').disabled = !variants.length;
+
+  $('modalProductStock').textContent = variants.length
+    ? 'Disponible'
+    : 'RUPTURE DE STOCK — article indisponible';
+
+  updateModalSizes();
+
+  $('productOverlay').classList.add('show');
+}
+
+function updateModalSizes() {
+  if (!selectedProduct) return;
+
+  const color = $('modalColor').value;
+
+  const variants = (selectedProduct.variants || [])
+    .filter(v => v.color === color && Number(v.stock) > 0);
+
+  $('modalSize').innerHTML = variants.map(v =>
+    `<option value="${esc(v.id)}">${esc(v.size)} · ${v.stock} dispo.</option>`
+  ).join('');
+
+  $('modalAddToCart').disabled = !variants.length;
+}
+
+$('modalColor').addEventListener('change', updateModalSizes);
+
+$('modalAddToCart').onclick = () => {
+  if (!selectedProduct) return;
+
+  const p = selectedProduct;
+  const variantId = $('modalSize').value;
+
+  const variant = (p.variants || []).find(
+    v => String(v.id) === String(variantId) && Number(v.stock) > 0
+  );
+
+  if (!variant) return;
+
+  $('productOverlay').classList.remove('show');
+
+  const existing = cart.find(
+    x => String(x.variant_id) === String(variant.id)
+  );
+
+  if (existing) {
+    if (existing.quantity >= variant.stock) {
+      return alert('La quantité disponible est atteinte.');
+    }
+    existing.quantity++;
+  } else {
+    cart.push({
+      variant_id: variant.id,
+      product_id: p.id,
+      name: p.name,
+      color: variant.color,
+      size: variant.size,
+      price: effectivePrice(p),
+      quantity: 1,
+      stock: Number(variant.stock)
+    });
+  }
+
+  renderCart();
+  $('cartOverlay').classList.add('show');
+  showStep('cart');
+};
+
+$('closeProduct').onclick = () => {
+  $('productOverlay').classList.remove('show');
+};
+
+$('productOverlay').addEventListener('click', e => {
+  if (e.target === $('productOverlay')) {
+    $('productOverlay').classList.remove('show');
+  }
+});
+
+$('products').addEventListener('click', e => {
+  const card = e.target.closest('.product');
+  if (!card) return;
+
+  if (e.target.closest('button, select, input, label')) return;
+
+  const name = card.querySelector('h3')?.textContent;
+  const p = products.find(product => product.name === name);
+
+  if (p) {
+    openProduct(p.id);
+  }
+});
+function addToCart(productId){
+  const p=products.find(x=>x.id===productId),variantId=$('size-'+productId)?.value;
+  const variant=(p?.variants||[]).find(v=>v.id===variantId);
+  if(!p||!variant)return;
+  const existing=cart.find(x=>x.variant_id===variant.id);
+  if(existing){if(existing.quantity>=variant.stock)return alert('La quantité disponible est atteinte.');existing.quantity++}
+  else cart.push({variant_id:variant.id,product_id:p.id,name:p.name,color:variant.color,size:variant.size,price:effectivePrice(p),quantity:1,stock:Number(variant.stock)});
+  renderCart();$('cartOverlay').classList.add('show');showStep('cart');
+}
+function deliveryFee(){return document.querySelector('input[name="delivery"]:checked')?.value==='delivery'?2:0}
+function renderCart(){
+  $('cartCount').textContent=cart.reduce((a,x)=>a+x.quantity,0);
+  $('cartLines').innerHTML=cart.length?cart.map(x=>`<div class="cartline"><div><strong>${esc(x.name)}</strong><small>${esc(x.color)} · Style ${esc(x.size)} · ${money(x.price)}</small></div><div style="text-align:right"><div class="qtyctrl"><button onclick="changeQty('${x.variant_id}',-1)">−</button><strong>${x.quantity}</strong><button onclick="changeQty('${x.variant_id}',1)">+</button></div><small>${money(x.price*x.quantity)}</small></div></div>`).join(''):'<div class="empty">Ton panier est vide pour le moment.</div>';
+  const subtotal=cart.reduce((a,x)=>a+x.price*x.quantity,0),fee=deliveryFee();$('cartTotal').textContent=money(subtotal);$('checkoutTotal').textContent=money(subtotal+fee);
+  $('deliveryFeeInfo')?.classList.toggle('hidden',fee===0);
+  $('checkoutBtn').disabled=!cart.length;
+}
+function changeQty(id,delta){const x=cart.find(v=>v.variant_id===id);if(!x)return;x.quantity+=delta;if(x.quantity<=0)cart=cart.filter(v=>v.variant_id!==id);else if(x.quantity>x.stock){x.quantity=x.stock;alert('La quantité disponible est atteinte.')}renderCart()}
+function showStep(step){['cart','checkout','review','success'].forEach(s=>$(s+'Step').classList.toggle('hidden',s!==step));$('drawerTitle').textContent=step==='cart'?'Ton panier':step==='checkout'?'Tes coordonnées':step==='review'?'Récapitulatif':'Commande envoyée'}
+$('openCart').onclick=()=>{$('cartOverlay').classList.add('show');showStep('cart')};
+$('closeCart').onclick=()=>$('cartOverlay').classList.remove('show');
+$('cartOverlay').addEventListener('click',e=>{if(e.target===$('cartOverlay'))$('cartOverlay').classList.remove('show')});
+$('checkoutBtn').onclick=()=>{
+  if(!cart.length)return;
+
+  if(!currentUser){
+    $('accountOverlay').classList.add('show');
+    return;
+  }
+
+  showStep('checkout');
+};
+$('backToCart').onclick=()=>showStep('cart');
+document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener('change',()=>{const delivery=document.querySelector('input[name="delivery"]:checked').value==='delivery';$('addressField').classList.toggle('hidden',!delivery);$('customerAddress').required=delivery;renderCart()}));
+$('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const delivery=document.querySelector('input[name="delivery"]:checked').value,isDelivery=delivery==='delivery';
+  const payload={customer_name:$('customerName').value.trim(),phone:$('customerPhone').value.trim(),delivery_mode:delivery,address:isDelivery?$('customerAddress').value.trim():null,note:$('customerNote').value.trim(),
+items:cart.map(x=>({
+  variant_id:x.variant_id,
+  name:x.name,
+  color:x.color,
+  size:x.size,
+  price:x.price,
+  quantity:x.quantity
+}))
+};
+  if(payload.customer_name.length<2||payload.phone.length<6||(isDelivery&&payload.address.length<8)){alert('Vérifie ton nom, ton téléphone et ton adresse de livraison.');return}
+  reviewPayload=payload;
+  const subtotal=cart.reduce((a,x)=>a+x.price*x.quantity,0),fee=isDelivery?2:0,total=subtotal+fee;
+  $('reviewContent').innerHTML=`<p><strong>${esc(payload.customer_name)}</strong><br>${esc(payload.phone)}</p><p>${delivery==='pickup'?'Retrait':'Livraison'}${delivery==='delivery'?'<br>'+esc(payload.address):''}</p>${cart.map(x=>`<div class="cartline"><span>${esc(x.name)} · ${esc(x.color)} / ${esc(x.size)} × ${x.quantity}</span><strong>${money(x.price*x.quantity)}</strong></div>`).join('')}${fee?`<div class="cartline"><span>Frais de livraison</span><strong>+${money(fee)}</strong></div>`:''}<div class="total"><span>Total</span><span>${money(total)}</span></div>${payload.note?'<p><small>Note : '+esc(payload.note)+'</small></p>':''}`;
+  showStep('review');
+});
+$('editOrder').onclick=()=>showStep('checkout');
+$('confirmOrder').onclick=async()=>{
+  if(!currentUser){$('accountOverlay').classList.add('show');$('orderStatus').textContent='Connecte-toi pour passer commande.';return}
+  if(!reviewPayload||!cart.length)return;
+  $('confirmOrder').disabled=true;$('orderStatus').textContent='Envoi de la commande…';
+  const {data,error}=await client.rpc('mda_create_shop_order',{p_customer_name:reviewPayload.customer_name,p_phone:reviewPayload.phone,p_delivery_mode:reviewPayload.delivery_mode,p_address:reviewPayload.address,p_note:reviewPayload.note,p_items:reviewPayload.items});
+  $('confirmOrder').disabled=false;
+  if(error){$('orderStatus').textContent='La commande n’a pas pu être envoyée : '+error.message;return}
+  showToast('Ta commande a bien été envoyée.','success');
+  cart=[];reviewPayload=null;renderCart();
+  $('successMessage').textContent='Ta commande a bien été envoyée. Garde ton téléphone à portée de main pour être recontacté.';
+  showStep('success');
+  if(currentUser)await loadCustomerOrders();
+};
+$('finishOrder').onclick=()=>{$('cartOverlay').classList.remove('show');showStep('cart');$('orderForm').reset();$('addressField').classList.add('hidden');loadProducts()};
+
+/* ESPACE CLIENT */
+$('openAccount').onclick=async()=>{$('accountOverlay').classList.add('show');await loadCustomerAccount()};
+$('closeAccount').onclick=()=>{if(currentUser)$('accountOverlay').classList.remove('show')};
+$('accountOverlay').addEventListener('click',e=>{if(e.target===$('accountOverlay')&&currentUser)$('accountOverlay').classList.remove('show')});
+
+async function loadCustomerAccount(){
+  const {data:{user},error}=await client.auth.getUser();
+  if(error){console.error(error);}
+  currentUser=user||null;
+  $('accountLogin').style.display=user?'none':'block';
+  $('accountConnected').style.display=user?'block':'none';
+  if(!user){
+    document.body.classList.remove('customer-authenticated');
+    $('accountOverlay').classList.add('show');
+    return;
+  }
+  const firstAccess=!document.body.classList.contains('customer-authenticated');
+  document.body.classList.add('customer-authenticated');
+  if(firstAccess)loadProducts();
+  $('productSearch')?.addEventListener('input',renderProducts);
+  $('categoryFilters')?.addEventListener('click',e=>{const btn=e.target.closest('[data-category]');if(!btn)return;activeCategory=btn.dataset.category;renderProducts()});
+  $('accountWelcome').textContent='Connecté avec '+user.email;
+  const {data,error:profileError}=await client.from('shop_customer_profiles').select('full_name,phone').eq('user_id',user.id).maybeSingle();
+  if(profileError)console.error(profileError);
+  const savedPhone=data?.phone||user.user_metadata?.phone||'';
+  $('accountFullName').value=data?.full_name||'';
+  $('accountPhone').value=savedPhone;
+  if(!data&&savedPhone){const {error:savePhoneError}=await client.from('shop_customer_profiles').upsert({user_id:user.id,phone:savedPhone});if(savePhoneError)console.error(savePhoneError)}
+  await loadCustomerOrders();
+}
+$('accountSignUp').onclick=async()=>{
+  const email=$('accountEmail').value.trim(),password=$('accountPassword').value,phone=$('accountSignupPhone').value.trim();
+  if(!email||password.length<6){alert('Entre un e-mail et un mot de passe de 6 caractères minimum.');return}
+  if(phone.length<6){alert('Entre un numéro de téléphone valide pour créer ton compte.');return}
+  const {data,error}=await client.auth.signUp({email,password,options:{data:{phone}}});
+  if(error){alert(error.message);return}
+  if(!data.session){$('accountStatus').textContent='Compte créé ! Vérifie tes e-mails pour confirmer ton adresse, puis connecte-toi. La boutique restera verrouillée jusque-là.';}
+  else{await client.from('shop_customer_profiles').upsert({user_id:data.user.id,phone});alert('Bienvenue ! Ton compte est créé.');await loadCustomerAccount();$('accountOverlay').classList.remove('show')}
+};
+$('accountSignIn').onclick=async()=>{
+  const email=$('accountEmail').value.trim(),password=$('accountPassword').value;
+  const {error}=await client.auth.signInWithPassword({email,password});
+  if(error){alert(error.message);return}
+  await loadCustomerAccount();
+  $('accountOverlay').classList.remove('show');
+};
+$('accountSignOut').onclick=async()=>{
+  const {error}=await client.auth.signOut();
+  if(error){alert(error.message);return}
+  currentUser=null;document.body.classList.remove('customer-authenticated');$('accountOverlay').classList.add('show');await loadCustomerAccount();
+};
+$('saveAccount').onclick=async()=>{
+  if(!currentUser)return;
+  const {error}=await client.from('shop_customer_profiles').upsert({user_id:currentUser.id,full_name:$('accountFullName').value.trim(),phone:$('accountPhone').value.trim()});
+  if(error){alert(error.message);return}
+  alert('Tes informations sont enregistrées !');
+};
+async function loadCustomerOrders(){
+  if(!currentUser)return;
+  $('accountOrders').textContent='Chargement des commandes…';
+  const {data,error}=await client.from('shop_orders').select('id,created_at,status,total,delivery_mode').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+  if(error){$('accountOrders').textContent='Impossible de charger les commandes.';console.error(error);return}
+  if(!data?.length){$('accountOrders').textContent='Tu n’as pas encore de commande.';return}
+  const statuses={pending:'En attente',accepted:'Acceptée',preparing:'En préparation',ready:'Prête',delivered:'Terminée',refused:'Refusée'};
+  $('accountOrders').innerHTML=data.map(order=>`<div style="padding:12px;margin:10px 0;border:1px solid #e5d5ff;border-radius:12px;background:#faf8ff;color:#24133d"><strong>Commande #${esc(String(order.id).slice(0,8))}</strong><p>${new Date(order.created_at).toLocaleDateString('fr-FR')}</p><p>Statut : <strong>${esc(statuses[order.status]||order.status||'En attente')}</strong></p><p>${order.delivery_mode==='delivery'?'Livraison (+2,00 €)':'Retrait'}</p><p>Total : ${money(order.total)}</p></div>`).join('');
+}
+client.auth.onAuthStateChange(()=>{setTimeout(()=>loadCustomerAccount(),0)});
+
+renderCart();
+loadCustomerAccount();
+loadPublicSiteSettings();
+ const siteMusicSyncChannel=client.channel('shop-site-settings-live').on('postgres_changes',{event:'*',schema:'public',table:'site_settings',filter:'id=eq.1'},()=>loadPublicSiteSettings()).subscribe();
+ startSnow();
+</script>
+</body>
+</html>
