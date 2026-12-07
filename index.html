@@ -14,7 +14,33 @@ main{max-width:1280px;margin:auto;padding:30px 24px 120px}.hero{min-height:570px
 .player{position:fixed;z-index:100;left:18px;bottom:18px;transform:none;width:310px;min-height:132px;border:1px solid #bca0e5;border-radius:20px;background:linear-gradient(145deg,#7043a5,#48236f);color:#fff;box-shadow:0 16px 48px #29143e55;padding:14px;display:grid;grid-template-columns:42px minmax(0,1fr) 32px;grid-template-rows:auto auto;align-items:center;gap:12px;backdrop-filter:blur(16px)}.player.collapsed{width:58px;min-width:58px;height:58px;min-height:58px;padding:7px;display:flex;justify-content:center;border-radius:17px}.play{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#fff;color:#5a3187;font-size:17px}.track{min-width:0}.track strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}.track small{color:#e2d4f3;font-size:10px}.controls{grid-column:1/-1;display:flex;align-items:center;gap:8px}.music-skip{width:24px;height:24px;padding:0;border:1px solid #ffffff55;border-radius:8px;background:#ffffff20;color:#fff;font-size:19px;line-height:1;cursor:pointer}.music-skip:disabled{opacity:.35;cursor:not-allowed}.controls input{width:68px;accent-color:#fff}.controls .seek{flex:1;width:auto!important}.time{font-size:10px;color:#eadff5;white-space:nowrap}.toggle{border:1px solid #ffffff55;background:#ffffff20;color:#fff;border-radius:10px;padding:7px 9px;font-weight:900}.volume-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#eadff5}.play:disabled{opacity:.45;cursor:not-allowed}.player.collapsed .play,.player.collapsed .track,.player.collapsed .controls{display:none}.player.collapsed .toggle{width:42px;height:42px;font-size:22px;border:0;background:#ffffff25}@media(max-width:600px){.player{left:12px;bottom:12px;width:min(300px,calc(100vw - 24px))}.player.collapsed{width:58px;min-width:58px}}footer{text-align:center;padding:25px 20px 90px;color:#8a7d99;font-size:12px}
 .snow-layer{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}.snowflake{position:absolute;top:-20px;left:var(--x);color:#d9c8f2;text-shadow:0 1px 5px #75628b99;font-size:var(--size);opacity:var(--opacity);animation:snow-fall var(--duration) linear var(--delay) infinite;will-change:transform}@keyframes snow-fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}50%{transform:translate3d(var(--drift),50vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--drift)*-.45),110vh,0) rotate(360deg)}}@keyframes reveal-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}@view-transition{navigation:auto}::view-transition-new(root){animation:reveal-up .3s ease both}
 @media(max-width:850px){.categories{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){header{height:auto;min-height:68px;padding:8px 4vw;gap:8px;flex-wrap:wrap}.brand{font-size:15px}.brand img{width:39px;height:39px}nav{width:100%;justify-content:center;gap:clamp(12px,4vw,24px);padding:4px 0 7px}nav a{font-size:11px}main{padding:17px 14px 110px}.hero{min-height:470px;border-radius:22px;padding:45px 24px}.hero h1{letter-spacing:-2.5px}.hero p{font-size:14px}.section-head{display:block;margin-top:45px}.categories{gap:10px}.category{min-height:145px;padding:16px}.orb{width:45px;height:45px}.category h3{font-size:14px}.product-grid{gap:10px}.mini-photo{height:140px}.mini-info{padding:11px}.info-grid{grid-template-columns:1fr}.bottom-cta{align-items:flex-start;flex-direction:column}.player{gap:8px;padding:9px}.controls{gap:6px}.controls input{width:48px}.seek{width:62px!important}.time{display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.snow-layer{display:none}}
-</style></head>
+</style>
+<style>
+/* Lecteur musical — finition premium */
+.player{width: min(390px,calc(100vw - 28px));min-height:132px;padding:17px 18px 15px;display:grid;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:auto auto;gap:14px 10px;align-items:center;border:1px solid rgba(255,255,255,.28);border-radius:23px;background:radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.2),transparent 42%),linear-gradient(135deg,#8150bd 0%,#623393 54%,#48206f 100%);box-shadow:0 16px 42px rgba(48,20,76,.28),inset 0 1px rgba(255,255,255,.24);backdrop-filter:blur(18px);transition:width .28s ease,min-height .28s ease,padding .28s ease,border-radius .28s ease}
+.player .track{min-width:0}
+.player .track strong{display:block;font-size:13px;font-weight:850;letter-spacing:-.15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .track small{display:block;margin-top:3px;font-size:10px;color:#eadcf8;letter-spacing:.1px}
+.player .toggle{width:34px;height:34px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:19px;cursor:pointer;transition:background .2s,transform .2s}
+.player .toggle:hover{background:rgba(255,255,255,.24);transform:scale(1.04)}
+.player .controls{grid-column:1/-1;display:flex;align-items:center;gap:9px;min-width:0}
+.player .music-skip{width:26px;height:30px;flex:0 0 26px;padding:3px;border:0;border-radius:8px;background:transparent;color:rgba(255,255,255,.88);cursor:pointer;display:grid;place-items:center;transition:color .18s,transform .18s,background .18s}
+.player .music-skip svg{width:20px;height:20px;display:block}
+.player .music-skip:hover{color:#fff;background:rgba(255,255,255,.13);transform:scale(1.12)}
+.player .music-skip:disabled{opacity:.35;cursor:not-allowed}
+.player .play{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#fff;color:#5a2c87;font-size:17px;font-weight:900;box-shadow:0 5px 15px rgba(27,8,45,.22);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.player .play:hover{transform:scale(1.08);box-shadow:0 7px 20px rgba(27,8,45,.3)}
+.player .play:disabled{opacity:.55;cursor:not-allowed}
+.player .time{font-size:9px;color:#f1e7fa;white-space:nowrap;font-variant-numeric:tabular-nums}
+.player .seek{flex:1;min-width:35px;width:auto;accent-color:#fff;height:4px;cursor:pointer}
+.player .volume-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#f1e7fa;white-space:nowrap}
+.player .volume-label input{width:48px;accent-color:#fff;height:4px;cursor:pointer}
+.player.collapsed{width:62px;min-width:62px;height:62px;min-height:62px;padding:9px;display:flex;justify-content:center;align-items:center;border-radius:19px}
+.player.collapsed .track,.player.collapsed .controls{display:none}
+.player.collapsed .toggle{width:42px;height:42px;border:0;border-radius:14px;background:rgba(255,255,255,.18);font-size:22px}
+@media(max-width:420px){.player{left:12px;bottom:12px;width:calc(100vw - 24px);padding:14px 13px}.player .controls{gap:6px}.player .volume-label input{width:38px}}
+</style>
+</head>
 <body>
 <div class="announcement" aria-label="Actualité de la boutique"><div class="announcement-label">À DÉCOUVRIR</div><div class="announcement-track"><span>✦ BIENVENUE CHEZ MES P'TITES PUFF</span><span>✧ EXPLORE NOS CATÉGORIES</span><span>✦ RETROUVE LA COLLECTION EN BOUTIQUE</span><span>✧ BIENVENUE CHEZ MES P'TITES PUFF</span><span>✦ EXPLORE NOS CATÉGORIES</span><span>✧ RETROUVE LA COLLECTION EN BOUTIQUE</span></div></div>
 <header><a class="brand" href="./"><img src="./logo-officiel-mes-ptites-puff.jpg" alt="Logo Mes P'tites Puff"><span>Mes P'tites Puff</span></a><nav aria-label="Navigation principale"><a href="./" aria-current="page">Accueil</a><a href="./Mes_P_tites_Puff_boutique.html">Boutique</a><a href="#nouveautes">Nouveautés</a><a href="#informations">Informations</a></nav></header>
@@ -29,7 +55,20 @@ main{max-width:1280px;margin:auto;padding:30px 24px 120px}.hero{min-height:570px
 <section class="info-grid"><article class="info-card"><b>Découvre la collection</b><p>Parcours les catégories et consulte les détails des produits dans la boutique.</p></article><article class="info-card"><b>Disponibilité en direct</b><p>Les quantités évoluent selon le stock. Les articles épuisés sont signalés.</p></article><article class="info-card"><b>Une question ?</b><p>Retrouve les informations et actualités directement depuis le site.</p></article></section>
 <section class="bottom-cta"><div><strong>Prêt à découvrir la boutique ?</strong><p>Retrouve le catalogue et les articles disponibles.</p></div><a class="cta" href="./Mes_P_tites_Puff_boutique.html">Accéder à la boutique →</a></section></main>
 <footer>Mes P'tites Puff · Univers officiel</footer><div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
-<aside class="player" id="sitePlayer" aria-label="Lecteur musical"><button class="play" id="musicPlay" aria-label="Lire la musique" disabled>▶</button><div class="track"><strong id="musicTitle">Ambiance Mes P'tites Puff</strong><small id="musicStatus">Aucune musique configurée</small></div><button class="toggle" id="musicCollapse" aria-label="Réduire le lecteur">−</button><div class="controls"><button class="music-skip" id="musicPrev" aria-label="Musique précédente">‹</button><button class="music-skip" id="musicNext" aria-label="Musique suivante">›</button><span class="time" id="musicElapsed">0:00</span><input class="seek" id="musicSeek" type="range" min="0" max="100" value="0" aria-label="Position de lecture"><span class="time" id="musicDuration">0:00</span><label class="volume-label">VOL <input id="musicVolume" type="range" min="0" max="100" value="65" aria-label="Volume"></label></div><audio id="siteAudio" preload="metadata"></audio></aside>
+<aside class="player" id="sitePlayer" aria-label="Lecteur musical">
+ <div class="track"><strong id="musicTitle">Ambiance Mes P'tites Puff</strong><small id="musicStatus">Lecteur prêt — musique à configurer</small></div>
+ <button class="toggle" id="musicCollapse" aria-label="Réduire le lecteur">−</button>
+ <div class="controls">
+ <button class="music-skip" id="musicPrev" aria-label="Musique précédente" title="Précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 6 8 12l11 6V6Z" fill="currentColor"/></svg></button>
+ <button class="play" id="musicPlay" aria-label="Lire la musique" disabled>▶</button>
+ <button class="music-skip" id="musicNext" aria-label="Musique suivante" title="Suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 6l11 6-11 6V6Z" fill="currentColor"/></svg></button>
+ <span class="time" id="musicElapsed">0:00</span>
+ <input class="seek" id="musicSeek" type="range" min="0" max="100" value="0" aria-label="Position de lecture">
+ <span class="time" id="musicDuration">0:00</span>
+ <label class="volume-label">VOL <input id="musicVolume" type="range" min="0" max="100" value="65" aria-label="Volume"></label>
+ </div>
+ <audio id="siteAudio" preload="metadata"></audio>
+</aside>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const PUBLIC_SUPABASE_URL='https://odexadvmnxjpwbqtbjsc.supabase.co';
