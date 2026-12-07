@@ -3,6 +3,8 @@
 create table if not exists public.site_settings (
   id integer primary key check (id = 1),
   hero_background_url text,
+  hero_background_type text not null default 'image',
+  hero_background_overlay integer not null default 45 check (hero_background_overlay between 0 and 85),
   music_url text,
   music_title text not null default 'Ambiance Mes P''tites Puff',
   music_playlist jsonb not null default '[]'::jsonb,
@@ -10,6 +12,8 @@ create table if not exists public.site_settings (
 );
 
 alter table public.site_settings add column if not exists music_playlist jsonb not null default '[]'::jsonb;
+alter table public.site_settings add column if not exists hero_background_type text not null default 'image';
+alter table public.site_settings add column if not exists hero_background_overlay integer not null default 45 check (hero_background_overlay between 0 and 85);
 
 alter table public.site_settings enable row level security;
 
@@ -67,7 +71,7 @@ values (
   52428800,
   array[
     'image/jpeg','image/png','image/webp','image/gif','image/avif',
-    'audio/mpeg','audio/mp3','audio/ogg','audio/wav','audio/aac','audio/mp4','audio/x-m4a'
+    'audio/mpeg','audio/mp3','audio/ogg','audio/wav','audio/aac','audio/mp4','audio/x-m4a','video/mp4'
   ]
 )
 on conflict (id) do update set
