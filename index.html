@@ -48,7 +48,7 @@ async function loadPublicSettings(){
  if(error){status.textContent='Lecteur prêt — musique à configurer';console.warn('site_settings:',error.message);return}
  if(data?.hero_background_url){document.getElementById('hero').style.backgroundImage='linear-gradient(115deg,rgba(31,13,53,.82),rgba(83,40,130,.52)),url('+JSON.stringify(data.hero_background_url)+')';}
  musicPlaylist=Array.isArray(data?.music_playlist)?data.music_playlist.filter(t=>t&&t.url):[];
- if(!musicPlaylist.length&&data?.music_url)musicPlaylist=[{title:data.music_title||\"Ambiance Mes P'tites Puff\",url:data.music_url}];
+ if(!musicPlaylist.length&&data?.music_url)musicPlaylist=[{title:data.music_title||'Ambiance Mes P\'tites Puff',url:data.music_url}];
  if(musicPlaylist.length)setMusicTrack(0,false);
 }
 play.addEventListener('click',async()=>{if(!audio.src)return;try{if(audio.paused){await audio.play();play.textContent='Ⅱ';status.textContent='Lecture en cours'}else{audio.pause();play.textContent='▶';status.textContent='En pause'}}catch(e){status.textContent='Lecture impossible : vérifie le lien audio'}});
