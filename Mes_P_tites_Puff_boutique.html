@@ -198,7 +198,8 @@ body{background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,sys
 @keyframes shopPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @view-transition{navigation:auto}
 ::view-transition-new(root){animation:shopPageIn .3s ease both}
-body{animation:shopPageIn .45s ease both}
+body{animation:shopPageFadeIn .45s ease both}
+@keyframes shopPageFadeIn{from{opacity:0}to{opacity:1}}
 .category-chip{position:relative;overflow:hidden}
 .category-chip:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff55 48%,transparent 70%);transform:translateX(-130%);transition:transform .45s}
 .category-chip:hover:after{transform:translateX(130%)}
@@ -338,16 +339,18 @@ body{animation:shopPageIn .45s ease both}
  body:not(.customer-authenticated) #accountOverlay .modalbody{padding:14px;}
 }
 </style>
-<style id="persistentMusicPlayerStyles">/* Lecteur flottant global : hors des conteneurs de navigation/scroll */
-#siteMusicPlayer{
- position:fixed!important;left:max(20px,env(safe-area-inset-left))!important;right:auto!important;
- top:auto!important;bottom:max(20px,env(safe-area-inset-bottom))!important;
- z-index:2147483000!important;transform:none!important;float:none!important;
+<style id="persistentMusicPlayerStyles">
+/* Portail au niveau de la racine HTML : le lecteur est fixe à la fenêtre, pas à la page */
+html>#siteMusicPlayer{
+ position:fixed!important;
+ left:24px!important;right:auto!important;top:auto!important;bottom:24px!important;
+ z-index:2147483647!important;transform:none!important;float:none!important;
  margin:0!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
 }
 @media(max-width:600px){
- #siteMusicPlayer{left:max(14px,env(safe-area-inset-left))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;width:min(300px,calc(100vw - 28px))!important}
-}</style>
+ html>#siteMusicPlayer{left:16px!important;right:auto!important;bottom:16px!important;width:min(300px,calc(100vw - 32px))!important}
+}
+</style>
 </head>
 <body>
 <div id="siteToastRegion" aria-live="polite" aria-atomic="false"></div><div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
@@ -495,10 +498,10 @@ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // Réglages publics de l’accueil et lecteur musical partagé avec la page d’accueil
 const siteMusicAudio=document.getElementById('siteMusicAudio');
 const siteMusicPlay=document.getElementById('siteMusicPlay');
-// Le lecteur est enfant direct de body pour rester fixe, même si les sections changent.
+// Portail hors de body : position fixed calculée directement par rapport à la fenêtre.
 const persistentMusicPlayer=document.getElementById('siteMusicPlayer');
-if(persistentMusicPlayer&&persistentMusicPlayer.parentElement!==document.body)document.body.appendChild(persistentMusicPlayer);
-if(persistentMusicPlayer)Object.assign(persistentMusicPlayer.style,{position:'fixed',left:'max(20px, env(safe-area-inset-left))',right:'auto',top:'auto',bottom:'max(20px, env(safe-area-inset-bottom))',zIndex:'2147483000',transform:'none',margin:'0'});
+if(persistentMusicPlayer&&persistentMusicPlayer.parentElement!==document.documentElement)document.documentElement.appendChild(persistentMusicPlayer);
+if(persistentMusicPlayer)Object.assign(persistentMusicPlayer.style,{position:'fixed',left:'24px',right:'auto',top:'auto',bottom:'24px',zIndex:'2147483647',transform:'none',margin:'0'});
 siteMusicAudio.volume=0.15;document.getElementById("siteMusicVolume").value=15;
 const siteMusicStatus=document.getElementById('siteMusicStatus');
 const siteTime=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
