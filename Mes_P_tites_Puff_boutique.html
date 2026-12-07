@@ -170,7 +170,7 @@ body:not(.customer-authenticated) #closeAccount{display:none!important}
 @media(max-width:370px){.grid{grid-template-columns:1fr}.photo{height:210px}.desc{min-height:0}.brand strong{font-size:15px}}
 
 /* Lecteur musical mauve fixe en bas à gauche */
-.site-music-player{position:fixed;z-index:100;left:18px;bottom:18px;transform:none;width:310px;min-height:132px;display:grid;grid-template-columns:42px minmax(0,1fr) 32px;grid-template-rows:auto auto;align-items:center;gap:12px;padding:14px;border:1px solid #bca0e5;border-radius:20px;background:linear-gradient(145deg,#7043a5,#48236f);color:#fff;box-shadow:0 16px 48px #29143e55;backdrop-filter:blur(16px)}.site-music-player.collapsed{width:58px;min-width:58px;height:58px;min-height:58px;padding:7px;display:flex;justify-content:center;border-radius:17px}.site-music-player .music-play{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#fff;color:#5a3187;font-size:17px}.site-music-player .music-track{min-width:0}.site-music-player .music-track strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#fff}.site-music-player .music-track small{color:#e2d4f3;font-size:10px}.site-music-player .music-controls{grid-column:1/-1;display:flex;align-items:center;gap:8px}.site-music-player .music-skip{width:24px;height:24px;flex:0 0 24px;padding:0;border:1px solid #ffffff55;border-radius:8px;background:#ffffff20;color:#fff;font-size:19px;line-height:1;cursor:pointer}.site-music-player .music-skip:disabled{opacity:.35;cursor:not-allowed}.site-music-player .music-controls input{width:68px;accent-color:#fff}.site-music-player .music-controls .music-seek{flex:1;width:auto}.site-music-player .music-time{font-size:10px;color:#eadff5;white-space:nowrap}.site-music-player .music-collapse{border:1px solid #ffffff55;background:#ffffff20;color:#fff;border-radius:10px;padding:7px 9px;font-weight:900}.site-music-player .music-volume-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#eadff5}.site-music-player .music-play:disabled{opacity:.45;cursor:not-allowed}.site-music-player.collapsed .music-play,.site-music-player.collapsed .music-track,.site-music-player.collapsed .music-controls{display:none}.site-music-player.collapsed .music-collapse{width:42px;height:42px;font-size:22px;border:0;background:#ffffff25}@media(max-width:600px){.site-music-player{left:12px;bottom:12px;width:min(300px,calc(100vw - 24px))}.site-music-player.collapsed{width:58px;min-width:58px}}
+.site-music-player{position:fixed!important;z-index:9999;left:24px!important;right:auto!important;top:auto!important;bottom:24px!important;margin:0!important;transform:none!important;transform:none;width:310px;min-height:132px;display:grid;grid-template-columns:42px minmax(0,1fr) 32px;grid-template-rows:auto auto;align-items:center;gap:12px;padding:14px;border:1px solid #bca0e5;border-radius:20px;background:linear-gradient(145deg,#7043a5,#48236f);color:#fff;box-shadow:0 16px 48px #29143e55;backdrop-filter:blur(16px)}.site-music-player.collapsed{width:58px;min-width:58px;height:58px;min-height:58px;padding:7px;display:flex;justify-content:center;border-radius:17px}.site-music-player .music-play{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#fff;color:#5a3187;font-size:17px}.site-music-player .music-track{min-width:0}.site-music-player .music-track strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#fff}.site-music-player .music-track small{color:#e2d4f3;font-size:10px}.site-music-player .music-controls{grid-column:1/-1;display:flex;align-items:center;gap:8px}.site-music-player .music-skip{width:24px;height:24px;flex:0 0 24px;padding:0;border:1px solid #ffffff55;border-radius:8px;background:#ffffff20;color:#fff;font-size:19px;line-height:1;cursor:pointer}.site-music-player .music-skip:disabled{opacity:.35;cursor:not-allowed}.site-music-player .music-controls input{width:68px;accent-color:#fff}.site-music-player .music-controls .music-seek{flex:1;width:auto}.site-music-player .music-time{font-size:10px;color:#eadff5;white-space:nowrap}.site-music-player .music-collapse{border:1px solid #ffffff55;background:#ffffff20;color:#fff;border-radius:10px;padding:7px 9px;font-weight:900}.site-music-player .music-volume-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#eadff5}.site-music-player .music-play:disabled{opacity:.45;cursor:not-allowed}.site-music-player.collapsed .music-play,.site-music-player.collapsed .music-track,.site-music-player.collapsed .music-controls{display:none}.site-music-player.collapsed .music-collapse{width:42px;height:42px;font-size:22px;border:0;background:#ffffff25}@media(max-width:600px){.site-music-player{left:16px!important;bottom:16px!important;width:min(300px,calc(100vw - 32px))}.site-music-player.collapsed{width:58px;min-width:58px}}
 </style>
 
 <style>
@@ -373,7 +373,7 @@ body{animation:shopPageIn .45s ease both}
  <span class="music-time" id="siteMusicElapsed">0:00</span>
  <input class="music-seek" id="siteMusicSeek" type="range" min="0" max="100" value="0" aria-label="Position de lecture">
  <span class="music-time" id="siteMusicDuration">0:00</span>
- <label class="music-volume-label">VOL <input id="siteMusicVolume" type="range" min="0" max="100" value="65" aria-label="Volume"></label>
+ <label class="music-volume-label">VOL <input id="siteMusicVolume" type="range" min="0" max="100" value="15" aria-label="Volume"></label>
  </div>
  <audio id="siteMusicAudio" preload="metadata"></audio>
 </aside>
@@ -485,11 +485,34 @@ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // Réglages publics de l’accueil et lecteur musical partagé avec la page d’accueil
 const siteMusicAudio=document.getElementById('siteMusicAudio');
 const siteMusicPlay=document.getElementById('siteMusicPlay');
-siteMusicAudio.volume=0.65;
+siteMusicAudio.volume=0.15;document.getElementById("siteMusicVolume").value=15;
 const siteMusicStatus=document.getElementById('siteMusicStatus');
 const siteTime=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
-let siteMusicPlaylist=[],siteMusicIndex=0;
-function setSiteMusicTrack(i,autoplay=false){if(!siteMusicPlaylist.length)return;siteMusicIndex=(i+siteMusicPlaylist.length)%siteMusicPlaylist.length;const track=siteMusicPlaylist[siteMusicIndex];siteMusicAudio.pause();siteMusicAudio.src=track.url;document.getElementById('siteMusicTitle').textContent=track.title||'Mes P\'tites Puff';document.getElementById('siteMusicSeek').value=0;document.getElementById('siteMusicElapsed').textContent='0:00';document.getElementById('siteMusicDuration').textContent='0:00';siteMusicPlay.disabled=false;siteMusicStatus.textContent=(siteMusicIndex+1)+' / '+siteMusicPlaylist.length;document.getElementById('siteMusicPrev').disabled=siteMusicPlaylist.length<2;document.getElementById('siteMusicNext').disabled=siteMusicPlaylist.length<2;if(autoplay)siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Appuie sur lecture'});else siteMusicPlay.textContent='▶'}
+let siteMusicPlaylist=[],siteMusicIndex=0,siteMusicAutoplayAttempted=false,siteMusicGestureFallbackArmed=false;
+async function attemptSiteMusicAutoplay(){
+ if(!siteMusicAudio.src||!siteMusicAudio.paused)return;
+ siteMusicAudio.volume=Number(document.getElementById('siteMusicVolume').value)/100;
+ try{await siteMusicAudio.play();siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours';}
+ catch(e){
+  siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Clique une fois sur la page pour lancer la musique';
+  if(!siteMusicGestureFallbackArmed){
+   siteMusicGestureFallbackArmed=true;
+   const resume=()=>{if(siteMusicAudio.paused&&siteMusicAudio.src)siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{});document.removeEventListener('pointerdown',resume,true);document.removeEventListener('keydown',resume,true);siteMusicGestureFallbackArmed=false;};
+   document.addEventListener('pointerdown',resume,true);document.addEventListener('keydown',resume,true);
+  }
+ }
+}
+function setSiteMusicTrack(i,autoplay=false){
+ if(!siteMusicPlaylist.length)return;
+ siteMusicIndex=(i+siteMusicPlaylist.length)%siteMusicPlaylist.length;
+ const track=siteMusicPlaylist[siteMusicIndex];
+ if(siteMusicAudio.src!==track.url){siteMusicAudio.pause();siteMusicAudio.src=track.url;document.getElementById('siteMusicSeek').value=0;document.getElementById('siteMusicElapsed').textContent='0:00';document.getElementById('siteMusicDuration').textContent='0:00';}
+ document.getElementById('siteMusicTitle').textContent=track.title||'Mes P\'tites Puff';
+ siteMusicPlay.disabled=false;siteMusicStatus.textContent=(siteMusicIndex+1)+' / '+siteMusicPlaylist.length;
+ document.getElementById('siteMusicPrev').disabled=siteMusicPlaylist.length<2;document.getElementById('siteMusicNext').disabled=siteMusicPlaylist.length<2;
+ if(autoplay)siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Clique une fois sur la page pour lancer la musique'});
+ else siteMusicPlay.textContent=siteMusicAudio.paused?'▶':'Ⅱ';
+}
 async function loadPublicSiteSettings(){
  const db=client;
  // Charger la musique indépendamment des réglages d'apparence.
@@ -499,10 +522,17 @@ async function loadPublicSiteSettings(){
   console.warn('Chargement playlist:',musicResult.error);
  }else{
   const data=musicResult.data||{};
-  siteMusicPlaylist=Array.isArray(data.music_playlist)?data.music_playlist.filter(t=>t&&t.url):[];
-  if(!siteMusicPlaylist.length&&data.music_url)siteMusicPlaylist=[{title:data.music_title||'Ambiance boutique',url:data.music_url}];
-  if(siteMusicPlaylist.length)setSiteMusicTrack(0,false);
-  else siteMusicStatus.textContent='Aucune musique configurée';
+  const previousUrl=siteMusicAudio.src,wasPlaying=!siteMusicAudio.paused,oldTime=siteMusicAudio.currentTime;
+  const nextPlaylist=Array.isArray(data.music_playlist)?data.music_playlist.filter(t=>t&&t.url):[];
+  if(!nextPlaylist.length&&data.music_url)nextPlaylist.push({title:data.music_title||'Ambiance boutique',url:data.music_url});
+  const changed=JSON.stringify(nextPlaylist)!==JSON.stringify(siteMusicPlaylist);
+  siteMusicPlaylist=nextPlaylist;
+  if(siteMusicPlaylist.length){
+   let keep=siteMusicPlaylist.findIndex(t=>t.url===previousUrl);
+   if(keep<0)keep=0;
+   if(changed||!siteMusicAudio.src){setSiteMusicTrack(keep,false);if(wasPlaying){siteMusicAudio.currentTime=oldTime||0;siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{});}}
+   if(!siteMusicAutoplayAttempted){siteMusicAutoplayAttempted=true;attemptSiteMusicAutoplay();}
+  }else siteMusicStatus.textContent='Aucune musique configurée';
  }
  // Charger le fond séparément : une colonne d'apparence manquante ne bloque plus la musique.
  const heroResult=await db.from('site_settings').select('hero_background_url,hero_background_type,hero_background_overlay').eq('id',1).maybeSingle();
