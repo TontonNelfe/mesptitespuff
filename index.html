@@ -83,24 +83,29 @@ function startSnow(){const layer=document.getElementById('snowLayer');if(!layer|
 const homeMoney=n=>Number(n||0).toLocaleString('fr-BE',{style:'currency',currency:'EUR'});function homeEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function loadHomeCatalog(){const pe=document.getElementById('homePromotions'),ne=document.getElementById('homeNewProducts'),ce=document.getElementById('homeCategories');try{const results=await Promise.all([publicClient.from('public_shop_catalog').select('*').order('display_order').order('name'),publicClient.from('shop_promotions').select('product_id,promo_price').eq('active',true)]);if(results[0].error)throw results[0].error;const list=results[0].data||[],promos=results[1].error?[]:(results[1].data||[]),map=new Map(promos.map(x=>[String(x.product_id),Number(x.promo_price)]));const card=p=>{const pp=map.get(String(p.id)),valid=Number.isFinite(pp)&&pp>0&&pp<Number(p.price);return '<a class="mini-product" href="./Mes_P_tites_Puff_boutique.html#catalogue">'+(valid?'<span class="promo-badge">PROMO</span>':'')+'<div class="mini-photo">'+(p.photo_url?'<img loading="lazy" src="'+homeEsc(p.photo_url)+'" alt="'+homeEsc(p.name)+'">':'<span>✦</span>')+'</div><div class="mini-info"><strong>'+homeEsc(p.name)+'</strong><div>'+(valid?'<span class="old-price">'+homeMoney(p.price)+'</span>':'')+'<span class="mini-price">'+homeMoney(valid?pp:p.price)+'</span></div></div></a>'};const cats=[...new Set(list.map(p=>String(p.category_name||p.category_label||p.category||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));if(cats.length)ce.innerHTML=cats.map((c,i)=>'<a class="category" href="./Mes_P_tites_Puff_boutique.html#catalogue"><div class="orb">'+['✦','❄','♡','✧'][i%4]+'</div><div><h3>'+homeEsc(c)+'</h3><small>Explorer la catégorie →</small></div></a>').join('')+'<a class="category" href="./Mes_P_tites_Puff_boutique.html#catalogue"><div class="orb">＋</div><div><h3>Toute la collection</h3><small>Voir tous les produits →</small></div></a>';const discounted=list.filter(p=>{const n=map.get(String(p.id));return Number.isFinite(n)&&n>0&&n<Number(p.price)});pe.innerHTML=discounted.length?discounted.map(card).join(''):'<div class="empty-state" style="grid-column:1/-1">Aucune promotion pour le moment. Reviens bientôt !</div>';ne.innerHTML=list.length?list.slice(0,4).map(card).join(''):'<div class="empty-state" style="grid-column:1/-1">Les nouveautés arrivent bientôt.</div>'}catch(e){pe.innerHTML='<div class="empty-state" style="grid-column:1/-1">Les offres seront affichées ici dès qu’elles seront configurées.</div>';ne.innerHTML='<div class="empty-state" style="grid-column:1/-1">La collection sera bientôt disponible.</div>';console.warn('Catalogue accueil:',e.message)}}
 async function loadPublicSettings(){
- const {data,error}=await publicClient.from('site_settings').select('hero_background_url,hero_background_type,hero_background_overlay,music_url,music_title,music_playlist').eq('id',1).maybeSingle();
- if(error){status.textContent='Lecteur prêt — musique à configurer';console.warn('site_settings:',error.message);return}
- const hero=document.getElementById('hero');
- if(hero&&data?.hero_background_url){
-  const overlay=Math.max(0,Math.min(85,Number(data.hero_background_overlay??45)))/100;
-  hero.style.backgroundImage=data.hero_background_type==='video'?'none':'linear-gradient(rgba(0,0,0,'+overlay+'),rgba(0,0,0,'+overlay+')),url('+JSON.stringify(data.hero_background_url)+')';
-  if(data.hero_background_type==='video'){
-   hero.style.position='relative';hero.style.overflow='hidden';
-   const video=document.createElement('video');video.src=data.hero_background_url;video.autoplay=true;video.muted=true;video.loop=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
-   Object.assign(video.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'cover',zIndex:'0',pointerEvents:'none'});
-   const shade=document.createElement('div');Object.assign(shade.style,{position:'absolute',inset:'0',background:'rgba(0,0,0,'+overlay+')',zIndex:'0',pointerEvents:'none'});
-   hero.prepend(video);hero.insertBefore(shade,video.nextSibling);
-   const content=hero.querySelector('.hero-content');if(content){content.style.position='relative';content.style.zIndex='1';}
-  }
+ const db=publicClient;
+ const musicResult=await db.from('site_settings').select('music_url,music_title,music_playlist').eq('id',1).maybeSingle();
+ if(musicResult.error){status.textContent='Musique indisponible — '+musicResult.error.message;console.warn('Chargement playlist:',musicResult.error);}
+ else{
+  const data=musicResult.data||{};
+  musicPlaylist=Array.isArray(data.music_playlist)?data.music_playlist.filter(t=>t&&t.url):[];
+  if(!musicPlaylist.length&&data.music_url)musicPlaylist=[{title:data.music_title||'Ambiance boutique',url:data.music_url}];
+  if(musicPlaylist.length)setMusicTrack(0,false);else status.textContent='Aucune musique configurée';
  }
- musicPlaylist=Array.isArray(data?.music_playlist)?data.music_playlist.filter(t=>t&&t.url):[];
- if(!musicPlaylist.length&&data?.music_url)musicPlaylist=[{title:data.music_title||'Ambiance boutique',url:data.music_url}];
- if(musicPlaylist.length)setMusicTrack(0,false);
+ const heroResult=await db.from('site_settings').select('hero_background_url,hero_background_type,hero_background_overlay').eq('id',1).maybeSingle();
+ if(heroResult.error){console.warn('Chargement apparence:',heroResult.error.message);return}
+ const data=heroResult.data||{},hero=document.getElementById('hero');
+ if(!hero||!data.hero_background_url)return;
+ const overlay=Math.max(0,Math.min(85,Number(data.hero_background_overlay??45)))/100;
+ if(data.hero_background_type==='video'){
+  hero.style.backgroundImage='none';hero.style.position='relative';hero.style.overflow='hidden';
+  const existing=hero.querySelector('.site-dynamic-hero-video');if(existing)existing.remove();
+  const video=document.createElement('video');video.className='site-dynamic-hero-video';video.src=data.hero_background_url;video.autoplay=true;video.muted=true;video.loop=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
+  Object.assign(video.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'cover',zIndex:'0',pointerEvents:'none'});
+  const shade=document.createElement('div');Object.assign(shade.style,{position:'absolute',inset:'0',background:'rgba(0,0,0,'+overlay+')',zIndex:'0',pointerEvents:'none'});
+  hero.prepend(video);hero.insertBefore(shade,video.nextSibling);
+  const content=hero.querySelector('.hero-content');if(content){content.style.position='relative';content.style.zIndex='1';}
+ }else hero.style.backgroundImage='linear-gradient(rgba(0,0,0,'+overlay+'),rgba(0,0,0,'+overlay+')),url('+JSON.stringify(data.hero_background_url)+')';
 }
 play.addEventListener('click',async()=>{if(!audio.src)return;try{if(audio.paused){await audio.play();play.textContent='Ⅱ';status.textContent='Lecture en cours'}else{audio.pause();play.textContent='▶';status.textContent='En pause'}}catch(e){status.textContent='Lecture impossible : vérifie le lien audio'}});
 document.getElementById('musicPrev').addEventListener('click',()=>setMusicTrack(musicIndex-1,!audio.paused));
@@ -111,5 +116,7 @@ audio.addEventListener('loadedmetadata',()=>document.getElementById('musicDurati
 audio.addEventListener('timeupdate',()=>{document.getElementById('musicElapsed').textContent=fmtTime(audio.currentTime);if(Number.isFinite(audio.duration))document.getElementById('musicSeek').value=audio.currentTime/audio.duration*100});
 audio.addEventListener('ended',()=>{if(musicPlaylist.length>1)setMusicTrack(musicIndex+1,true);else{play.textContent='▶';status.textContent='Lecture terminée'}});
 document.getElementById('musicCollapse').addEventListener('click',()=>{const p=document.getElementById('sitePlayer');p.classList.toggle('collapsed');document.getElementById('musicCollapse').textContent=p.classList.contains('collapsed')?'+':'−'});
-loadPublicSettings();loadHomeCatalog();startSnow();
+loadPublicSettings();
+const musicSyncChannel=publicClient.channel('home-site-settings-live').on('postgres_changes',{event:'*',schema:'public',table:'site_settings',filter:'id=eq.1'},()=>loadPublicSettings()).subscribe();
+loadHomeCatalog();startSnow();
 </script></body></html>
