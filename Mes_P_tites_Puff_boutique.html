@@ -169,20 +169,8 @@ body:not(.customer-authenticated) #closeAccount{display:none!important}
 }
 @media(max-width:370px){.grid{grid-template-columns:1fr}.photo{height:210px}.desc{min-height:0}.brand strong{font-size:15px}}
 
-/* Lecteur musical global */
-.site-music-player{position:fixed;z-index:90;left:50%;bottom:18px;transform:translateX(-50%);width:min(760px,calc(100% - 28px));display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid #e8def2;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 18px 55px #21103328;backdrop-filter:blur(16px)}
-.site-music-player.collapsed{width:auto;min-width:175px;border-radius:999px}
-.site-music-player .music-play{width:39px;height:39px;flex:0 0 39px;border-radius:50%;background:var(--purple);color:#fff;font-size:16px}
-.site-music-player .music-track{min-width:0;flex:1}
-.site-music-player .music-track strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
-.site-music-player .music-track small{color:var(--muted);font-size:10px}
-.site-music-player .music-controls{display:flex;align-items:center;gap:8px}
-.site-music-player .music-controls input{width:70px;accent-color:var(--purple)}
-.site-music-player .music-controls .music-seek{width:100px}
-.site-music-player .music-time{font-size:10px;color:var(--muted);white-space:nowrap}
-.site-music-player .music-collapse{padding:8px 10px;border:0;border-radius:9px;background:#f3eef9;color:#654393;font-weight:900}
-.site-music-player .music-play:disabled{opacity:.4;cursor:not-allowed}
-@media(max-width:720px){.site-music-player{gap:8px;padding:9px}.site-music-player .music-controls{gap:5px}.site-music-player .music-controls input{width:45px}.site-music-player .music-controls .music-seek{width:58px}.site-music-player .music-time{display:none}}
+/* Lecteur musical mauve fixe en bas à gauche */
+.site-music-player{position:fixed;z-index:100;left:18px;bottom:18px;transform:none;width:310px;min-height:132px;display:grid;grid-template-columns:42px minmax(0,1fr) 32px;grid-template-rows:auto auto;align-items:center;gap:12px;padding:14px;border:1px solid #bca0e5;border-radius:20px;background:linear-gradient(145deg,#7043a5,#48236f);color:#fff;box-shadow:0 16px 48px #29143e55;backdrop-filter:blur(16px)}.site-music-player.collapsed{width:58px;min-width:58px;height:58px;min-height:58px;padding:7px;display:flex;justify-content:center;border-radius:17px}.site-music-player .music-play{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#fff;color:#5a3187;font-size:17px}.site-music-player .music-track{min-width:0}.site-music-player .music-track strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#fff}.site-music-player .music-track small{color:#e2d4f3;font-size:10px}.site-music-player .music-controls{grid-column:1/-1;display:flex;align-items:center;gap:8px}.site-music-player .music-controls input{width:68px;accent-color:#fff}.site-music-player .music-controls .music-seek{flex:1;width:auto}.site-music-player .music-time{font-size:10px;color:#eadff5;white-space:nowrap}.site-music-player .music-collapse{border:1px solid #ffffff55;background:#ffffff20;color:#fff;border-radius:10px;padding:7px 9px;font-weight:900}.site-music-player .music-volume-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#eadff5}.site-music-player .music-play:disabled{opacity:.45;cursor:not-allowed}.site-music-player.collapsed .music-play,.site-music-player.collapsed .music-track,.site-music-player.collapsed .music-controls{display:none}.site-music-player.collapsed .music-collapse{width:42px;height:42px;font-size:22px;border:0;background:#ffffff25}@media(max-width:600px){.site-music-player{left:12px;bottom:12px;width:min(300px,calc(100vw - 24px))}.site-music-player.collapsed{width:58px;min-width:58px}}
 </style>
 
 <style>
@@ -343,7 +331,7 @@ body{animation:shopPageIn .45s ease both}
 <aside class="site-music-player" id="siteMusicPlayer" aria-label="Lecteur musical">
 <button class="music-play" id="siteMusicPlay" aria-label="Lire la musique" disabled>▶</button>
 <div class="music-track"><strong id="siteMusicTitle">Ambiance Mes P'tites Puff</strong><small id="siteMusicStatus">Aucune musique configurée</small></div>
-<div class="music-controls"><span class="music-time" id="siteMusicElapsed">0:00</span><input class="music-seek" id="siteMusicSeek" type="range" min="0" max="100" value="0" aria-label="Position de lecture"><span class="music-time" id="siteMusicDuration">0:00</span><input id="siteMusicVolume" type="range" min="0" max="100" value="65" aria-label="Volume"><button class="music-collapse" id="siteMusicCollapse" aria-label="Réduire le lecteur">−</button></div>
+<button class="music-collapse" id="siteMusicCollapse" aria-label="Réduire le lecteur">−</button><div class="music-controls"><span class="music-time" id="siteMusicElapsed">0:00</span><input class="music-seek" id="siteMusicSeek" type="range" min="0" max="100" value="0" aria-label="Position de lecture"><span class="music-time" id="siteMusicDuration">0:00</span><label class="music-volume-label">VOL <input id="siteMusicVolume" type="range" min="0" max="100" value="65" aria-label="Volume"></label></div>
 <audio id="siteMusicAudio" preload="metadata"></audio>
 </aside>
 
