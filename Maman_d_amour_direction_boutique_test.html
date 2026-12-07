@@ -52,7 +52,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
 </section>
 <div id="appShell" class="hidden">
 <header class="top"><div><h1><span class="brand-mark">M</span>Maman d’amour</h1><div class="sub">Gestion commerciale · Comptabilité · Produits & stocks</div><div style="margin-top:10px"><span class="sync-pill" id="syncStatus">● Connexion en cours…</span></div></div><div class="top-actions"><button class="secondary" onclick="exportCSV()">Exporter les opérations CSV</button><button class="danger" id="logoutBtn">Déconnexion</button></div></header>
-<div class="layout"><nav class="nav"><button class="active" data-tab="dashboard">▦ Tableau de bord</button><button data-tab="products">▤ Produits & stocks</button><button data-tab="sales">＋ Enregistrer une vente</button><button data-tab="expenses">− Dépenses</button><button data-tab="history">◷ Historique</button><button data-tab="shop">🛍 Boutique Mes P'tites Puff</button><button data-tab="siteSettings" id="siteSettingsNav" class="hidden">⚙ Apparence & musique</button><button data-tab="members" id="membersNav" class="hidden">♙ Employés</button></nav>
+<div class="layout"><nav class="nav"><button class="active" data-tab="dashboard">▦ Tableau de bord</button><button data-tab="products">▤ Produits & stocks</button><button data-tab="sales">＋ Enregistrer une vente</button><button data-tab="expenses">− Dépenses</button><button data-tab="history">◷ Historique</button><button data-tab="shop">🛍 Boutique Mes P'tites Puff</button><button data-tab="promotions">🏷 Promotions</button><button data-tab="siteSettings" id="siteSettingsNav" class="hidden">⚙ Apparence & musique</button><button data-tab="members" id="membersNav" class="hidden">♙ Employés</button></nav>
 <main class="tabs">
 <section id="dashboard" class="active"><div class="stats"><div class="stat"><small>CA encaissé · ce mois</small><strong id="monthCA">0,00 €</strong></div><div class="stat"><small>CA encaissé · total</small><strong id="totalCA">0,00 €</strong></div><div class="stat"><small>Dépenses enregistrées</small><strong id="totalExp">0,00 €</strong></div><div class="stat"><small>Résultat estimé</small><strong id="profit">0,00 €</strong></div></div>
 <div class="panel"><h2>Évolution du chiffre d'affaires — 7 derniers jours</h2><div class="chart" id="chart"></div><div class="note">Seules les ventes marquées comme encaissées sont incluses dans le chiffre d'affaires encaissé.</div></div>
@@ -75,7 +75,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
       <h3 id="shopFormTitle">Ajouter un article</h3>
       <div class="row">
         <div class="field"><label>Nom de l'article</label><input id="spName" required maxlength="100" placeholder="Nom du produit"></div>
-        <div class="field"><label>Prix de vente (€)</label><input id="spPrice" type="number" min="0" step="0.01" required></div><div class="field"><label>Prix promotionnel (€)</label><input id="spPromoPrice" type="number" min="0" step="0.01" placeholder="Laisser vide si aucune promo"></div>
+        <div class="field"><label>Prix de vente (€)</label><input id="spPrice" type="number" min="0" step="0.01" required></div>
         <div class="field"><label>Coût d'achat (€) — privé</label><input id="spCost" type="number" min="0" step="0.01" value="0"></div>
       </div>
       <div class="row" style="margin-top:10px">
@@ -84,7 +84,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
         <div class="field"><label>Ou URL de la photo</label><input id="spPhotoUrl" type="url" placeholder="https://..."></div>
       </div>
       <div class="row" style="margin:12px 0">
-        <label style="display:flex;align-items:center;gap:8px;color:var(--muted)"><input id="spPromoActive" type="checkbox" style="width:auto"> Activer la promotion et l’afficher sur l’accueil</label><label style="display:flex;align-items:center;gap:8px;color:var(--muted)"><input id="spActive" type="checkbox" checked style="width:auto"> Publier cet article dans la boutique</label>
+        <label style="display:flex;align-items:center;gap:8px;color:var(--muted)"><input id="spActive" type="checkbox" checked style="width:auto"> Publier cet article dans la boutique</label>
       </div>
       <div class="panel" style="background:#160f1d;margin:12px 0">
         <h3 style="margin-top:0">Goûts, styles et stocks</h3>
@@ -109,8 +109,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
   </div>
 </section>
 
-
-
+<section id="promotions"><div class="panel"><h2>🏷 Créer une promotion</h2><p class="muted">Choisis un article publié, indique le montant à déduire en euros et publie. Le pourcentage sera calculé automatiquement et l’offre apparaîtra sur l’accueil et dans la boutique.</p><form id="shopPromotionForm" class="row"><div class="field"><label>Article à promouvoir</label><select id="promotionProduct" required><option value="">Choisir un article…</option></select></div><div class="field"><label>Montant de la réduction (€)</label><input id="promotionDiscount" type="number" min="0.01" step="0.01" required placeholder="Ex. 5,00"></div><button type="submit" id="promotionSaveBtn">Mettre en promotion</button></form><div class="note" id="promotionFormStatus" role="status">Exemple : un article à 20 € avec 5 € de réduction sera affiché à 15 € (-25 %).</div></div><div class="panel"><h2>Promotions en ligne</h2><div class="tablewrap"><table><thead><tr><th>Article</th><th>Prix normal</th><th>Réduction</th><th>Prix promo</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="shopPromotionRows"><tr><td colspan="6" class="empty">Chargement…</td></tr></tbody></table></div></div></section>
 
 <section id="siteSettings">
   <div class="panel">
@@ -356,6 +355,7 @@ function renderShop(){
     const photo=p.photo_url?`<img class="shop-thumb" src="${esc(p.photo_url)}" alt="">`:'';
     return `<tr><td>${photo}<strong>${esc(p.name)}</strong><br><small class="muted">${esc(p.description||'')}</small></td><td>${money(p.price)}${promo?'<br><span class="pill">Promo : '+money(promo.promo_price)+'</span>':''}</td><td>${variants}<br><span class="pill">${stock} unité(s)</span></td><td><span class="pill">${p.active?'Publié':'Masqué'}</span></td><td><div class="actions"><button class="secondary" onclick="editShopProduct('${p.id}')">Modifier</button><button class="danger" onclick="deleteShopProduct('${p.id}')">Supprimer</button></div></td></tr>`;
   }).join('')||'<tr><td colspan="5" class="empty">Aucun article. Ajoute ton premier produit ci-dessus.</td></tr>';
+  renderPromotions();
   const labels={pending:'En attente',accepted:'Acceptée',preparing:'En préparation',ready:'Prête',delivered:'Livrée',refused:'Refusée'};
   el('shopOrderRows').innerHTML=shopOrders.map(o=>{
     const items=Array.isArray(o.items)?o.items:[];
@@ -372,8 +372,24 @@ function renderShop(){
     return `<tr><td>${dt}</td><td>${customer}</td><td>${detail}</td><td>${money(o.total)}${o.delivery_mode==='delivery'?'<br><small class="muted">dont +2,00 € livraison</small>':''}</td><td><span class="pill">${labels[o.status]||o.status}</span>${alreadyRecorded?'<br><small class="muted">Vente comptabilisée</small>':''}${o.stock_deducted?'<br><small class="muted">Stock déduit</small>':''}</td><td><div class="actions"><select aria-label="Statut de commande" onchange="changeShopOrderStatus('${o.id}',this.value)">${options}</select>${finishButton}<button type="button" class="danger" onclick="deleteShopOrder('${o.id}')">Supprimer</button></div></td></tr>`;
   }).join('')||'<tr><td colspan="6" class="empty">Aucune commande pour le moment.</td></tr>';
 }
+function renderPromotions(){
+ const select=el('promotionProduct');if(!select)return;const previous=select.value,eligible=shopProducts.filter(p=>p.active);
+ select.innerHTML='<option value="">Choisir un article…</option>'+eligible.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+money(p.price)+'</option>').join('');
+ if(eligible.some(p=>String(p.id)===previous))select.value=previous;
+ const rows=shopPromotions.filter(x=>x.active).map(promo=>{const product=shopProducts.find(p=>String(p.id)===String(promo.product_id));if(!product)return '';const amount=Math.max(0,Number(product.price)-Number(promo.promo_price)),percent=product.price>0?Math.round(amount/Number(product.price)*100):0;
+ return '<tr><td><strong>'+esc(product.name)+'</strong></td><td>'+money(product.price)+'</td><td><span class="pill">-'+money(amount)+'</span></td><td><strong>'+money(promo.promo_price)+'</strong><br><small class="muted">-'+percent+' %</small></td><td><span class="pill">En ligne</span></td><td><button type="button" class="danger remove-shop-promo" data-promo-id="'+esc(promo.product_id)+'">Retirer</button></td></tr>';}).join('');
+ el('shopPromotionRows').innerHTML=rows||'<tr><td colspan="6" class="empty">Aucune promotion en ligne pour le moment.</td></tr>';
+}
+el('shopPromotionForm')?.addEventListener('submit',async e=>{e.preventDefault();if(!currentUser||!currentRole){alert('Connecte-toi pour gérer les promotions.');return}
+ const product=shopProducts.find(p=>String(p.id)===String(el('promotionProduct').value)),discount=Number(el('promotionDiscount').value),status=el('promotionFormStatus'),btn=el('promotionSaveBtn');
+ if(!product){status.textContent='Choisis un article à promouvoir.';return}if(!product.active){status.textContent='Cet article doit être publié dans la boutique avant de recevoir une promotion.';return}
+ if(!Number.isFinite(discount)||discount<=0||discount>=Number(product.price)){status.textContent='La réduction doit être positive et inférieure au prix normal.';return}
+ const promoPrice=Math.round((Number(product.price)-discount)*100)/100;btn.disabled=true;status.textContent='Publication de la promotion…';
+ try{const {error}=await supabaseClient.from('shop_promotions').upsert({product_id:product.id,promo_price:promoPrice,active:true,updated_at:new Date().toISOString()},{onConflict:'product_id'});if(error)throw error;el('promotionDiscount').value='';status.textContent=product.name+' est maintenant en promotion à '+money(promoPrice)+'.';await loadShopData();}
+ catch(err){status.textContent='Erreur : '+(err.message||String(err));}finally{btn.disabled=false}});
+el('shopPromotionRows')?.addEventListener('click',async e=>{const btn=e.target.closest('.remove-shop-promo');if(!btn)return;if(!confirm('Retirer cette promotion de la boutique ?'))return;btn.disabled=true;const {error}=await supabaseClient.from('shop_promotions').delete().eq('product_id',btn.dataset.promoId);if(error){alert('Impossible de retirer la promotion : '+error.message);btn.disabled=false;return}await loadShopData();});
 function resetShopForm(){
-  editingShopProductId=null;el('shopProductForm').reset();el('spCost').value='0';el('spPromoPrice').value='';el('spPromoActive').checked=false;el('spActive').checked=true;
+  editingShopProductId=null;el('shopProductForm').reset();el('spCost').value='0';el('spActive').checked=true;
   el('shopVariantRows').innerHTML='';addShopVariantRow('Noir','M',0);
   el('shopFormTitle').textContent='Ajouter un article';el('shopSaveBtn').textContent="Enregistrer l'article";
   el('shopCancelBtn').classList.add('hidden');el('shopFormStatus').textContent='';
@@ -381,7 +397,7 @@ function resetShopForm(){
 async function editShopProduct(id){
   const p=shopProducts.find(x=>x.id===id);if(!p)return;
   editingShopProductId=id;el('spName').value=p.name;el('spPrice').value=p.price;el('spCost').value=p.purchase_cost;
-  el('spDescription').value=p.description||'';el('spPhotoUrl').value=p.photo_url||'';el('spPhoto').value='';el('spActive').checked=!!p.active;const promo=shopPromotions.find(x=>x.product_id===id);el('spPromoPrice').value=promo?promo.promo_price:'';el('spPromoActive').checked=!!promo?.active;
+  el('spDescription').value=p.description||'';el('spPhotoUrl').value=p.photo_url||'';el('spPhoto').value='';el('spActive').checked=!!p.active;
   el('shopVariantRows').innerHTML='';
   const vars=shopVariants.filter(v=>v.product_id===id);
   (vars.length?vars:[{color:'Noir',size:'M',stock:0}]).forEach(v=>addShopVariantRow(v.color,v.size,v.stock));
@@ -408,9 +424,7 @@ el('shopProductForm').addEventListener('submit',async e=>{
     if(!variants.length)throw new Error('Ajoute au moins une combinaison goût / style.');
     if(variants.some(v=>!v.color||!v.size||!Number.isInteger(v.stock)||v.stock<0))throw new Error('Vérifie les goûts, styles et quantités.');
     const payload={name:el('spName').value.trim(),description:el('spDescription').value.trim(),price:Number(el('spPrice').value),purchase_cost:Number(el('spCost').value||0),active:el('spActive').checked};
-    const promoValue=el('spPromoPrice').value.trim()===''?null:Number(el('spPromoPrice').value),promoActive=el('spPromoActive').checked;
     if(!payload.name||payload.price<0||payload.purchase_cost<0)throw new Error('Vérifie le nom et les prix.');
-    if(promoActive&&(!Number.isFinite(promoValue)||promoValue<=0||promoValue>=payload.price))throw new Error('Le prix promo doit être positif et inférieur au prix normal.');
     let id=editingShopProductId;
     if(id){
       const {error}=await supabaseClient.from('shop_products').update(payload).eq('id',id);if(error)throw error;
@@ -422,7 +436,6 @@ el('shopProductForm').addEventListener('submit',async e=>{
     if(editingShopProductId){const {error}=await supabaseClient.from('shop_variants').delete().eq('product_id',id);if(error)throw error}
     const {error:variantError}=await supabaseClient.from('shop_variants').insert(variants.map(v=>({...v,product_id:id,active:true})));
     if(variantError)throw variantError;
-    if(promoActive){const {error:promoError}=await supabaseClient.from('shop_promotions').upsert({product_id:id,promo_price:promoValue,active:true,updated_at:new Date().toISOString()},{onConflict:'product_id'});if(promoError)throw promoError;}else{const {error:promoError}=await supabaseClient.from('shop_promotions').delete().eq('product_id',id);if(promoError)throw promoError;}
     resetShopForm();await loadShopData();el('shopFormStatus').textContent='Article enregistré.';
   }catch(err){el('shopFormStatus').textContent='Erreur : '+(err.message||String(err));}
   finally{btn.disabled=false}
