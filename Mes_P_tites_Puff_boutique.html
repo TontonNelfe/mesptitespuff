@@ -548,9 +548,17 @@ async function loadPublicSiteSettings(){
   const currentUrl=siteMusicActiveUrl||normalizedMusicUrl(siteMusicAudio.src);
   const nextPlaylist=Array.isArray(data.music_playlist)?data.music_playlist.filter(t=>t&&t.url):[];
   if(!nextPlaylist.length&&data.music_url)nextPlaylist.push({title:data.music_title||'Ambiance boutique',url:data.music_url});
-  const currentIndex=nextPlaylist.findIndex(t=>normalizedMusicUrl(t.url)===currentUrl);
-  const activeTrackStillExists=!!currentUrl&&currentIndex>=0;
+  let saved=null;try{saved=JSON.parse(sessionStorage.getItem('mpp_music_state')||'null')}catch(e){}
+  const restoreIndex=saved?.url?nextPlaylist.findIndex(t=>normalizedMusicUrl(t.url)===normalizedMusicUrl(saved.url)):-1;
+  const currentIndex=restoreIndex>=0?restoreIndex:nextPlaylist.findIndex(t=>normalizedMusicUrl(t.url)===currentUrl);
+  const activeTrackStillExists=currentIndex>=0&&(restoreIndex>=0||!!currentUrl);
   siteMusicPlaylist=nextPlaylist;
+  if(restoreIndex>=0){
+   setSiteMusicTrack(restoreIndex,false);siteMusicAudio.volume=Number.isFinite(saved.volume)?saved.volume:.15;document.getElementById('siteMusicVolume').value=Math.round(siteMusicAudio.volume*100);
+   const restore=()=>{if(Number.isFinite(saved.time)&&saved.time>0)siteMusicAudio.currentTime=Math.min(saved.time,Number.isFinite(siteMusicAudio.duration)?siteMusicAudio.duration:saved.time);if(saved.playing)siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{siteMusicStatus.textContent='Clique pour reprendre la musique'});};
+   if(siteMusicAudio.readyState>=1)restore();else siteMusicAudio.addEventListener('loadedmetadata',restore,{once:true});
+   try{sessionStorage.removeItem('mpp_music_state')}catch(e){}
+  }
   if(siteMusicPlaylist.length){
    if(activeTrackStillExists){
     siteMusicIndex=currentIndex;
@@ -562,7 +570,7 @@ async function loadPublicSiteSettings(){
     if(wasPlaying){siteMusicAudio.currentTime=oldTime||0;siteMusicAudio.play().then(()=>{siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}).catch(()=>{});}
    }
    document.getElementById('siteMusicPrev').disabled=siteMusicPlaylist.length<2;document.getElementById('siteMusicNext').disabled=siteMusicPlaylist.length<2;
-   if(!siteMusicAutoplayAttempted){siteMusicAutoplayAttempted=true;attemptSiteMusicAutoplay();}
+   if(restoreIndex<0&&!siteMusicAutoplayAttempted){siteMusicAutoplayAttempted=true;attemptSiteMusicAutoplay();}
   }else siteMusicStatus.textContent='Aucune musique configurée';
  }
  // Charger le fond séparément : une colonne d'apparence manquante ne bloque plus la musique.
@@ -594,6 +602,8 @@ siteMusicAudio.addEventListener('timeupdate',()=>{document.getElementById('siteM
 siteMusicAudio.addEventListener('ended',()=>{if(siteMusicPlaylist.length>1)setSiteMusicTrack(siteMusicIndex+1,true);else{siteMusicPlay.textContent='▶';siteMusicStatus.textContent='Lecture terminée'}});
 document.getElementById('siteMusicCollapse').addEventListener('click',()=>{const p=document.getElementById('siteMusicPlayer');p.classList.toggle('collapsed');document.getElementById('siteMusicCollapse').textContent=p.classList.contains('collapsed')?'+':'−'});
 
+function saveShopMusicState(){try{sessionStorage.setItem('mpp_music_state',JSON.stringify({url:siteMusicActiveUrl||siteMusicAudio.src,time:siteMusicAudio.currentTime,volume:siteMusicAudio.volume,playing:!siteMusicAudio.paused}));}catch(e){}}
+window.addEventListener('pagehide',saveShopMusicState);
 let products=[],cart=[],reviewPayload=null,currentUser=null,promoMap=new Map();
 const effectivePrice=p=>{const n=Number(promoMap.get(String(p.id)));return Number.isFinite(n)&&n>0&&n<Number(p.price)?n:Number(p.price)};
 function startSnow(){const layer=document.getElementById('snowLayer');if(!layer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<110;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=i%4===0?'❄':'•';f.style.setProperty('--x',Math.random()*100+'%');f.style.setProperty('--size',(6+Math.random()*13)+'px');f.style.setProperty('--opacity',(0.38+Math.random()*.58).toFixed(2));f.style.setProperty('--duration',(9+Math.random()*16)+'s');f.style.setProperty('--delay',(-Math.random()*25)+'s');f.style.setProperty('--drift',(Math.random()*100-50)+'px');layer.appendChild(f)}}
@@ -620,13 +630,15 @@ async function loadProducts(){
   products=data||[];promoMap=new Map((promoError?[]:(promoRows||[])).map(x=>[String(x.product_id),Number(x.promo_price)]));
   renderProducts();
 }
-let activeCategory='all';
+const categoryPageValue=new URLSearchParams(location.search).get('category')||'';
+let activeCategory=categoryPageValue||'all';
+if(categoryPageValue){document.body.classList.add('category-page');const heading=document.querySelector('.catalogue-heading h2');if(heading)heading.textContent=categoryPageValue;const sub=document.querySelector('.catalogue-heading p');if(sub)sub.textContent='Découvre notre sélection dans cette catégorie.';document.title='Mes P\'tites Puff — '+categoryPageValue;}
 function productCategory(p){return String(p.category_name||p.category_label||p.category||'').trim()}
 function renderCategoryFilters(){
   const categories=[...new Set(products.map(productCategory).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
   const wrap=$('categoryFilters');
   if(!wrap)return;
-  wrap.innerHTML='<button class="category-chip '+(activeCategory==='all'?'active':'')+'" type="button" data-category="all">Tout voir</button>'+categories.map(c=>`<button class="category-chip ${activeCategory===c?'active':''}" type="button" data-category="${esc(c)}">${esc(c)}</button>`).join('');
+  wrap.innerHTML='<a class="category-chip '+(activeCategory==='all'?'active':'')+'" href="./Mes_P_tites_Puff_boutique.html#catalogue">Tout voir</a>'+categories.map(c=>'<a class="category-chip '+(activeCategory===c?'active':'')+'" href="./categorie.html?category='+encodeURIComponent(c)+'">'+esc(c)+'</a>').join('');
 }
 function renderProducts(){
   if(!products.length){$('products').innerHTML='<div class="empty">Les produits arrivent bientôt.</div>';if($('resultsCount'))$('resultsCount').textContent='';return}
