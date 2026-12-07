@@ -620,13 +620,15 @@ async function loadProducts(){
   products=data||[];promoMap=new Map((promoError?[]:(promoRows||[])).map(x=>[String(x.product_id),Number(x.promo_price)]));
   renderProducts();
 }
-let activeCategory='all';
+const categoryPageValue=new URLSearchParams(location.search).get('category')||'';
+let activeCategory=categoryPageValue||'all';
+if(categoryPageValue){document.body.classList.add('category-page');const heading=document.querySelector('.catalogue-heading h2');if(heading)heading.textContent=categoryPageValue;const sub=document.querySelector('.catalogue-heading p');if(sub)sub.textContent='Découvre notre sélection dans cette catégorie.';document.title='Mes P\'tites Puff — '+categoryPageValue;}
 function productCategory(p){return String(p.category_name||p.category_label||p.category||'').trim()}
 function renderCategoryFilters(){
   const categories=[...new Set(products.map(productCategory).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
   const wrap=$('categoryFilters');
   if(!wrap)return;
-  wrap.innerHTML='<button class="category-chip '+(activeCategory==='all'?'active':'')+'" type="button" data-category="all">Tout voir</button>'+categories.map(c=>`<button class="category-chip ${activeCategory===c?'active':''}" type="button" data-category="${esc(c)}">${esc(c)}</button>`).join('');
+  wrap.innerHTML='<a class="category-chip '+(activeCategory==='all'?'active':'')+'" href="./Mes_P_tites_Puff_boutique.html#catalogue">Tout voir</a>'+categories.map(c=>'<a class="category-chip '+(activeCategory===c?'active':'')+'" href="./categorie.html?category='+encodeURIComponent(c)+'">'+esc(c)+'</a>').join('');
 }
 function renderProducts(){
   if(!products.length){$('products').innerHTML='<div class="empty">Les produits arrivent bientôt.</div>';if($('resultsCount'))$('resultsCount').textContent='';return}
