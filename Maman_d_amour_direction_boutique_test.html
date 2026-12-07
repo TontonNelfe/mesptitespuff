@@ -38,7 +38,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
 @media(max-width:1000px){#appShell{grid-template-columns:190px minmax(0,1fr)}.nav{width:190px!important}main.tabs{padding:15px 16px 28px!important}.top{padding:15px 16px!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#appShell{display:block}.nav{position:sticky!important;top:0;bottom:auto;width:100%!important;height:auto;max-height:104px;padding:8px!important;display:flex!important;flex-direction:row;align-items:center;gap:5px!important;border-right:0!important;border-bottom:1px solid var(--line)!important;overflow-x:auto;overflow-y:hidden;white-space:nowrap}.nav:before,.nav:after{display:none}.nav button{width:auto;min-width:max-content;flex:0 0 auto;padding:8px 10px!important;font-size:10px!important}.top{padding:13px 13px!important;align-items:flex-start;flex-direction:column;gap:9px}.top h1{font-size:18px!important}.top-actions{width:100%}.top-actions button{font-size:9px!important;padding:7px 9px!important}main.tabs{padding:12px 12px 25px!important}.stats{gap:7px!important}.stat{padding:11px!important}.stat strong{font-size:18px!important}.stat small{font-size:9px!important}.panel{padding:12px!important;margin-bottom:9px!important}.panel h2{font-size:13px!important}.row{gap:8px!important}.field{min-width:100%;width:100%}.chart{height:135px!important}}
 @media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:16px}.top-actions button{flex:1}}
-.field input[type=file]{padding:10px!important;border:1px dashed rgba(190,126,255,.42)!important;background:linear-gradient(120deg,#9b5cff0c,#ff4fcf0c)!important;cursor:pointer}.field input[type=file]::file-selector-button{margin-right:12px;padding:8px 12px;border:1px solid #d65bd955;border-radius:8px;background:linear-gradient(120deg,#9b5cff,#d83fba);color:white;font-weight:650;cursor:pointer}.panel .muted{line-height:1.6}</style></head><body><div class="wrap">
+.field input[type=file]{padding:10px!important;border:1px dashed rgba(190,126,255,.42)!important;background:linear-gradient(120deg,#9b5cff0c,#ff4fcf0c)!important;cursor:pointer}.field input[type=file]::file-selector-button{margin-right:12px;padding:8px 12px;border:1px solid #d65bd955;border-radius:8px;background:linear-gradient(120deg,#9b5cff,#d83fba);color:white;font-weight:650;cursor:pointer}.panel .muted{line-height:1.6}.media-import-box{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:12px;padding:14px;border:1px solid var(--line-hot);border-top:2px solid var(--pink);border-radius:10px;background:#090810}.media-import-box .field{min-width:0}.music-track-list{display:grid;gap:6px}.music-track-row{display:grid;grid-template-columns:18px 22px minmax(0,1fr) 42px auto;align-items:center;gap:9px;min-height:48px;padding:7px 10px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff08}.music-track-row.dragging{opacity:.4;border-color:var(--pink)}.music-drag{color:var(--pink);font-size:19px;cursor:grab}.music-index,.music-track-type{font-size:9px;color:var(--muted)}.music-track-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.music-track-row .actions{align-items:center}.music-track-row button{padding:6px 8px!important}.music-track-row button:disabled{opacity:.25}@media(max-width:700px){.media-import-box{grid-template-columns:1fr}.music-track-row{grid-template-columns:16px 18px minmax(0,1fr) auto}.music-track-type{display:none}.music-track-row .actions{grid-column:1/-1;justify-content:flex-end}}</style></head><body><div class="wrap">
 <section id="authPanel" class="auth-panel">
   <h2>Connexion à Maman d’amour</h2>
   <p class="muted">Connecte-toi pour accéder aux données communes de l’entreprise.</p>
@@ -114,23 +114,27 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
 
 <section id="siteSettings">
   <div class="panel">
-    <h2>🎨 Apparence du site</h2><p class="muted">Personnalise le visuel de l’accueil. Les changements sont publiés pour tous les visiteurs.</p>
+    <h2>🎨 Apparence du site</h2><p class="muted">Personnalise le fond de l’accueil avec une image ou une vidéo MP4, puis règle sa luminosité.</p>
     <form id="siteAppearanceForm">
-      <div class="field" style="margin-bottom:12px"><label>Importer une image de fond depuis mon ordinateur</label><input id="siteHeroFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif"><small class="muted">JPG, PNG, WEBP, GIF ou AVIF · 10 Mo maximum.</small></div>
-      <div class="field" style="margin-bottom:12px"><label>Ou utiliser une URL d’image</label><input id="siteHeroBackground" type="url" placeholder="https://exemple.com/fond.jpg"></div>
+      <div class="field" style="margin-bottom:12px"><label>Importer une image ou une vidéo depuis mon ordinateur</label><input id="siteHeroFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,.mp4"><small class="muted">Images JPG, PNG, WEBP, GIF, AVIF (10 Mo) ou vidéo MP4 (50 Mo).</small></div>
+      <div class="field" style="margin-bottom:12px"><label>Ou utiliser une URL de média</label><input id="siteHeroBackground" type="url" placeholder="https://exemple.com/fond.jpg ou video.mp4"></div>
+      <div class="field" style="margin:15px 0"><label for="siteHeroOverlay">Assombrissement du fond : <strong id="siteHeroOverlayValue">45 %</strong></label><input id="siteHeroOverlay" type="range" min="0" max="85" step="1" value="45"><div class="row" style="justify-content:space-between"><small class="muted">0 % · Image claire</small><small class="muted">85 % · Image très sombre</small></div></div>
       <div class="row"><button type="submit" id="saveSiteAppearance">Enregistrer l’apparence</button><button type="button" class="secondary" id="clearSiteBackground">Retirer le fond personnalisé</button></div>
       <div class="note" id="siteAppearanceStatus" role="status">Aucune modification en attente.</div>
     </form>
   </div>
-  <div class="panel"><h2>👁 Aperçu du fond d’écran</h2><div id="siteBackgroundPreview" style="height:210px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,#28133e,#8850b9);background-size:cover;background-position:center"></div></div>
+  <div class="panel"><h2>👁 Aperçu du fond d’écran</h2><div id="siteBackgroundPreview" style="position:relative;overflow:hidden;height:230px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,#28133e,#8850b9);background-size:cover;background-position:center"><video id="siteBackgroundPreviewVideo" muted loop playsinline style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video><div id="siteBackgroundPreviewShade" style="position:absolute;inset:0;background:#0007;pointer-events:none"></div></div></div>
   <div class="panel">
-    <h2>🎵 Musique du site</h2><p class="muted">Gère le lecteur musical fixe affiché sur les pages publiques. Importe plusieurs MP3 depuis ton ordinateur : ils seront ajoutés à la playlist dans l’ordre choisi.</p>
-    <form id="siteMusicForm">
-      <div class="field" style="margin-bottom:12px"><label>Importer des musiques depuis mon ordinateur</label><input id="siteMusicFiles" type="file" accept="audio/mpeg,audio/mp3,audio/ogg,audio/wav,audio/aac,audio/mp4,audio/x-m4a" multiple><small class="muted">MP3, OGG, WAV ou M4A · 25 Mo maximum par fichier.</small></div>
-      <div class="field" style="margin-bottom:12px"><label>Playlist — une musique par ligne (Titre | URL audio)</label><textarea id="siteMusicPlaylist" rows="7" placeholder="Ambiance chill | https://exemple.com/chill.mp3&#10;Musique 2 | https://exemple.com/musique2.mp3"></textarea><small class="muted">Les morceaux importés seront ajoutés automatiquement. Tu peux aussi coller des liens audio directs.</small></div>
-      <div class="row"><button type="submit" id="saveSiteMusic">Enregistrer la playlist</button><button type="button" class="secondary" id="clearSiteMusic">Vider la playlist</button></div>
-      <div class="note" id="siteMusicStatus" role="status">Aucune modification en attente.</div>
-    </form>
+    <h2>🎵 Playlist MP3 du site</h2><p class="muted">Ajoute des morceaux, puis réorganise la diffusion par glisser-déposer ou avec les flèches. Le nouvel ordre est partagé avec tous les visiteurs.</p>
+    <div class="media-import-box">
+      <div class="field"><label for="siteMusicTitle">Titre du morceau</label><input id="siteMusicTitle" type="text" maxlength="100" placeholder="Ex. Ambiance Mes P'tites Puff"></div>
+      <div class="field"><label for="siteMusicFiles">Fichier MP3 (20 Mo maximum)</label><input id="siteMusicFiles" type="file" accept="audio/mpeg,audio/mp3,.mp3"></div>
+      <button type="button" id="importSiteMusic">Importer le MP3</button>
+    </div>
+    <h3 style="margin:16px 0 9px">Ordre de diffusion · Glisser pour déplacer</h3>
+    <div id="siteMusicTrackList" class="music-track-list"><div class="empty">Chargement de la playlist…</div></div>
+    <div class="row" style="margin-top:12px"><button type="button" id="saveSiteMusic">Enregistrer l’ordre de lecture</button></div>
+    <div class="note" id="siteMusicStatus" role="status">Playlist en cours de chargement.</div>
   </div>
 </section><section id="members"><div class="panel"><h2>Gestion des employés</h2><p class="muted">Valide les comptes en attente ou suspends un accès. Seule la direction peut effectuer ces actions.</p><div class="tablewrap"><table><thead><tr><th>E-mail</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="memberRows"><tr><td colspan="4" class="empty">Chargement…</td></tr></tbody></table></div><button class="secondary" id="refreshMembers" type="button" style="margin-top:12px">Actualiser la liste</button><div id="memberStatus" class="note" role="status"></div></div></section>
 </main></div><div class="foot">Données synchronisées en ligne · Les changements sont partagés avec les autres appareils connectés.</div></div>
@@ -230,82 +234,90 @@ db.expenses.forEach(x=>{if(!x.id)x.id=crypto.randomUUID()});let hist=[...db.sale
 let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=d.toLocaleDateString('fr-CA');let sum=paid.filter(s=>new Date(s.date).toLocaleDateString('fr-CA')===key).reduce((a,s)=>a+s.total,0);days.push({label:d.toLocaleDateString('fr-BE',{weekday:'short'}),sum})}let max=Math.max(1,...days.map(x=>x.sum));el('chart').innerHTML=days.map(x=>`<div class="colbar" title="${money(x.sum)}" style="height:${Math.max(4,x.sum/max*100)}%"><small>${x.label}</small></div>`).join('')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function exportCSV(){let rows=[['Date','Type','Détail','Montant','Statut'],...db.sales.map(s=>[s.date,'Vente',s.name+' x '+s.qty,s.total,s.paid?'Encaissée':'En attente']),...db.expenses.map(x=>[x.date,'Dépense',x.name+' - '+x.category,-x.amount,'Enregistrée']),...db.moves.map(x=>[x.date,x.type,x.detail,x.amount,'Enregistré'])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='operations.csv';a.click();URL.revokeObjectURL(a.href)}function clearData(){if(currentRole!=='direction'){alert('Cette action est réservée à la direction.');return}if(confirm('Effacer toutes les données partagées de l’entreprise ? Cette action est irréversible.')){db={products:[],sales:[],expenses:[],moves:[]};save()}}
 
+let adminMusicPlaylist=[];
 async function loadSiteSettingsAdmin(){
  if(currentRole!=='direction')return;
  const appearanceStatus=el('siteAppearanceStatus'),musicStatus=el('siteMusicStatus');
  if(appearanceStatus)appearanceStatus.textContent='Chargement…';
- if(musicStatus)musicStatus.textContent='Chargement…';
  const {data,error}=await supabaseClient.from('site_settings').select('*').eq('id',1).maybeSingle();
- if(error){if(appearanceStatus)appearanceStatus.textContent='Impossible de lire les réglages : '+error.message+' · Vérifie la configuration SQL.';if(musicStatus)musicStatus.textContent='Impossible de lire les réglages.';return}
+ if(error){if(appearanceStatus)appearanceStatus.textContent='Erreur : '+error.message;if(musicStatus)musicStatus.textContent='Impossible de lire la playlist.';return}
  el('siteHeroBackground').value=data?.hero_background_url||'';
- el('siteMusicPlaylist').value=Array.isArray(data?.music_playlist)?data.music_playlist.map(t=>(t.title||'Musique')+' | '+t.url).join('\n'):(data?.music_url?((data.music_title||'Musique')+' | '+data.music_url):'');
+ el('siteHeroOverlay').value=Number(data?.hero_background_overlay??45);
+ el('siteHeroOverlayValue').textContent=el('siteHeroOverlay').value+' %';
+ adminMusicPlaylist=Array.isArray(data?.music_playlist)?data.music_playlist.filter(t=>t&&t.url).map(t=>({title:t.title||'Musique',url:t.url})): (data?.music_url?[{title:data.music_title||'Ambiance Mes P\'tites Puff',url:data.music_url}]:[]);
  updateSiteBackgroundPreview();
+ renderAdminMusicPlaylist();
  if(appearanceStatus)appearanceStatus.textContent='Apparence chargée.';
- if(musicStatus)musicStatus.textContent='Playlist chargée.';
 }
 function updateSiteBackgroundPreview(){
- const url=el('siteHeroBackground').value.trim(),preview=el('siteBackgroundPreview');
- preview.style.backgroundImage=url?'linear-gradient(#1b102044,#1b102044),url('+JSON.stringify(url)+')':'linear-gradient(120deg,#28133e,#8850b9)';
+ const url=el('siteHeroBackground').value.trim(),preview=el('siteBackgroundPreview'),video=el('siteBackgroundPreviewVideo'),shade=el('siteBackgroundPreviewShade'),dark=Number(el('siteHeroOverlay').value)/100;
+ el('siteHeroOverlayValue').textContent=el('siteHeroOverlay').value+' %';
+ shade.style.background='rgba(0,0,0,'+dark+')';
+ if(/\.mp4(?:$|[?#])/i.test(url)){
+  video.src=url;video.style.display='block';video.play().catch(()=>{});preview.style.backgroundImage='none';
+ }else{video.pause();video.removeAttribute('src');video.load();video.style.display='none';preview.style.backgroundImage=url?'url('+JSON.stringify(url)+')':'linear-gradient(120deg,#28133e,#8850b9)';}
 }
 el('siteHeroBackground')?.addEventListener('input',updateSiteBackgroundPreview);
+el('siteHeroOverlay')?.addEventListener('input',updateSiteBackgroundPreview);
 async function uploadSiteAsset(file,kind){
- if(!file)throw new Error('Aucun fichier sélectionné.');
- const isImage=kind==='image';
- if(isImage&&!file.type.startsWith('image/'))throw new Error('Choisis un fichier image valide.');
- if(!isImage&&!file.type.startsWith('audio/'))throw new Error('Choisis un fichier audio valide.');
- const max=isImage?10:25;
- if(file.size>max*1024*1024)throw new Error('Le fichier dépasse la limite de '+max+' Mo.');
- const ext=(file.name.split('.').pop()||(isImage?'jpg':'mp3')).toLowerCase().replace(/[^a-z0-9]/g,'')||(isImage?'jpg':'mp3');
- const path=(isImage?'backgrounds':'music')+'/'+crypto.randomUUID()+'.'+ext;
+ if(!file)throw new Error('Choisis un fichier.');
+ const rules={image:{test:f=>f.type.startsWith('image/'),max:10,folder:'backgrounds'},video:{test:f=>f.type==='video/mp4'||/\.mp4$/i.test(f.name),max:50,folder:'backgrounds'},audio:{test:f=>f.type==='audio/mpeg'||/\.mp3$/i.test(f.name),max:20,folder:'music'}};
+ const rule=rules[kind];if(!rule.test(file))throw new Error('Format de fichier non accepté.');
+ if(file.size>rule.max*1024*1024)throw new Error('Le fichier dépasse '+rule.max+' Mo.');
+ const ext=(file.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const path=rule.folder+'/'+crypto.randomUUID()+'.'+ext;
  const {error}=await supabaseClient.storage.from('site-assets').upload(path,file,{upsert:false,contentType:file.type||undefined,cacheControl:'3600'});
  if(error)throw error;
  return supabaseClient.storage.from('site-assets').getPublicUrl(path).data.publicUrl;
 }
 el('siteAppearanceForm')?.addEventListener('submit',async e=>{
- e.preventDefault();if(currentRole!=='direction'){alert('Action réservée à la direction.');return}
+ e.preventDefault();if(currentRole!=='direction')return;
  const btn=el('saveSiteAppearance'),status=el('siteAppearanceStatus');btn.disabled=true;status.textContent='Publication de l’apparence…';
  try{
-  let url=el('siteHeroBackground').value.trim();const file=el('siteHeroFile').files?.[0];
-  if(file){status.textContent='Import de l’image en cours…';url=await uploadSiteAsset(file,'image');el('siteHeroBackground').value=url;}
-  const {error}=await supabaseClient.from('site_settings').upsert({id:1,hero_background_url:url||null,updated_at:new Date().toISOString()});
+  let url=el('siteHeroBackground').value.trim(),type=/\.mp4(?:$|[?#])/i.test(url)?'video':'image';
+  const file=el('siteHeroFile').files?.[0];
+  if(file){type=file.type.startsWith('video/')||/\.mp4$/i.test(file.name)?'video':'image';status.textContent='Import du média…';url=await uploadSiteAsset(file,type);}
+  const overlay=Number(el('siteHeroOverlay').value);
+  const {error}=await supabaseClient.from('site_settings').upsert({id:1,hero_background_url:url||null,hero_background_type:type,hero_background_overlay:overlay,updated_at:new Date().toISOString()});
   if(error)throw error;
-  el('siteHeroFile').value='';updateSiteBackgroundPreview();status.textContent='Apparence enregistrée et publiée sur le site.';
+  el('siteHeroBackground').value=url;el('siteHeroFile').value='';updateSiteBackgroundPreview();status.textContent='Apparence enregistrée et publiée.';
  }catch(err){status.textContent='Erreur : '+(err.message||String(err));}finally{btn.disabled=false}
 });
 el('clearSiteBackground')?.addEventListener('click',async()=>{
  if(currentRole!=='direction')return;
  const btn=el('clearSiteBackground'),status=el('siteAppearanceStatus');btn.disabled=true;status.textContent='Retrait du fond…';
- const {error}=await supabaseClient.from('site_settings').upsert({id:1,hero_background_url:null,updated_at:new Date().toISOString()});
+ const {error}=await supabaseClient.from('site_settings').upsert({id:1,hero_background_url:null,hero_background_type:'image',hero_background_overlay:45,updated_at:new Date().toISOString()});
  btn.disabled=false;if(error){status.textContent='Erreur : '+error.message;return}
- el('siteHeroBackground').value='';el('siteHeroFile').value='';updateSiteBackgroundPreview();status.textContent='Fond personnalisé retiré.';
+ el('siteHeroBackground').value='';el('siteHeroFile').value='';el('siteHeroOverlay').value=45;updateSiteBackgroundPreview();status.textContent='Fond personnalisé retiré.';
 });
-el('siteMusicFiles')?.addEventListener('change',async()=>{
+function renderAdminMusicPlaylist(){
+ const box=el('siteMusicTrackList');
+ if(!adminMusicPlaylist.length){box.innerHTML='<div class="empty">Aucune musique dans la playlist. Importe ton premier MP3 ci-dessus.</div>';return;}
+ box.innerHTML=adminMusicPlaylist.map((t,i)=>'<div class="music-track-row" draggable="true" data-index="'+i+'"><span class="music-drag" title="Glisser pour déplacer">⠿</span><span class="music-index">'+(i+1)+'</span><strong class="music-track-title">'+esc(t.title)+'</strong><span class="music-track-type">MP3</span><div class="actions"><button type="button" class="secondary" data-move="-1" data-index="'+i+'" aria-label="Monter" '+(i===0?'disabled':'')+'>↑</button><button type="button" class="secondary" data-move="1" data-index="'+i+'" aria-label="Descendre" '+(i===adminMusicPlaylist.length-1?'disabled':'')+'>↓</button><button type="button" class="danger" data-delete="'+i+'">Supprimer</button></div></div>').join('');
+ box.querySelectorAll('[data-move]').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.index),j=i+Number(btn.dataset.move);if(j<0||j>=adminMusicPlaylist.length)return;[adminMusicPlaylist[i],adminMusicPlaylist[j]]=[adminMusicPlaylist[j],adminMusicPlaylist[i]];renderAdminMusicPlaylist();}));
+ box.querySelectorAll('[data-delete]').forEach(btn=>btn.addEventListener('click',()=>{adminMusicPlaylist.splice(Number(btn.dataset.delete),1);renderAdminMusicPlaylist();el('siteMusicStatus').textContent='Modification en attente. Enregistre l’ordre pour publier.';}));
+ let dragIndex=null;
+ box.querySelectorAll('.music-track-row').forEach(row=>{
+  row.addEventListener('dragstart',e=>{dragIndex=Number(row.dataset.index);row.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
+  row.addEventListener('dragend',()=>{row.classList.remove('dragging');});
+  row.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';});
+  row.addEventListener('drop',e=>{e.preventDefault();const to=Number(row.dataset.index);if(dragIndex===null||dragIndex===to)return;const [item]=adminMusicPlaylist.splice(dragIndex,1);adminMusicPlaylist.splice(to,0,item);dragIndex=null;renderAdminMusicPlaylist();});
+ });
+}
+el('importSiteMusic')?.addEventListener('click',async()=>{
  if(currentRole!=='direction')return;
- const input=el('siteMusicFiles'),files=[...(input.files||[])],status=el('siteMusicStatus');if(!files.length)return;
- input.disabled=true;status.textContent='Import des fichiers audio…';
- const lines=el('siteMusicPlaylist').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- try{
-  for(let i=0;i<files.length;i++){
-   status.textContent='Import de '+(i+1)+'/'+files.length+' : '+files[i].name;
-   const url=await uploadSiteAsset(files[i],'audio');
-   const title=files[i].name.replace(/\.[^.]+$/,'').replace(/[|]/g,'-').trim()||'Musique';
-   lines.push(title+' | '+url);
-  }
-  el('siteMusicPlaylist').value=lines.join('\n');
-  status.textContent=files.length+' fichier(s) importé(s). Clique sur « Enregistrer la playlist » pour publier.';
- }catch(err){status.textContent='Erreur d’import : '+(err.message||String(err));}finally{input.disabled=false;input.value='';}
+ const input=el('siteMusicFiles'),file=input.files?.[0],title=el('siteMusicTitle').value.trim()||file?.name.replace(/\.mp3$/i,'')||'Musique',btn=el('importSiteMusic'),status=el('siteMusicStatus');
+ if(!file){status.textContent='Choisis un fichier MP3 avant de lancer l’import.';return}
+ btn.disabled=true;status.textContent='Import de '+file.name+'…';
+ try{const url=await uploadSiteAsset(file,'audio');adminMusicPlaylist.push({title,url});renderAdminMusicPlaylist();input.value='';el('siteMusicTitle').value='';status.textContent='MP3 importé. Enregistre l’ordre de lecture pour publier.';}
+ catch(err){status.textContent='Erreur d’import : '+(err.message||String(err));}finally{btn.disabled=false}
 });
-el('siteMusicForm')?.addEventListener('submit',async e=>{
- e.preventDefault();if(currentRole!=='direction'){alert('Action réservée à la direction.');return}
+el('saveSiteMusic')?.addEventListener('click',async()=>{
+ if(currentRole!=='direction')return;
  const btn=el('saveSiteMusic'),status=el('siteMusicStatus');btn.disabled=true;status.textContent='Enregistrement de la playlist…';
- const playlist=el('siteMusicPlaylist').value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const cut=line.indexOf('|');return cut<0?{title:'Musique',url:line.trim()}:{title:line.slice(0,cut).trim()||'Musique',url:line.slice(cut+1).trim()}}).filter(t=>/^https?:\/\//i.test(t.url));
- try{
-  const {error}=await supabaseClient.from('site_settings').upsert({id:1,music_url:playlist[0]?.url||null,music_title:playlist[0]?.title||"Ambiance Mes P'tites Puff",music_playlist:playlist,updated_at:new Date().toISOString()});
-  if(error)throw error;status.textContent=playlist.length+' musique(s) enregistrée(s) et publiée(s).';
- }catch(err){status.textContent='Erreur : '+(err.message||String(err));}finally{btn.disabled=false}
+ try{const {error}=await supabaseClient.from('site_settings').upsert({id:1,music_url:adminMusicPlaylist[0]?.url||null,music_title:adminMusicPlaylist[0]?.title||"Ambiance Mes P'tites Puff",music_playlist:adminMusicPlaylist,updated_at:new Date().toISOString()});if(error)throw error;status.textContent=adminMusicPlaylist.length+' morceau(x) enregistré(s) et diffusé(s) sur le site.';}
+ catch(err){status.textContent='Erreur : '+(err.message||String(err));}finally{btn.disabled=false}
 });
-el('clearSiteMusic')?.addEventListener('click',()=>{el('siteMusicPlaylist').value='';el('siteMusicStatus').textContent='Playlist vidée. Clique sur « Enregistrer la playlist » pour confirmer.';});
-
 // --- Gestion de la boutique Mes P'tites Puff ---
 let shopProducts=[], shopVariants=[], shopOrders=[], shopPromotions=[], editingShopProductId=null;
 function addShopVariantRow(color='',size='M',stock=0){
