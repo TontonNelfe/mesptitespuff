@@ -75,7 +75,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
       <h3 id="shopFormTitle">Ajouter un article</h3>
       <div class="row">
         <div class="field"><label>Nom de l'article</label><input id="spName" required maxlength="100" placeholder="Nom du produit"></div>
-        <div class="field"><label>Prix de vente (€)</label><input id="spPrice" type="number" min="0" step="0.01" required></div>
+        <div class="field"><label>Prix de vente (€)</label><input id="spPrice" type="number" min="0" step="0.01" required></div><div class="field"><label>Prix promotionnel (€)</label><input id="spPromoPrice" type="number" min="0" step="0.01" placeholder="Laisser vide si aucune promo"></div>
         <div class="field"><label>Coût d'achat (€) — privé</label><input id="spCost" type="number" min="0" step="0.01" value="0"></div>
       </div>
       <div class="row" style="margin-top:10px">
@@ -84,7 +84,7 @@ button{font-size:10px;padding:8px 11px!important;border-radius:8px!important}.ac
         <div class="field"><label>Ou URL de la photo</label><input id="spPhotoUrl" type="url" placeholder="https://..."></div>
       </div>
       <div class="row" style="margin:12px 0">
-        <label style="display:flex;align-items:center;gap:8px;color:var(--muted)"><input id="spActive" type="checkbox" checked style="width:auto"> Publier cet article dans la boutique</label>
+        <label style="display:flex;align-items:center;gap:8px;color:var(--muted)"><input id="spPromoActive" type="checkbox" style="width:auto"> Activer la promotion et l’afficher sur l’accueil</label><label style="display:flex;align-items:center;gap:8px;color:var(--muted)"><input id="spActive" type="checkbox" checked style="width:auto"> Publier cet article dans la boutique</label>
       </div>
       <div class="panel" style="background:#160f1d;margin:12px 0">
         <h3 style="margin-top:0">Goûts, styles et stocks</h3>
@@ -235,7 +235,7 @@ el('siteSettingsForm')?.addEventListener('submit',async e=>{
 });
 
 // --- Gestion de la boutique Mes P'tites Puff ---
-let shopProducts=[], shopVariants=[], shopOrders=[], editingShopProductId=null;
+let shopProducts=[], shopVariants=[], shopOrders=[], shopPromotions=[], editingShopProductId=null;
 function addShopVariantRow(color='',size='M',stock=0){
   const tr=document.createElement('tr');
   tr.innerHTML=`<td><input class="variant-input sv-color" required maxlength="40" placeholder="Fraise" value="${esc(color)}"></td>
@@ -247,17 +247,18 @@ function addShopVariantRow(color='',size='M',stock=0){
 async function loadShopData(){
   if(!currentUser||!currentRole)return;
   el('shopProductRows').innerHTML='<tr><td colspan="5" class="empty">Chargement…</td></tr>';
-  const [p,v,o]=await Promise.all([
+  const [p,v,o,pr]=await Promise.all([
     supabaseClient.from('shop_products').select('*').order('display_order').order('created_at',{ascending:false}),
     supabaseClient.from('shop_variants').select('*').order('color').order('size'),
-    supabaseClient.from('shop_orders').select('*').order('created_at',{ascending:false}).limit(100)
+    supabaseClient.from('shop_orders').select('*').order('created_at',{ascending:false}).limit(100),
+    supabaseClient.from('shop_promotions').select('*')
   ]);
-  if(p.error||v.error||o.error){
-    const err=p.error||v.error||o.error;
+  if(p.error||v.error||o.error||pr.error){
+    const err=p.error||v.error||o.error||pr.error;
     el('shopProductRows').innerHTML=`<tr><td colspan="5" class="empty">Erreur de chargement : ${esc(err.message)}</td></tr>`;
     return;
   }
-  shopProducts=p.data||[];shopVariants=v.data||[];shopOrders=o.data||[];
+  shopProducts=p.data||[];shopVariants=v.data||[];shopOrders=o.data||[];shopPromotions=pr.data||[];
   renderShop();
 }
 function renderShop(){
@@ -287,7 +288,7 @@ function renderShop(){
   }).join('')||'<tr><td colspan="6" class="empty">Aucune commande pour le moment.</td></tr>';
 }
 function resetShopForm(){
-  editingShopProductId=null;el('shopProductForm').reset();el('spCost').value='0';el('spActive').checked=true;
+  editingShopProductId=null;el('shopProductForm').reset();el('spCost').value='0';el('spPromoPrice').value='';el('spPromoActive').checked=false;el('spActive').checked=true;
   el('shopVariantRows').innerHTML='';addShopVariantRow('Noir','M',0);
   el('shopFormTitle').textContent='Ajouter un article';el('shopSaveBtn').textContent="Enregistrer l'article";
   el('shopCancelBtn').classList.add('hidden');el('shopFormStatus').textContent='';
@@ -295,7 +296,7 @@ function resetShopForm(){
 async function editShopProduct(id){
   const p=shopProducts.find(x=>x.id===id);if(!p)return;
   editingShopProductId=id;el('spName').value=p.name;el('spPrice').value=p.price;el('spCost').value=p.purchase_cost;
-  el('spDescription').value=p.description||'';el('spPhotoUrl').value=p.photo_url||'';el('spPhoto').value='';el('spActive').checked=!!p.active;
+  el('spDescription').value=p.description||'';el('spPhotoUrl').value=p.photo_url||'';el('spPhoto').value='';el('spActive').checked=!!p.active;const promo=shopPromotions.find(x=>x.product_id===id);el('spPromoPrice').value=promo?promo.promo_price:'';el('spPromoActive').checked=!!promo?.active;
   el('shopVariantRows').innerHTML='';
   const vars=shopVariants.filter(v=>v.product_id===id);
   (vars.length?vars:[{color:'Noir',size:'M',stock:0}]).forEach(v=>addShopVariantRow(v.color,v.size,v.stock));
@@ -322,7 +323,9 @@ el('shopProductForm').addEventListener('submit',async e=>{
     if(!variants.length)throw new Error('Ajoute au moins une combinaison goût / style.');
     if(variants.some(v=>!v.color||!v.size||!Number.isInteger(v.stock)||v.stock<0))throw new Error('Vérifie les goûts, styles et quantités.');
     const payload={name:el('spName').value.trim(),description:el('spDescription').value.trim(),price:Number(el('spPrice').value),purchase_cost:Number(el('spCost').value||0),active:el('spActive').checked};
+    const promoValue=el('spPromoPrice').value.trim()===''?null:Number(el('spPromoPrice').value),promoActive=el('spPromoActive').checked;
     if(!payload.name||payload.price<0||payload.purchase_cost<0)throw new Error('Vérifie le nom et les prix.');
+    if(promoActive&&(!Number.isFinite(promoValue)||promoValue<=0||promoValue>=payload.price))throw new Error('Le prix promo doit être positif et inférieur au prix normal.');
     let id=editingShopProductId;
     if(id){
       const {error}=await supabaseClient.from('shop_products').update(payload).eq('id',id);if(error)throw error;
@@ -334,6 +337,7 @@ el('shopProductForm').addEventListener('submit',async e=>{
     if(editingShopProductId){const {error}=await supabaseClient.from('shop_variants').delete().eq('product_id',id);if(error)throw error}
     const {error:variantError}=await supabaseClient.from('shop_variants').insert(variants.map(v=>({...v,product_id:id,active:true})));
     if(variantError)throw variantError;
+    if(promoActive){const {error:promoError}=await supabaseClient.from('shop_promotions').upsert({product_id:id,promo_price:promoValue,active:true,updated_at:new Date().toISOString()},{onConflict:'product_id'});if(promoError)throw promoError;}else{const {error:promoError}=await supabaseClient.from('shop_promotions').delete().eq('product_id',id);if(promoError)throw promoError;}
     resetShopForm();await loadShopData();el('shopFormStatus').textContent='Article enregistré.';
   }catch(err){el('shopFormStatus').textContent='Erreur : '+(err.message||String(err));}
   finally{btn.disabled=false}
