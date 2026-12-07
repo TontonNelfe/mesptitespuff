@@ -452,7 +452,7 @@ async function loadPublicSiteSettings(){
  if(error){siteMusicStatus.textContent='Réglages à configurer';console.warn('site_settings:',error.message);return}
  if(data?.hero_background_url){const hero=document.getElementById('accueil');if(hero)hero.style.backgroundImage='linear-gradient(115deg,rgba(31,13,53,.78),rgba(83,40,130,.48)),url('+JSON.stringify(data.hero_background_url)+')';}
  siteMusicPlaylist=Array.isArray(data?.music_playlist)?data.music_playlist.filter(t=>t&&t.url):[];
- if(!siteMusicPlaylist.length&&data?.music_url)siteMusicPlaylist=[{title:data.music_title||\"Ambiance Mes P'tites Puff\",url:data.music_url}];
+ if(!siteMusicPlaylist.length&&data?.music_url)siteMusicPlaylist=[{title:data.music_title||'Ambiance Mes P\'tites Puff',url:data.music_url}];
  if(siteMusicPlaylist.length)setSiteMusicTrack(0,false);
 }
 siteMusicPlay.addEventListener('click',async()=>{if(!siteMusicAudio.src)return;try{if(siteMusicAudio.paused){await siteMusicAudio.play();siteMusicPlay.textContent='Ⅱ';siteMusicStatus.textContent='Lecture en cours'}else{siteMusicAudio.pause();siteMusicPlay.textContent='▶';siteMusicStatus.textContent='En pause'}}catch(e){siteMusicStatus.textContent='Lecture impossible : vérifie le lien audio'}});
