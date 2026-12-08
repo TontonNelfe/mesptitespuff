@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6d28d9">
 <link rel="icon" type="image/jpeg" href="./logo-officiel-mes-ptites-puff.jpg">
 <title>Mes P'tites Puff — Boutique</title>
@@ -404,6 +404,40 @@ html>#siteMusicPlayer{
 }
 @media(max-width:600px){
  html>#siteMusicPlayer{left:16px!important;right:auto!important;bottom:16px!important;width:min(300px,calc(100vw - 32px))!important}
+}
+</style>
+
+<style id="mobile-app-layout-fix">
+/* Expérience mobile plein écran : aucun affichage desktop à dézoomer */
+html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+@media(max-width:620px){
+  html{width:100%;min-width:0;overflow-x:clip}
+  body{width:100%;min-width:0;overflow-x:clip;-webkit-text-size-adjust:100%}
+  .overlay{width:100%;max-width:100%;min-width:0;inset:0;padding:12px;align-items:center;justify-content:center}
+  #accountOverlay{width:100vw;max-width:100vw;min-width:0;inset:0;padding:12px!important;align-items:center!important;justify-content:center!important}
+  #accountOverlay .modal{
+    display:flex;flex-direction:column;
+    width:100%!important;max-width:480px!important;min-width:0!important;
+    max-height:calc(100dvh - 24px)!important;height:auto;
+    margin:0!important;overflow:hidden;border-radius:22px;
+  }
+  #accountOverlay .modalhead{flex:0 0 auto;padding:17px 18px}
+  #accountOverlay .modalhead h2{font-size:21px}
+  #accountOverlay .modalbody{width:100%;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:14px!important}
+  #accountOverlay #accountLogin,#accountOverlay #accountConnected{width:100%;min-width:0;padding:14px!important}
+  #accountOverlay input{width:100%;min-width:0;max-width:100%;font-size:16px;padding:13px}
+  #accountOverlay button{max-width:100%;min-height:44px}
+  #accountOverlay #accountSignIn,#accountOverlay #accountSignUp{width:100%}
+  .container,.redesign-main,main{width:100%;max-width:100%;min-width:0}
+  .site-music-player{max-width:calc(100vw - 24px)}
+}
+@media(max-width:380px){
+  #accountOverlay{padding:9px!important}
+  #accountOverlay .modal{max-height:calc(100dvh - 18px)!important;border-radius:18px}
+  #accountOverlay .modalbody{padding:10px!important}
+  #accountOverlay #accountLogin,#accountOverlay #accountConnected{padding:12px!important}
+  #accountOverlay .modalhead{padding:14px}
 }
 </style>
 </head>
